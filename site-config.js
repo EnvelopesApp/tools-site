@@ -9,7 +9,7 @@ window.CLEANCUT = {
   price: "$19.99",
   version: "2.0.0",
   minMac: "macOS 14",
-  size: "2 GB",
+  size: "1.7 GB",
 
   download: "https://github.com/EnvelopesApp/cleancut-updates/releases/latest/download/CleanCut.dmg",
   checkout: "https://buy.polar.sh/polar_cl_ecQVRK65Frv7xlwUFgsDpXMhYEspQDliIrXDZ1W9nYR",

@@ -111,7 +111,7 @@ The share picture is `docs/share-image.html`, photographed:
 
 ## Stand-ins and open points
 
-- **Version `2.0.0`** (set 2026-12-23): the release isn't out yet. The size (`2 GB`) is checked against it then.
+- **Version `2.0.0`** (set 2026-12-23): the release isn't out yet. The download is 1.7 GB (1.69, 2026-12-23).
 - **The pictures**: the app windows are drawings of the features, not
   screenshots. The mute picture is a drawing that says so; there is no
   recording yet. If one is made, it goes in the `#mute` section.
