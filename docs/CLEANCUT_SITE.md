@@ -111,18 +111,16 @@ The share picture is `docs/share-image.html`, photographed:
 
 ## Stand-ins and open points
 
-- **Version `1.0.44`**: the real one comes with the release.
+- **Version `2.0.0`** (set 2026-12-23): the release isn't out yet. The size (`2 GB`) is checked against it then.
 - **The pictures**: the app windows are drawings of the features, not
   screenshots. The mute picture is a drawing that says so; there is no
   recording yet. If one is made, it goes in the `#mute` section.
-- **The app's folder in Support › Uninstall**
-  (`~/Library/Application Support/com.envelopesapp.cleancut`) and the menu
-  words quoted in Support ("Move to another Mac", "Activate", "Word list",
-  "Copy report"): check them against the release.
+- **Support's words for the app** (Settings › License › Move to another Mac, Activate, Word list, Copy report, Add a folder,
+  and its folder `~/Library/Application Support/com.builtuseful.cleancut`): checked against the source 2026-12-23.
 - **The 1.5 GB of listening files** fetched with the first video (Support and
   Privacy): true of today's app. Take it out if the release ships them inside.
-- **Old keys in the new version**: Support says old keys work in the old
-  versions, and nothing about the new one, until that is decided.
+- **Old keys**: a key from version 1 works in version 2 (same product at Polar), and the new app takes it over by
+  itself. Support says so under Update it.
 - **The terms** are plain words, not a lawyer's. No legal name, address or
   state is given: only "Built Useful" and "Envelopes".
 - **The support email** is still the Envelopes one.

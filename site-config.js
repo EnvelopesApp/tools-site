@@ -7,7 +7,7 @@
    and it lists each page whose written-in value no longer matches. */
 window.CLEANCUT = {
   price: "$19.99",
-  version: "1.0.44",
+  version: "2.0.0",
   minMac: "macOS 14",
   size: "2 GB",
 
