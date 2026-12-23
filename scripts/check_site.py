@@ -88,7 +88,7 @@ def main():
                 wrong.append(f"{name}: the {key} link is {href}, site-config.js says {want}")
         if name in NEW:
             text = (ROOT / name).read_text().split('<div class="others">')[0]
-            for price in set(re.findall(r"\$\d+\.\d\d", text)) - {cfg["price"]}:
+            for price in set(re.findall(r"\$\d+(?:\.\d\d)?", text)) - {cfg["price"]}:
                 wrong.append(f"{name}: says {price}, the price is {cfg['price']}")
         for link in page.links:
             if link.startswith(SITE):

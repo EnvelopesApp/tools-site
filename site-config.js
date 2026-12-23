@@ -6,13 +6,17 @@
 
    and it lists each page whose written-in value no longer matches. */
 window.CLEANCUT = {
-  price: "$19.99",
+  /* A month. */
+  price: "$5",
   version: "2.0.0",
   minMac: "macOS 14",
   size: "1.7 GB",
 
   download: "https://github.com/EnvelopesApp/cleancut-updates/releases/latest/download/CleanCut.dmg",
   checkout: "https://buy.polar.sh/polar_cl_ecQVRK65Frv7xlwUFgsDpXMhYEspQDliIrXDZ1W9nYR",
+
+  /* Polar's page where buyers cancel, change their card and get receipts. */
+  plan: "https://polar.sh/envelopes/portal",
 
   /* For people who bought before the Apple silicon release. These name their
      release on purpose: "latest" moves on to a release without them. */

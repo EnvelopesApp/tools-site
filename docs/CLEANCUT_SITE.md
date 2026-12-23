@@ -50,8 +50,14 @@ python3 scripts/check_site.py --online   # also asks every outside link
 ```
 
 Not in the file, so look at them by hand when the price changes: the home
-page's description (`<meta>`, twice), "a lot more than twenty bucks" in the
-last question, and `apps.html`.
+page's description (`<meta>`, twice), "a lot more than five bucks a month" in
+the last question, `apps.html` and `apps.json`. The price is by the month: the
+words "a month" are written after it on each page.
+
+`plan` is Polar's page where buyers cancel, change their card and get receipts.
+The 14 days in "My card didn't go through" (Support) are a setting at Polar
+(Settings, Subscriptions, Grace period for benefit revocation): keep the two
+the same.
 
 The Intel and Windows downloads name their release instead of using
 `latest/download`. The next Mac release won't have those files, and `latest`

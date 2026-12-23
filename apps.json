@@ -16,9 +16,9 @@
       "currentVersion": "2.0.0",
       "shortDescription": "Mutes the swearing in your videos, makes them play on your TV, adds subtitles, and looks after your folders and drives. On your Mac.",
       "longDescription": "CleanCut works on videos you already have, entirely on your Mac. It can mute the words on your list, make an MP4 that plays on TVs, consoles, phones and Plex, and add English subtitles made from the audio. It keeps the original sound, so a changed word list mutes again to match. It can look after folders, doing each new video as it arrives, check drives at night, and keep a backup copy on a second drive. Each job works on its own.",
-      "priceLabel": "$19.99 once",
+      "priceLabel": "$5 a month",
       "trial": "3 videos free",
-      "license": "One Mac at a time; customers can move it from Settings.",
+      "license": "Monthly subscription through Polar, cancel any time. One Mac at a time; customers can move it from Settings. People who bought the one-time license keep it, 2.x included.",
       "platforms": [
         {
           "name": "Apple silicon Mac",
@@ -52,7 +52,7 @@
         "Price, version, links and minimum macOS live in site-config.js; the pages carry the same values as a fallback. scripts/check_site.py compares them.",
         "currentVersion 2.0.0 is the release this site describes; it goes live with the site.",
         "The Intel and Windows links name their release on purpose: latest/download moves on to a release without them.",
-        "Website promises 14-day refund help for buyers whose setup does not work.",
+        "Website promises refund help within 14 days of the first payment, for buyers whose setup does not work.",
         "Do not reuse CleanCut's Polar IDs, bundle ID, release repo, or app storage keys for another app."
       ],
       "termsPage": "terms.html",

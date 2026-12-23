@@ -74,7 +74,12 @@
     let el = null;
     try { el = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { /* odd address */ }
     const box = el && el.closest("details");
-    if (box && !box.open) { box.open = true; el.scrollIntoView(); }
+    if (!box || box.open) return;
+    box.open = true;
+    // While the page still loads, the browser's own jump would stop this one.
+    const go = () => el.scrollIntoView({ behavior: "instant" });
+    if (document.readyState === "complete") go();
+    else addEventListener("load", () => setTimeout(go), { once: true });
   };
   addEventListener("hashchange", reveal);
   reveal();
