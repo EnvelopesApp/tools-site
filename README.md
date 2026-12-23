@@ -1,77 +1,64 @@
 # Built Useful Website
 
-Static GitHub Pages site for Envelopes App products.
+The website for CleanCut, by Built Useful. Static files on GitHub Pages.
 
 ## Live site
 
 <https://builtuseful.com/>
 
+The site is CleanCut's own. How it is put together, where each value lives and
+how it goes live: `docs/CLEANCUT_SITE.md`.
+
 ## Pages
 
-- `index.html`: Built Useful home and three-app catalog
-- `cleancut.html`: CleanCut product, pricing, download, and purchase page
-- `apps.html`: expandable catalog for CleanCut, PolishKey, Envelopes, and future products
-- `polishkey.html`: PolishKey product, pricing, download, and purchase page
-- `envelopes.html`: Envelopes App Store product page
-- `about.html`: Built Useful product principles and contact
-- `support.html`: installation, license, update, and processing help
-- `privacy.html`: local-processing and network-connection disclosure
-- `styles.css`: shared responsive design
-- `site.js`: mobile navigation and local Lucide icon setup
+- `index.html`: the CleanCut home page
+- `support.html`, `privacy.html`, `terms.html`: help, privacy, license and refunds
+- `thanks.html`: after buying
+- `404.html`: any address that isn't there
+- `cleancut.html`: the old address, forwards to `/`
+- `envelopes.html`: Envelopes App Store product page (off the menus)
+- `polishkey.html`, `snaptask.html`, `about.html`, `apps.html`: older pages,
+  still at their addresses, off the menus and out of the sitemap
+
+## Files
+
+- `site-config.js`: **the one place for the price, version, minimum macOS,
+  download size, download and checkout links and support email.** Every
+  CleanCut page reads it; the same values are written into the pages as a
+  fallback
+- `cleancut.css`, `cleancut.js`, `home.js`, `assets/icons.svg`: the CleanCut pages
+- `styles.css`, `site.js`, `assets/lucide.min.js`: the older pages
+- `scripts/check_site.py`: links, anchors, and pages against `site-config.js`
 - `apps.json`: app catalog and launch metadata for agents/future automation
+- `_redirects`: for Cloudflare Pages; GitHub Pages ignores it
+- `docs/CLEANCUT_SITE.md`: the CleanCut site, for whoever changes it next
+- `docs/share-image.html`: the drawing behind `assets/share.png`
 - `docs/APP_LAUNCH_PLAYBOOK.md`: shared launch/license/release playbook
 - `docs/APP_AGENT_TEMPLATE.md`: starter `AGENTS.md` / `CLAUDE.md` for new apps
 - `docs/APP_PRODUCT_RECORD_TEMPLATE.md`: starter product record for new apps
-- `assets/cleancut-hero.jpg`: generated launch hero artwork
-- `assets/cleancut-demo-1920x1080.mp4`: CleanCut demo video used on the home page
-- `assets/cleancut-demo-1920x1080-captions.vtt`: captions for the CleanCut demo video
-- `assets/polishkey-hero.jpg`: PolishKey hero artwork
-- `assets/polishkey-demo.mp4`: PolishKey demo video
-- `assets/polishkey-demo-captions.vtt`: captions for the PolishKey demo video
-- `assets/envelopes-budget.jpg`: Envelopes App Store budget screenshot
-- `assets/envelopes-calendar.jpg`: Envelopes App Store calendar screenshot
-- `assets/envelopes-accounts.jpg`: Envelopes App Store accounts screenshot
-- `assets/envelopes-icon.png`: Envelopes app icon
-- `assets/lucide.min.js`: locally hosted interface icons
+- `assets/envelopes-*`, `assets/polishkey-*`, `assets/snaptask-hero.jpg`,
+  `assets/built-useful-icon.svg`: pictures on the older pages
+- `assets/cleancut-hero.jpg`, `assets/cleancut-demo-*`: from the site before;
+  no page shows them now
 - `analytics-worker/`: private Cloudflare Worker + D1 dashboard for launch
   analytics
 
-The CleanCut card currently advertises:
-
-- $19.99 launch price, paid once
-- public beta / early access positioning
-- limited-time lifetime launch deal
-- 3 free videos on Mac or Windows
-- one-computer license
-- Apple Silicon and Intel Mac, plus paid Windows early access
-- macOS 14 Sonoma or later; 64-bit Windows 10 version 1809 or later
-- approximately 2 GB on Mac and 1.5 GB on Windows
-- private on-device video processing
-
-The Windows early-access build currently supports profanity muting and MP4
-conversion for individual videos. It includes the same three-video trial and
-Polar activation, validation, and deactivation flow as the Mac app. Subtitles
-and folder batches remain Mac-only.
-
-Its Mac download buttons use the stable signed-release URLs:
+The Mac download button uses the stable signed-release URL, so a new release
+published as latest updates it by itself:
 
 <https://github.com/EnvelopesApp/cleancut-updates/releases/latest/download/CleanCut.dmg>
 
-<https://github.com/EnvelopesApp/cleancut-updates/releases/latest/download/CleanCut-Intel.dmg>
-
-Do not replace those links with version-specific assets. Publishing a new
-CleanCut GitHub release as latest updates the downloads automatically.
-
-Windows 1.0.44 is published as a separate GitHub prerelease so it does not
-replace the Mac release used by the stable `latest/download` URLs. Public
-Windows buttons point directly to that versioned installer. Polar's File
-Downloads benefit mirrors the same installer for purchasers.
+Do not replace it with a version-specific asset. The Intel and Windows files on
+`support.html#older` are the exception: they are the last ones, so their links
+name their release (1.0.43 for Intel, `windows-v1.0.44` for Windows).
 
 ## Adding Another App
 
 Start in `docs/APP_LAUNCH_PLAYBOOK.md`. Every new app should have its own app
 folder instructions, Polar product/license benefit, release repo or release
 plan, and product record before the website advertises it as available.
+
+The site is CleanCut's now; another app would get its own page off the menus.
 
 Website sequence:
 
@@ -84,22 +71,11 @@ Website sequence:
 7. Update `sitemap.xml` when a new public HTML page is added.
 8. Commit, push, wait for GitHub Pages, and verify the live page.
 
-The home page showcases all public apps. CleanCut, PolishKey, and Envelopes
-each have a dedicated product page and are represented in the app catalog.
-
 ## Deployment
 
-The site is plain `index.html` served by GitHub Pages from this repository.
-After reviewing a change:
-
-```bash
-git add index.html polishkey.html envelopes.html apps.html about.html support.html privacy.html styles.css site.js \
-  apps.json docs assets favicon.svg robots.txt sitemap.xml README.md AGENTS.md CLAUDE.md
-git commit -m "Describe the site change"
-git push origin main
-```
-
-Then verify the live page after GitHub Pages deploys.
+Plain files served by GitHub Pages from `main`, with no build step. Work on a
+branch, look at it locally, run `python3 scripts/check_site.py`, then merge and
+push `main` only when the owner asks. Then verify the live pages.
 
 ## Analytics dashboard
 
@@ -107,13 +83,13 @@ The private launch dashboard is deployed as a Cloudflare Worker:
 
 <https://toolshelf-analytics.envelopes-app-com.workers.dev/admin>
 
-It stores simple website events in D1: page views, paid landings, demo plays,
-download clicks, checkout clicks, support email clicks, campaign parameters,
-referrer host, broad device type, language, and country. It also accepts signed
-Polar webhooks at `/polar/webhook` for paid/refunded orders so the dashboard can
-show purchases and revenue. It does not store raw IP addresses, source videos,
-selected text, transcripts, license keys, Polar buyer names/emails, or card
-details.
+For the website it stores one event in D1: a page was opened, with the page, the
+referring host, phone or computer, and the country. No session ID, no clicks and
+no campaign tags since the CleanCut site. The app sends its own anonymous counts.
+It also accepts signed Polar webhooks at `/polar/webhook` for paid/refunded
+orders so the dashboard can show purchases and revenue. It does not store raw IP
+addresses, source videos, transcripts, license keys, Polar buyer names/emails, or
+card details.
 
 The dashboard uses Basic Auth. The username is `ryan`; the password is stored
 as the Worker secret `DASHBOARD_PASSWORD`.

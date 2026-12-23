@@ -1,155 +1,137 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18301035992"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'AW-18301035992');
-</script>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0e14">
-  <meta name="description" content="Built Useful privacy details for CleanCut, PolishKey, and Envelopes: local processing, optional sync, licensing, subscriptions, and website analytics.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CleanCut Privacy</title>
+  <meta name="description" content="CleanCut does its work on your Mac and never uploads your videos. Here is everything it does send, and what this website counts.">
   <link rel="canonical" href="https://builtuseful.com/privacy.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CleanCut">
+  <meta property="og:title" content="CleanCut Privacy">
+  <meta property="og:description" content="CleanCut does its work on your Mac and never uploads your videos. Here is everything it does send, and what this website counts.">
+  <meta property="og:url" content="https://builtuseful.com/privacy.html">
+  <meta property="og:image" content="https://builtuseful.com/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CleanCut for Mac. Your whole library, cleaned up and looked after.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B0C0F" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F6F6F3" media="(prefers-color-scheme: light)">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <title>Privacy | Built Useful</title>
-  <link rel="stylesheet" href="styles.css?v=20260714a">
-  <script src="assets/lucide.min.js" defer></script>
-  <script src="site.js" defer></script>
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("look");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="cleancut.css">
+  <script src="site-config.js" defer></script>
+  <script src="cleancut.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="site-nav shell">
-      <a class="brand" href="index.html" aria-label="Built Useful home"><span class="brand-mark" aria-hidden="true"><span></span></span><span>Built Useful</span></a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu"><i data-lucide="menu" aria-hidden="true"></i><span>Menu</span></button>
-      <nav class="nav-links" id="site-menu" aria-label="Primary navigation">
-        <a href="cleancut.html">CleanCut</a>
-        <a href="polishkey.html">PolishKey</a>
-        <a href="snaptask.html">SnapTask</a>
-        <a href="envelopes.html">Envelopes</a>
-        <a href="apps.html">Apps</a>
-        <a href="about.html">About</a>
-        <a href="support.html">Support</a>
-        <a class="nav-download" href="apps.html"><i data-lucide="layout-grid" aria-hidden="true"></i>Apps</a>
-      </nav>
-    </div>
-  </header>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><span class="mark"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#mark"/></svg></span>CleanCut</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="./#features">Features</a>
+      <a href="./#qa">Q&amp;A</a>
+      <a href="support.html">Support</a>
+      <button class="look" type="button" data-icons="assets/icons.svg" hidden><svg class="i" aria-hidden="true"><use href="assets/icons.svg#sun"/></svg><span>Light look</span></button>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="./#get">Get CleanCut</a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg></button>
+  </div>
+</header>
 
-  <main id="main">
-    <section class="page-hero">
-      <div class="shell">
-        <p class="eyebrow">Privacy</p>
-        <h1>Your work stays under your control.</h1>
-        <p>Built Useful apps are designed around local processing and clear choices. This page explains what stays on the device and the limited situations where an app connects to an outside service, including the Google account SnapTask writes to on your behalf.</p>
-      </div>
+<main id="main">
+<div class="page">
+  <div class="wrap">
+    <h1>Your videos stay yours.</h1>
+    <p class="lead">CleanCut does its work on your Mac. Your videos are never uploaded, and we never see what they’re called. Here’s everything that does go out, and how to switch off the part you can.</p>
+
+    <section id="videos">
+      <h2>Your videos</h2>
+      <p>The listening, the muting, the converting and the subtitles all happen on your Mac. No video, sound, subtitle, file name or muted word is sent to us or to anyone else.</p>
+      <p>The original sound CleanCut keeps, the health reports it reads and the backups it makes stay on your own drives.</p>
     </section>
 
-    <section class="section">
-      <div class="shell content-layout">
-        <nav class="content-nav" aria-label="Privacy page sections">
-          <strong>On this page</strong>
-          <a href="#videos">Video processing</a>
-          <a href="#polishkey">Text rewrites</a>
-          <a href="#snaptask">Tasks and calendar</a>
-          <a href="#envelopes">Budget data</a>
-          <a href="#network">Network connections</a>
-          <a href="#license">License data</a>
-          <a href="#website">Website</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <div>
-          <section class="prose-section" id="videos">
-            <p class="eyebrow">Video processing</p>
-            <h2>CleanCut does not upload your media.</h2>
-            <p>The video files you select are processed locally by the CleanCut engine bundled inside the Mac or Windows application. Audio extraction, AI transcription, profanity matching, and video conversion happen on your computer. Subtitle generation is currently available in the Mac app.</p>
-            <p>CleanCut does not send your video, audio, transcript, subtitle text, filenames, or detected words to Envelopes or an AI service.</p>
-          </section>
-
-          <section class="prose-section" id="polishkey">
-            <p class="eyebrow">PolishKey text rewrites</p>
-            <h2>PolishKey rewrites selected text locally by default.</h2>
-            <p>The text you select for a rewrite is sent to the model provider configured in PolishKey. The Apple Silicon Mac build includes the private local runtime. Its Qwen3 4B model downloads once into PolishKey's application data and remains on your Mac, so local rewriting does not require a cloud AI account.</p>
-            <p>If you choose the Google models and enter your own free Google AI Studio key, selected text is sent to Google's Gemini API, which serves the Gemma and Gemini models PolishKey uses, for that rewrite. Under Google's free-tier terms, Google may use that text to improve its products and people may review it, so PolishKey warns against sending sensitive or personal information that way. PolishKey does not send selected text, rewritten text, clipboard contents, app names, or surrounding document content to Envelopes for AI processing.</p>
-            <p>PolishKey keeps a rotating diagnostic log on your computer for hotkey troubleshooting. It records run IDs, timing, provider and model stages, retry categories, focus, and paste results, but not selected text, rewritten text, clipboard contents, prompts, API keys, or license keys.</p>
-          </section>
-
-          <section class="prose-section" id="snaptask">
-            <p class="eyebrow">SnapTask tasks and calendar</p>
-            <h2>SnapTask writes to your Google account and nowhere else.</h2>
-            <p>When you connect a Google account, SnapTask asks for three permissions and no more: create and manage your tasks, view and edit events on your calendars, and see the list of calendars you are subscribed to. The calendar list is read only so the app can offer you the calendars you actually have; it is not used to read other people's events.</p>
-            <p>What SnapTask sends to Google is what you typed: the task title, an optional note, an optional date, and an optional time. It creates the task or event in the list or calendar you chose. It does not read your existing tasks or events, and it does not send any of it to Envelopes. There is no Envelopes account, no server, and no analytics in SnapTask.</p>
-            <p>Sign-in happens in your own browser using Google's standard OAuth flow. SnapTask never sees or stores your Google password. The token Google returns is kept in the macOS Keychain, or Windows Credential Manager, and never in a settings file. Disconnecting the account in SnapTask revokes that token with Google and deletes the local copy. You can also remove SnapTask's access at any time from your Google account's permissions page.</p>
-            <p>SnapTask reads your clipboard once, when the capture box opens, so it can offer text you just copied as a starting point. That text stays on your computer unless you choose to save the capture. SnapTask never writes to your clipboard and never clears it. Until an account is connected, captures are written to a local file in SnapTask's own application-data folder rather than sent anywhere.</p>
-            <p>SnapTask requests no macOS permissions at all: no Accessibility, no Automation, no screen recording, and no simulated keystrokes.</p>
-          </section>
-
-          <section class="prose-section" id="envelopes">
-            <p class="eyebrow">Envelopes budget data</p>
-            <h2>Envelopes does not connect to your bank.</h2>
-            <p>Envelopes stores your budget on your device so you can use the app without creating an account. You enter account balances, envelopes, transactions, goals, and scheduled items manually.</p>
-            <p>If you sign in for sync, Envelopes stores a cloud copy of your budget through the Envelopes cloud service so your own devices can match. Sync is optional, and you can delete a cloud account from inside the app or through the public account-deletion page.</p>
-            <p>Envelopes does not collect bank login credentials, does not link to financial institutions, does not use third-party advertising, and does not use third-party analytics inside the app.</p>
-          </section>
-
-          <section class="prose-section" id="network">
-            <p class="eyebrow">Network connections</p>
-            <h2>The app connects for a few narrow purposes.</h2>
-            <h3>License activation and validation</h3>
-            <p>When you activate, validate, or remove a paid license, CleanCut or PolishKey contacts Polar's customer license service. The request includes the license key, activation identifier, app/platform labels, and a hashed machine identifier used to enforce the one-computer activation limit.</p>
-            <p>CleanCut for Mac and Windows both use Polar for paid license activation, validation, and deactivation. Polar processes the purchase and provides the license key through checkout, the receipt, and the customer portal.</p>
-            <h3>Update checks and downloads</h3>
-            <p>Current Mac apps check their public EnvelopesApp GitHub Releases feed to see whether a newer signed version exists. If you choose to update, your browser downloads the notarized installer from GitHub. CleanCut for Windows is currently updated from the public Windows download on the CleanCut website or the Polar customer download.</p>
-            <h3>Optional anonymous CleanCut for Mac usage analytics</h3>
-            <p>CleanCut for Mac sends limited product-usage events to the private Built Useful analytics dashboard unless you turn off <strong>Share anonymous usage data</strong> in Settings. Events include first launch, app version, operating system and processor architecture, successful video counts, the selected tool combination, free-trial limit events, checkout openings, and whether a license was activated. The current Windows early-access build does not send these usage events.</p>
-            <p>These events use a random installation ID. They do not include your name, email address, raw IP address, video or audio, filenames or paths, transcripts, subtitle text, detected words, license key, or payment details.</p>
-            <h3>SnapTask Google connection</h3>
-            <p>SnapTask contacts Google to sign in, to refresh its access, and to create the task or event you asked for. Those are the only requests it makes. It does not contact Envelopes, check for updates, or send usage data.</p>
-            <h3>Optional cloud rewrite provider</h3>
-            <p>PolishKey can use Gemini only when you select Gemini in Settings and provide your own Gemini API key. Local rewrite mode remains available without that key.</p>
-            <h3>Envelopes sync and subscription status</h3>
-            <p>Envelopes connects to the Envelopes cloud service when you create an account, sign in, sync your budget, use support/account-deletion tools, or check account status. In-app subscriptions are processed by Apple and RevenueCat so the app can unlock paid access.</p>
-            <p>If a required service is unavailable, your media or selected text remains local unless you have explicitly chosen a cloud rewrite provider for that action. A temporary network failure does not upload work or hand processing to a remote fallback.</p>
-          </section>
-
-          <section class="prose-section" id="license">
-            <p class="eyebrow">Local settings</p>
-            <h2>Preferences and activation state stay in Application Support.</h2>
-            <p>CleanCut and PolishKey store app preferences, free-trial usage, and license activation state locally. CleanCut for Mac also stores its random analytics installation ID and analytics preference locally. Envelopes stores local budget data and sign-in state on the device where you use it.</p>
-            <p>To release a computer's activation, use the Remove or Deactivate option in the app's Settings while connected to the internet.</p>
-          </section>
-
-          <section class="prose-section" id="website">
-            <p class="eyebrow">This website</p>
-            <h2>A static site hosted by GitHub Pages.</h2>
-            <p>This website does not contain an Envelopes account system. To understand whether launch posts and ads are working, the site records simple analytics events through a private Built Useful dashboard: page views, paid landing visits, demo plays, download clicks, App Store clicks, checkout clicks, support email clicks, referrer host, campaign parameters, broad device type, browser language, and country.</p>
-            <p>The website analytics use a temporary session ID stored in your browser's session storage. When you click a Polar checkout button, that session reference and campaign tags may be added to the Polar checkout URL so a completed purchase can be attributed back to the launch channel.</p>
-            <p>The analytics dashboard also receives signed Polar webhook events for paid and refunded orders. It stores order ID, product, app name, purchase amount, currency, refund status, and campaign/reference metadata. It does not store raw IP addresses, buyer names or emails, video files, selected text, transcripts, license keys, or purchase card details.</p>
-            <p>GitHub may process standard request information when serving the pages and release downloads. Purchases are completed through Polar, which acts as the online reseller and merchant of record and applies its own buyer and privacy terms.</p>
-            <p>Opening an email support link uses your email provider. Information you send in a support message is used to respond to the request. Do not send private source videos unless support specifically asks for a sample and you are comfortable sharing it.</p>
-          </section>
-
-          <section class="prose-section" id="contact">
-            <p class="eyebrow">Questions</p>
-            <h2>Ask us about your data.</h2>
-            <p>Email <a href="mailto:Envelopes.app.com@gmail.com?subject=Built%20Useful%20Privacy">Envelopes.app.com@gmail.com</a> with privacy questions or requests relating to information you previously sent to support.</p>
-            <p>Last updated: September 9, 2026.</p>
-          </section>
-        </div>
-      </div>
+    <section id="network">
+      <h2>What the app does send</h2>
+      <p><b>Anonymous counts.</b> When CleanCut opens, when it finishes videos, when the free ones run out, when you open the checkout and when you activate, it sends a small note: the version, the kind of Mac, how many videos, which jobs were ticked and whether it’s licensed. It goes with a random number made for that install, and the country the note came from. Never a title, a file name, a word, your name or your key. You can switch this off in Settings, under “Share anonymous usage counts”.</p>
+      <p><b>Your license.</b> When you activate, move or re-check your key, CleanCut asks Polar, the company that handles our payments. It sends the key, a label like “Mac 3F9A2C” with nothing of yours in it, and a scrambled ID of the computer, so a key can only be used on one Mac at a time.</p>
+      <p><b>Updates.</b> It asks GitHub, where the downloads live, whether there’s a newer version.</p>
+      <p><b>Listening files.</b> The first time you clean a video, it downloads some extra listening files from Hugging Face, a site that hosts them. It only downloads. Nothing about you or your videos goes along.</p>
+      <p>Those companies see what any website sees when you connect, like your internet address.</p>
     </section>
-  </main>
 
-  <footer class="site-footer">
-    <div class="shell footer-grid">
-      <div><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><span></span></span><span>Built Useful</span></a><p>Small, private tools made to solve real problems.</p></div>
-      <div class="footer-links"><a href="cleancut.html">CleanCut</a><a href="polishkey.html">PolishKey</a><a href="snaptask.html">SnapTask</a><a href="envelopes.html">Envelopes</a><a href="apps.html">Apps</a><a href="about.html">About</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></div>
-      <div class="footer-contact"><span>Support</span><a href="mailto:Envelopes.app.com@gmail.com">Envelopes.app.com@gmail.com</a></div>
+    <section id="license">
+      <h2>What stays on your Mac</h2>
+      <p>Your word list, your settings, how many free videos you’ve used, and a log of what CleanCut did, for when something needs fixing. Your key is kept in your Mac’s Keychain. The log only leaves your Mac if you copy it and send it to us.</p>
+    </section>
+
+    <section id="website">
+      <h2>This website</h2>
+      <p>No cookies, no ads and no Google tags. We count visits: which page was opened, which site you came from, whether it’s a phone or a computer, and the country. There’s no ID, so we can’t tell one visitor from another. If your browser asks not to be tracked, we don’t count you at all.</p>
+      <p>If you switch between the light and dark look, your browser remembers it. That stays in your browser.</p>
+      <p>The company that hosts these pages, GitHub or Cloudflare, sees the usual connection details, like your internet address, to send them to you.</p>
+    </section>
+
+    <section id="buying">
+      <h2>When you buy</h2>
+      <p>Polar sells CleanCut for us. They take the payment and look after your details under their own terms, and we never see your card. We can see your order there, including your email address, so we can help when you write.</p>
+      <p>We also keep a simple tally of orders: the order number, the product, the amount and whether it was refunded. No names or email addresses. If you buy from inside the app, that tally also gets the app’s random number, so we can tell how many people buy after trying it.</p>
+    </section>
+
+    <section id="email">
+      <h2>When you email us</h2>
+      <p>We use what you send to answer you. That’s it. Please don’t send videos.</p>
+    </section>
+
+    <section id="contact">
+      <h2>Questions</h2>
+      <p>Ask us anything about this, or ask us to delete what you’ve sent: <a class="link" data-href="email" data-subject="CleanCut privacy" href="mailto:Envelopes.app.com@gmail.com?subject=CleanCut%20privacy"><span data-cfg="email">Envelopes.app.com@gmail.com</span></a>.</p>
+      <p class="updated">Last updated December 23, 2026.</p>
+    </section>
+
+    <div class="others">
+      <details><summary><h3>Privacy for Envelopes, the budgeting app</h3></summary><div class="answer" id="envelopes">
+          <h4>Envelopes does not connect to your bank.</h4>
+          <p>Envelopes stores your budget on your device so you can use the app without creating an account. You enter account balances, envelopes, transactions, goals, and scheduled items manually.</p>
+          <p>If you sign in for sync, Envelopes stores a cloud copy of your budget through the Envelopes cloud service so your own devices can match. Sync is optional, and you can delete a cloud account from inside the app or through the public account-deletion page.</p>
+          <p>Envelopes does not collect bank login credentials, does not link to financial institutions, does not use third-party advertising, and does not use third-party analytics inside the app.</p>
+          <p>In-app subscriptions are processed by Apple and RevenueCat so the app can unlock paid access. Envelopes also connects to the Envelopes cloud service when you create an account, sign in, use the support or account-deletion tools, or check account status.</p>
+          <p><a class="link" href="envelopes.html">About Envelopes</a></p>
+      </div></details>
+      <details><summary><h3>Privacy for PolishKey</h3></summary><div class="answer" id="polishkey">
+          <h4>PolishKey rewrites selected text locally by default.</h4>
+          <p>The text you select for a rewrite is sent to the model provider configured in PolishKey. The Apple Silicon Mac build includes the private local runtime. Its Qwen3 4B model downloads once into PolishKey's application data and remains on your Mac, so local rewriting does not require a cloud AI account.</p>
+          <p>If you choose the Google models and enter your own free Google AI Studio key, selected text is sent to Google's Gemini API, which serves the Gemma and Gemini models PolishKey uses, for that rewrite. Under Google's free-tier terms, Google may use that text to improve its products and people may review it, so PolishKey warns against sending sensitive or personal information that way. PolishKey does not send selected text, rewritten text, clipboard contents, app names, or surrounding document content to Envelopes for AI processing.</p>
+          <p>PolishKey keeps a rotating diagnostic log on your computer for hotkey troubleshooting. It records run IDs, timing, provider and model stages, retry categories, focus, and paste results, but not selected text, rewritten text, clipboard contents, prompts, API keys, or license keys.</p>
+          <p>When you activate, validate or remove a PolishKey license, it contacts Polar's customer license service with the license key, activation identifier, app and platform labels, and a hashed machine identifier. PolishKey checks its public GitHub Releases feed for newer versions.</p>
+      </div></details>
+      <details><summary><h3>Privacy for SnapTask</h3></summary><div class="answer" id="snaptask">
+          <h4>SnapTask writes to your Google account and nowhere else.</h4>
+          <p>When you connect a Google account, SnapTask asks for three permissions and no more: create and manage your tasks, view and edit events on your calendars, and see the list of calendars you are subscribed to. The calendar list is read only so the app can offer you the calendars you actually have; it is not used to read other people's events.</p>
+          <p>What SnapTask sends to Google is what you typed: the task title, an optional note, an optional date, and an optional time. It creates the task or event in the list or calendar you chose. It does not read your existing tasks or events, and it does not send any of it to Envelopes. There is no Envelopes account, no server, and no analytics in SnapTask.</p>
+          <p>Sign-in happens in your own browser using Google's standard OAuth flow. SnapTask never sees or stores your Google password. The token Google returns is kept in the macOS Keychain, or Windows Credential Manager, and never in a settings file. Disconnecting the account in SnapTask revokes that token with Google and deletes the local copy. You can also remove SnapTask's access at any time from your Google account's permissions page.</p>
+          <p>SnapTask reads your clipboard once, when the capture box opens, so it can offer text you just copied as a starting point. That text stays on your computer unless you choose to save the capture. SnapTask never writes to your clipboard and never clears it. Until an account is connected, captures are written to a local file in SnapTask's own application-data folder rather than sent anywhere.</p>
+          <p>SnapTask requests no macOS permissions at all: no Accessibility, no Automation, no screen recording, and no simulated keystrokes.</p>
+          <p>SnapTask contacts Google to sign in, to refresh its access, and to create the task or event you asked for. Those are the only requests it makes. It does not contact Envelopes, check for updates, or send usage data.</p>
+      </div></details>
     </div>
-    <div class="shell footer-bottom"><span>© 2026 Envelopes. All rights reserved.</span><span>Built Useful privacy</span></div>
-  </footer>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="./"><span class="mark"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#mark"/></svg></span>CleanCut <small>by Built Useful</small></a>
+    <ul>
+      <li><a href="support.html">Support</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="terms.html">Terms</a></li>
+      <li><a data-href="email" data-subject="CleanCut" href="mailto:Envelopes.app.com@gmail.com?subject=CleanCut">Email us</a></li>
+    </ul>
+    <p class="right">© 2026 Built Useful</p>
+  </div>
+</footer>
 </body>
 </html>

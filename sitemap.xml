@@ -1,30 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://builtuseful.com/</loc>
-  </url>
-  <url>
-    <loc>https://builtuseful.com/about.html</loc>
-  </url>
-  <url>
-    <loc>https://builtuseful.com/apps.html</loc>
-  </url>
-  <url>
-    <loc>https://builtuseful.com/cleancut.html</loc>
-  </url>
-  <url>
-    <loc>https://builtuseful.com/polishkey.html</loc>
-  </url>
-  <url>
-    <loc>https://builtuseful.com/snaptask.html</loc>
-  </url>
-  <url>
-    <loc>https://builtuseful.com/envelopes.html</loc>
-  </url>
-  <url>
-    <loc>https://builtuseful.com/support.html</loc>
-  </url>
-  <url>
-    <loc>https://builtuseful.com/privacy.html</loc>
-  </url>
+  <url><loc>https://builtuseful.com/</loc></url>
+  <url><loc>https://builtuseful.com/support.html</loc></url>
+  <url><loc>https://builtuseful.com/privacy.html</loc></url>
+  <url><loc>https://builtuseful.com/terms.html</loc></url>
+  <url><loc>https://builtuseful.com/envelopes.html</loc></url>
 </urlset>

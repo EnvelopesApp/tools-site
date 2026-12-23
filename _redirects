@@ -1,0 +1,4 @@
+# Cloudflare Pages only. GitHub Pages ignores this file; there the page
+# cleancut.html forwards by itself.
+/cleancut.html / 301
+/cleancut / 301

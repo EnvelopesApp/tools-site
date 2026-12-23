@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!-- The share picture (assets/share.png, 1200×630), drawn with the site's own
+     styles. docs/CLEANCUT_SITE.md says how to make the PNG again. -->
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <title>CleanCut share picture</title>
+  <link rel="stylesheet" href="../cleancut.css">
+  <style>
+    html { overflow: hidden; }
+    body { width: 1200px; height: 630px; overflow: hidden; position: relative; }
+    body::before { content: ""; position: absolute; inset: -160px -120px auto 480px; height: 860px; background: radial-gradient(closest-side, var(--glow), transparent 70%); }
+    .shot { position: relative; height: 630px; display: grid; grid-template-columns: 560px 1fr; gap: 52px; align-items: center; padding: 0 0 0 68px; }
+    .shot .brand { font-size: 28px; gap: 14px; margin-bottom: 34px; }
+    .shot .mark { width: 48px; height: 48px; border-radius: 13px; }
+    .shot .mark .i { width: 28px; height: 28px; }
+    .shot h1 { font-size: 64px; margin: 0 0 26px; }
+    .shot .sub { font-size: 25px; line-height: 1.45; margin: 0; max-width: none; }
+    .shot .window { width: 620px; }
+    .shot .app { padding: 26px; gap: 16px; }
+  </style>
+</head>
+<body>
+  <div class="shot">
+    <div>
+      <div class="brand"><span class="mark"><svg class="i"><use href="../assets/icons.svg#mark"/></svg></span>CleanCut for Mac</div>
+      <h1>Your whole library, cleaned up and looked after.</h1>
+      <p class="sub">Mute the swearing. Play it anywhere. Add subtitles.<br>3 videos free.</p>
+    </div>
+    <div class="window">
+      <div class="titlebar"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></div>
+      <div class="app">
+        <p class="h">Your folders</p>
+        <div class="panel">
+          <div class="fhead"><span class="ficon"><svg class="i"><use href="../assets/icons.svg#folder"/></svg></span><div><div class="fname">Movies</div><div class="fmeta">Library drive · 671 videos</div></div></div>
+          <div class="mini"><span><svg class="i"><use href="../assets/icons.svg#check"/></svg>Mute swearing</span><span><svg class="i"><use href="../assets/icons.svg#check"/></svg>Plays anywhere</span><span><svg class="i"><use href="../assets/icons.svg#check"/></svg>Subtitles</span></div>
+          <div class="bar"><i style="width:96%"></i></div>
+          <div class="barlabel"><span><b>642</b> of 671 done</span></div>
+        </div>
+        <div class="panel">
+          <div class="fhead"><span class="ficon"><svg class="i"><use href="../assets/icons.svg#folder"/></svg></span><div><div class="fname">Home videos</div><div class="fmeta">Library drive · 214 videos</div></div></div>
+          <div class="mini"><span class="off">Mute swearing</span><span><svg class="i"><use href="../assets/icons.svg#check"/></svg>Plays anywhere</span><span class="off">Subtitles</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

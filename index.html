@@ -1,177 +1,515 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18301035992"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'AW-18301035992');
-</script>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0e14">
-  <meta name="description" content="Built Useful makes focused apps for video cleanup, everyday writing, and envelope budgeting.">
-  <meta property="og:title" content="Built Useful | Practical apps for everyday problems">
-  <meta property="og:description" content="Meet CleanCut, PolishKey, and Envelopes: focused software with clear pricing and respectful defaults.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://builtuseful.com/">
-  <meta property="og:image" content="https://builtuseful.com/assets/cleancut-hero.jpg">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CleanCut for Mac | Mute the swearing, play it anywhere, add subtitles</title>
+  <meta name="description" content="CleanCut mutes the swearing in your videos, makes them play on your TV, adds subtitles and looks after your folders and drives. It all runs on your Mac. 3 videos free, then $19.99 once.">
   <link rel="canonical" href="https://builtuseful.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CleanCut">
+  <meta property="og:title" content="CleanCut for Mac | Mute the swearing, play it anywhere, add subtitles">
+  <meta property="og:description" content="CleanCut mutes the swearing in your videos, makes them play on your TV, adds subtitles and looks after your folders and drives. It all runs on your Mac. 3 videos free, then $19.99 once.">
+  <meta property="og:url" content="https://builtuseful.com/">
+  <meta property="og:image" content="https://builtuseful.com/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CleanCut for Mac. Your whole library, cleaned up and looked after.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B0C0F" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F6F6F3" media="(prefers-color-scheme: light)">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <title>Built Useful | Practical apps for everyday problems</title>
-  <link rel="stylesheet" href="styles.css?v=20260714a">
-  <script src="assets/lucide.min.js" defer></script>
-  <script src="site.js" defer></script>
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("look");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="cleancut.css">
+  <script src="site-config.js" defer></script>
+  <script src="cleancut.js" defer></script>
+  <script src="home.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="site-nav shell">
-      <a class="brand" href="index.html" aria-label="Built Useful home"><span class="brand-mark" aria-hidden="true"><span></span></span><span>Built Useful</span></a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu"><i data-lucide="menu" aria-hidden="true"></i><span>Menu</span></button>
-      <nav class="nav-links" id="site-menu" aria-label="Primary navigation">
-        <a href="cleancut.html">CleanCut</a>
-        <a href="polishkey.html">PolishKey</a>
-        <a href="snaptask.html">SnapTask</a>
-        <a href="envelopes.html">Envelopes</a>
-        <a class="active" href="index.html">Apps</a>
-        <a href="about.html">About</a>
-        <a href="support.html">Support</a>
-        <a class="nav-download" href="#apps"><i data-lucide="layout-grid" aria-hidden="true"></i>Explore apps</a>
-      </nav>
-    </div>
-  </header>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#main"><span class="mark"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#mark"/></svg></span>CleanCut</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#qa">Q&amp;A</a>
+      <a href="support.html">Support</a>
+      <button class="look" type="button" data-icons="assets/icons.svg" hidden><svg class="i" aria-hidden="true"><use href="assets/icons.svg#sun"/></svg><span>Light look</span></button>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="#get">Get CleanCut</a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg></button>
+  </div>
+</header>
 
-  <main id="main">
-    <section class="page-hero">
-      <div class="shell">
-        <p class="eyebrow">Built Useful</p>
-        <h1>Useful software, built around the task.</h1>
-        <p>Choose the problem you want to solve. CleanCut prepares videos, PolishKey rewrites selected text, SnapTask captures what needs doing, and Envelopes gives every dollar a job.</p>
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">CleanCut for Mac</p>
+      <h1 id="hero-title">Your whole library, cleaned up and looked after.</h1>
+      <p class="sub">CleanCut can <b>mute the swearing</b>, make your videos <b>play on your TV</b> and add <b>subtitles</b>. Point it at a folder once and it does every video, <b>keeps up with new ones</b>, and can <b>check your drives at night</b>. Use one part of it, or all of it.</p>
+      <div class="ctas">
+        <a class="btn btn-primary btn-lg on-mac" data-href="download" href="https://github.com/EnvelopesApp/cleancut-updates/releases/latest/download/CleanCut.dmg"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#download"/></svg>Try 3 videos free</a>
+        <a class="btn btn-primary btn-lg on-touch" data-send href="mailto:?subject=CleanCut%20for%20Mac&amp;body=https%3A%2F%2Fbuiltuseful.com%2F"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#mac"/></svg>Send this to my Mac</a>
+        <a class="btn btn-ghost btn-lg" href="#features">See everything it does</a>
       </div>
-    </section>
+      <p class="fine">For Macs with Apple silicon · <span data-cfg="minMac">macOS 14</span> or later</p>
+    </div>
 
-    <section class="section app-catalog" id="apps">
-      <div class="shell">
-        <article class="catalog-item">
-          <div class="catalog-visual">
-            <div class="catalog-lock"><i data-lucide="shield-check" aria-hidden="true"></i></div>
-            <div class="catalog-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="window" role="img" aria-label="CleanCut looking after two folders. Movies has mute, plays anywhere and subtitles ticked, with 642 of 671 videos done. Home videos has only plays anywhere ticked, and is all done. Below: drive healthy, checked last night, and backed up to a second drive at 3:12 AM.">
+      <div class="titlebar"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i><span>CleanCut</span></div>
+      <div class="app">
+        <p class="h">Your folders</p>
+        <div class="panel">
+          <div class="fhead">
+            <span class="ficon"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#folder"/></svg></span>
+            <div><div class="fname">Movies</div><div class="fmeta">Library drive · 671 videos</div></div>
+            <span class="pill">Working on it</span>
           </div>
-          <div class="catalog-copy">
-            <div class="catalog-meta"><span class="available">Beta</span><span>macOS + Windows</span><span>Early access</span></div>
-            <h2>CleanCut</h2>
-            <p>Privately mute profanity and convert video files on Mac or Windows. Mac also includes subtitles and batch processing.</p>
-            <ul class="catalog-points">
-              <li><i data-lucide="check" aria-hidden="true"></i>3 videos free on Mac</li>
-              <li><i data-lucide="check" aria-hidden="true"></i>$19.99 one-time license</li>
-              <li><i data-lucide="check" aria-hidden="true"></i>100% on-device processing</li>
-              <li><i data-lucide="check" aria-hidden="true"></i>14-day refund help</li>
-            </ul>
-            <div class="catalog-actions">
-              <a class="button button-quiet" href="cleancut.html">View CleanCut <i data-lucide="arrow-right" aria-hidden="true"></i></a>
-            </div>
-            <div class="platform-options" role="group" aria-label="CleanCut platform downloads">
-              <a class="button button-primary platform-available" href="https://github.com/EnvelopesApp/cleancut-updates/releases/latest/download/CleanCut.dmg"><i data-lucide="download" aria-hidden="true"></i>Download for Apple Silicon</a>
-              <a class="button button-secondary platform-available" href="https://github.com/EnvelopesApp/cleancut-updates/releases/latest/download/CleanCut-Intel.dmg"><i data-lucide="monitor" aria-hidden="true"></i>Download for Intel Mac</a>
-              <a class="button button-secondary platform-available" data-platform="windows" href="https://github.com/EnvelopesApp/cleancut-updates/releases/download/windows-v1.0.44/CleanCut-Windows-Setup-1.0.44.exe"><i data-lucide="panels-top-left" aria-hidden="true"></i>Download for Windows</a>
-            </div>
+          <div class="mini"><span><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg>Mute swearing</span><span><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg>Plays anywhere</span><span><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg>Subtitles</span></div>
+          <div class="bar"><i style="width:96%"></i></div>
+          <div class="barlabel"><span><b>642</b> of 671 done</span><span>New ones done as they arrive</span></div>
+        </div>
+        <div class="panel">
+          <div class="fhead">
+            <span class="ficon"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#folder"/></svg></span>
+            <div><div class="fname">Home videos</div><div class="fmeta">Library drive · 214 videos</div></div>
+            <span class="pill plain">All done</span>
           </div>
-        </article>
-
-        <article class="catalog-item">
-          <div class="catalog-visual catalog-screenshot">
-            <img src="assets/polishkey-hero.jpg" alt="PolishKey desktop rewrite app shown in a polished product scene.">
-          </div>
-          <div class="catalog-copy">
-            <div class="catalog-meta"><span class="available">Public beta</span><span>Apple Silicon Mac</span><span>Windows planned</span></div>
-            <h2>PolishKey</h2>
-            <p>Rewrite selected text with a private local AI model from a desktop hotkey. The Apple Silicon Mac build is signed, notarized, and available now.</p>
-            <ul class="catalog-points">
-              <li><i data-lucide="check" aria-hidden="true"></i>25 rewrites free</li>
-              <li><i data-lucide="check" aria-hidden="true"></i>Limited-time $19.99 lifetime deal</li>
-              <li><i data-lucide="check" aria-hidden="true"></i>Local model included</li>
-            </ul>
-            <div class="catalog-actions">
-              <a class="button button-quiet" href="polishkey.html">View PolishKey <i data-lucide="arrow-right" aria-hidden="true"></i></a>
-            </div>
-            <div class="platform-options" id="polishkey-downloads" role="group" aria-label="PolishKey platform downloads">
-              <a class="button button-primary platform-available" href="https://github.com/EnvelopesApp/polishkey-updates/releases/latest/download/PolishKey.dmg"><i data-lucide="download" aria-hidden="true"></i>Download for Apple Silicon</a>
-              <a class="button button-secondary platform-available" href="https://buy.polar.sh/polar_cl_Xf1NA04IJS8psvbBpwyI0D2BSNNukuS6pwHsC0betZH"><i data-lucide="credit-card" aria-hidden="true"></i>Buy PolishKey</a>
-              <span class="button button-disabled" aria-disabled="true"><i data-lucide="monitor" aria-hidden="true"></i>Intel Mac <small>Planned</small></span>
-              <span class="button button-disabled" aria-disabled="true"><i data-lucide="panels-top-left" aria-hidden="true"></i>Windows <small>Planned</small></span>
-            </div>
-          </div>
-        </article>
-
-        <article class="catalog-item">
-          <div class="catalog-visual catalog-screenshot">
-            <img src="assets/snaptask-hero.jpg" alt="The SnapTask capture box floating over a document, with a task typed in and Tomorrow selected.">
-          </div>
-          <div class="catalog-copy">
-            <div class="catalog-meta"><span class="available">Public beta</span><span>Apple Silicon Mac</span><span>Free</span></div>
-            <h2>SnapTask</h2>
-            <p>Turn a passing thought into a Google Task or Calendar event with one keyboard shortcut, without leaving what you are doing.</p>
-            <ul class="catalog-points">
-              <li><i data-lucide="check" aria-hidden="true"></i>Free, with no licence or account</li>
-              <li><i data-lucide="check" aria-hidden="true"></i>No system permissions required</li>
-              <li><i data-lucide="check" aria-hidden="true"></i>Files into any of your lists or calendars</li>
-            </ul>
-            <div class="catalog-actions">
-              <a class="button button-quiet" href="snaptask.html">View SnapTask <i data-lucide="arrow-right" aria-hidden="true"></i></a>
-            </div>
-            <div class="platform-options" role="group" aria-label="SnapTask platform downloads">
-              <a class="button button-primary platform-available" href="https://github.com/EnvelopesApp/snaptask-updates/releases/latest/download/SnapTask.dmg"><i data-lucide="download" aria-hidden="true"></i>Download for Apple Silicon</a>
-              <span class="button button-disabled" aria-disabled="true"><i data-lucide="monitor" aria-hidden="true"></i>Intel Mac <small>Planned</small></span>
-              <span class="button button-disabled" aria-disabled="true"><i data-lucide="panels-top-left" aria-hidden="true"></i>Windows <small>Planned</small></span>
-            </div>
-          </div>
-        </article>
-
-        <article class="catalog-item">
-          <div class="catalog-visual catalog-screenshot envelopes-card-visual">
-            <img src="assets/envelopes-budget.jpg" alt="Envelopes budgeting app showing ready to assign money and envelope categories.">
-          </div>
-          <div class="catalog-copy">
-            <div class="catalog-meta"><span class="available">Available</span><span>iPhone and iPad</span><span>Android planned</span></div>
-            <h2>Envelopes</h2>
-            <p>Envelope budgeting for people who want to give every dollar a job without linking a bank account. Plan bills, track spending, and optionally sync your own devices.</p>
-            <ul class="catalog-points">
-              <li><i data-lucide="check" aria-hidden="true"></i>14-day free trial</li>
-              <li><i data-lucide="check" aria-hidden="true"></i>$2.99/month or $24.99/year</li>
-              <li><i data-lucide="check" aria-hidden="true"></i>No bank login or ads</li>
-              <li><i data-lucide="check" aria-hidden="true"></i>Optional cloud sync</li>
-            </ul>
-            <div class="catalog-actions">
-              <a class="button button-quiet" href="envelopes.html">View Envelopes <i data-lucide="arrow-right" aria-hidden="true"></i></a>
-            </div>
-            <div class="platform-options" id="envelopes-downloads" role="group" aria-label="Envelopes app links">
-              <a class="button button-primary platform-available" href="https://apps.apple.com/us/app/envelopes-the-budgeting-app/id6782375480"><i data-lucide="smartphone" aria-hidden="true"></i>View on the App Store</a>
-              <span class="button button-disabled" aria-disabled="true"><i data-lucide="panels-top-left" aria-hidden="true"></i>Android <small>Planned</small></span>
-            </div>
-          </div>
-        </article>
-
-        <div class="catalog-coming">
-          <div><i data-lucide="plus" aria-hidden="true"></i></div>
-          <p class="eyebrow">More room on the shelf</p>
-          <h2>More apps will appear here.</h2>
-          <p>Each new product gets its own page while this catalog remains the simple place to find everything.</p>
+          <div class="mini"><span class="off">Mute swearing</span><span><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg>Plays anywhere</span><span class="off">Subtitles</span></div>
+        </div>
+        <div class="duo">
+          <div class="panel"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#shield"/></svg><div><b>Drive healthy</b><span>Checked last night</span></div></div>
+          <div class="panel"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#backup"/></svg><div><b>Backed up</b><span>To a second drive, 3:12&nbsp;AM</span></div></div>
         </div>
       </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="shell footer-grid">
-      <div><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><span></span></span><span>Built Useful</span></a><p>Small, private tools made to solve real problems.</p></div>
-      <div class="footer-links"><a href="cleancut.html">CleanCut</a><a href="polishkey.html">PolishKey</a><a href="snaptask.html">SnapTask</a><a href="envelopes.html">Envelopes</a><a href="apps.html">Apps</a><a href="about.html">About</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></div>
-      <div class="footer-contact"><span>Support</span><a href="mailto:Envelopes.app.com@gmail.com">Envelopes.app.com@gmail.com</a></div>
     </div>
-    <div class="shell footer-bottom"><span>© 2026 Envelopes. All rights reserved.</span><span>Private tools for real work</span></div>
-  </footer>
+  </div>
+</section>
+
+<section class="strip" aria-label="In short">
+  <ul class="wrap">
+    <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#mac"/></svg>Runs on your Mac</li>
+    <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#shield"/></svg>Videos never uploaded</li>
+    <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#videos"/></svg>3 videos free</li>
+    <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#price"/></svg><span><span data-cfg="price">$19.99</span> once</span></li>
+  </ul>
+</section>
+
+<section class="overview" id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow">Everything it does</p>
+      <h2 id="features-title"><span class="nb">Pick the jobs you want.</span> <span class="nb">Skip the rest.</span></h2>
+      <p>Each one works on its own. Turn on one, a few, or all of them, for one video or a whole library.</p>
+    </div>
+    <ul class="tiles">
+      <li><a class="tile" href="#mute"><span class="ic"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#mute"/></svg></span><h3>Mutes the swearing</h3><p>Listens on your Mac and mutes the words on your list. No captions needed.</p></a></li>
+      <li><a class="tile" href="#sound"><span class="ic"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#undo"/></svg></span><h3>Keeps the original sound</h3><p>Always. Change your list later and it mutes again to match.</p></a></li>
+      <li><a class="tile" href="#plays"><span class="ic"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#tv"/></svg></span><h3>Makes it play</h3><p>An MP4 for your TV, console, phone and Plex. HDR color fixed.</p></a></li>
+      <li><a class="tile" href="#subtitles"><span class="ic"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#cc"/></svg></span><h3>Adds subtitles</h3><p>English, made from the audio. Or it keeps the ones you’ve got.</p></a></li>
+      <li><a class="tile" href="#folders"><span class="ic"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#folder"/></svg></span><h3>Looks after folders</h3><p>Does every video in a folder, then each new one that shows up.</p></a></li>
+      <li><a class="tile" href="#one"><span class="ic"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#videos"/></svg></span><h3>Does just one, too</h3><p>Drop in a single video, a batch, or a whole folder at once.</p></a></li>
+      <li><a class="tile" href="#drives"><span class="ic"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#drive"/></svg></span><h3>Checks your drives</h3><p>Health report, self-test and a full read-through, at night.</p></a></li>
+      <li><a class="tile" href="#backup"><span class="ic"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#backup"/></svg></span><h3>Keeps a second copy</h3><p>On another drive, with every copy read back and compared.</p></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="feature" id="folders" aria-labelledby="folders-title">
+  <div class="wrap">
+    <div class="copy">
+      <p class="eyebrow">Looks after folders</p>
+      <h2 id="folders-title"><span class="nb">Point it at your library.</span> <span class="nb">Walk away.</span></h2>
+      <p class="say">Pick a folder and tick the jobs you want. CleanCut works through every video in it, then does the same for each new one when it shows up.</p>
+      <ul class="points">
+        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg><span>Works in place. If you use Plex, it notices the changed file by itself.</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg><span>The original it replaces goes to the Trash, so you can still get it back.</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg><span>Steps aside while you clean something else, then picks up where it left off.</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg><span>A video with several sound tracks is left alone.</span></li>
+      </ul>
+      <p class="pairs">Works with one job ticked or all three.</p>
+    </div>
+    <div class="card">
+      <p class="label">A new video lands in your Movies folder</p>
+      <ol class="tl">
+        <li><span class="n start"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#plus"/></svg></span><span><b>Spotted</b><small>VIDEO_0042.mkv · 1 h 36 min</small></span><time>3:02 PM</time></li>
+        <li><span class="n"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg></span><span><b>Swearing muted</b><small>14 words, original sound kept</small></span><time>3:09 PM</time></li>
+        <li><span class="n"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg></span><span><b>Made to play anywhere</b><small>MP4, with HDR turned into normal color</small></span><time>3:17 PM</time></li>
+        <li><span class="n"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg></span><span><b>Subtitles added</b><small>English, cleaned to match</small></span><time>3:17 PM</time></li>
+        <li><span class="n"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg></span><span><b>Back in its place</b><small>VIDEO_0042.mp4 · the old file is in the Trash</small></span><time>3:18 PM</time></li>
+      </ol>
+      <p class="note"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#info"/></svg><span>Sample times. Real ones depend on the video and your Mac.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="feature flip" id="mute" aria-labelledby="mute-title">
+  <div class="wrap">
+    <div class="copy">
+      <p class="eyebrow">Mute the swearing</p>
+      <h2 id="mute-title">Keep the movie. Lose the language.</h2>
+      <p class="say">CleanCut listens to the audio on your Mac and mutes the words on your list. No captions needed.</p>
+      <ul class="points">
+        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg><span>Your list, your call. Add a word or drop one, anytime.</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg><span>Only that moment goes quiet. The music and everything around it stay.</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg><span>It’s really good, not perfect. If one slips through, there’s a fix for that.</span></li>
+      </ul>
+      <p class="pairs">Works on its own. Goes well with subtitles.</p>
+    </div>
+    <div class="card">
+      <div class="speech before" role="img" aria-label="Before: the sound of the line “Who left the d-word gate open again?”, with the d-word as loud as the rest.">
+        <p class="label">Before <em>41:05</em></p>
+        <div class="words">
+          <div class="w" style="--d:5"><div class="bars"><i style="--h:62"></i><i style="--h:45"></i><i style="--h:68"></i><i style="--h:40"></i><i style="--h:34"></i></div><span>Who</span></div>
+          <div class="w" style="--d:5"><div class="bars"><i style="--h:28"></i><i style="--h:73"></i><i style="--h:69"></i><i style="--h:49"></i><i style="--h:38"></i></div><span>left</span></div>
+          <div class="w" style="--d:4"><div class="bars"><i style="--h:48"></i><i style="--h:83"></i><i style="--h:23"></i><i style="--h:31"></i></div><span>the</span></div>
+          <div class="w hit" style="--d:6"><div class="bars"><i style="--h:41"></i><i style="--h:67"></i><i style="--h:60"></i><i style="--h:97"></i><i style="--h:47"></i><i style="--h:50"></i></div><span>d***</span></div>
+          <div class="w" style="--d:6"><div class="bars"><i style="--h:28"></i><i style="--h:25"></i><i style="--h:66"></i><i style="--h:22"></i><i style="--h:78"></i><i style="--h:37"></i></div><span>gate</span></div>
+          <div class="w" style="--d:6"><div class="bars"><i style="--h:55"></i><i style="--h:37"></i><i style="--h:32"></i><i style="--h:57"></i><i style="--h:32"></i><i style="--h:64"></i></div><span>open</span></div>
+          <div class="w" style="--d:8"><div class="bars"><i style="--h:23"></i><i style="--h:67"></i><i style="--h:33"></i><i style="--h:35"></i><i style="--h:66"></i><i style="--h:64"></i><i style="--h:48"></i><i style="--h:44"></i></div><span>again</span></div>
+        </div>
+      </div>
+      <div class="speech after" role="img" aria-label="After: the same line. The d-word is a flat, quiet gap. Every other word is unchanged.">
+        <p class="label">After <em>One word, about half a second</em></p>
+        <div class="words">
+          <div class="w" style="--d:5"><div class="bars"><i style="--h:62"></i><i style="--h:45"></i><i style="--h:68"></i><i style="--h:40"></i><i style="--h:34"></i></div><span>Who</span></div>
+          <div class="w" style="--d:5"><div class="bars"><i style="--h:28"></i><i style="--h:73"></i><i style="--h:69"></i><i style="--h:49"></i><i style="--h:38"></i></div><span>left</span></div>
+          <div class="w" style="--d:4"><div class="bars"><i style="--h:48"></i><i style="--h:83"></i><i style="--h:23"></i><i style="--h:31"></i></div><span>the</span></div>
+          <div class="w hit" style="--d:6"><div class="bars"><i style="--h:41"></i><i style="--h:67"></i><i style="--h:60"></i><i style="--h:97"></i><i style="--h:47"></i><i style="--h:50"></i></div><span>quiet</span></div>
+          <div class="w" style="--d:6"><div class="bars"><i style="--h:28"></i><i style="--h:25"></i><i style="--h:66"></i><i style="--h:22"></i><i style="--h:78"></i><i style="--h:37"></i></div><span>gate</span></div>
+          <div class="w" style="--d:6"><div class="bars"><i style="--h:55"></i><i style="--h:37"></i><i style="--h:32"></i><i style="--h:57"></i><i style="--h:32"></i><i style="--h:64"></i></div><span>open</span></div>
+          <div class="w" style="--d:8"><div class="bars"><i style="--h:23"></i><i style="--h:67"></i><i style="--h:33"></i><i style="--h:35"></i><i style="--h:66"></i><i style="--h:64"></i><i style="--h:48"></i><i style="--h:44"></i></div><span>again</span></div>
+        </div>
+      </div>
+      <div class="wordlist">Your list: <span class="chip">134 words</span><span class="chip">+ Add a word</span></div>
+      <p class="note"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#info"/></svg><span>A drawing of the sound, not a recording. Your 3 free videos are the real test.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="feature" id="sound" aria-labelledby="sound-title">
+  <div class="wrap">
+    <div class="copy">
+      <p class="eyebrow">Your original sound</p>
+      <h2 id="sound-title">Change your mind whenever.</h2>
+      <p class="say">However you clean a video, CleanCut keeps its original sound. Change your word list next month and it mutes the videos it cleaned again to match.</p>
+      <ul class="points">
+        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg><span>Nothing to listen to again. It already knows what was said.</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg><span>Take a word off the list and it comes back, just as it was.</span></li>
+      </ul>
+      <p class="pairs">Comes with muting. Nothing to turn on.</p>
+    </div>
+    <div class="card">
+      <p class="label">Your word list</p>
+      <div class="listbox">
+        <span class="chip" aria-hidden="true">••••</span><span class="chip" aria-hidden="true">•••••</span><span class="chip" aria-hidden="true">••••••</span><span class="sr">Three words, hidden.</span>
+        <span class="chip new" id="new-word" hidden>crud</span>
+        <button class="btn btn-ghost" type="button" id="add-word">Add “crud”</button>
+      </div>
+      <ul class="rows" id="recut">
+        <li><span class="ficon"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#film"/></svg></span><div><div class="fname">The Long Field.mp4</div><div class="fmeta">Cleaned in October</div></div><div class="count" data-was="14" data-now="16"><b>14</b>muted</div></li>
+        <li><span class="ficon"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#film"/></svg></span><div><div class="fname">VIDEO_0042.mp4</div><div class="fmeta">Cleaned last week</div></div><div class="count" data-was="9" data-now="12"><b>9</b>muted</div></li>
+        <li><span class="ficon"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#film"/></svg></span><div><div class="fname">VIDEO_0107.mp4</div><div class="fmeta">Cleaned yesterday</div></div><div class="count" data-was="3" data-now="3"><b>3</b>muted</div></li>
+      </ul>
+      <p class="note" aria-live="polite"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#undo"/></svg><span id="recut-says">Try it: add a word and see what changes.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="feature flip" id="plays" aria-labelledby="plays-title">
+  <div class="wrap">
+    <div class="copy">
+      <p class="eyebrow">Plays anywhere</p>
+      <h2 id="plays-title">The file your TV won’t open, fixed.</h2>
+      <p class="say">CleanCut makes an MP4 that TVs, game consoles, phones and Plex can all play.</p>
+      <ul class="points">
+        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg><span>HDR gets turned into proper color for a normal TV, so it doesn’t look washed out.</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg><span>Only want it to play? Tick this one and nothing else.</span></li>
+      </ul>
+      <p class="pairs">Works on its own. No muting needed.</p>
+    </div>
+    <div class="card">
+      <div class="files">
+        <div class="file"><div class="fname mono">VIDEO_0042.mkv</div><div class="status bad"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#no"/></svg>TV says “can’t play”</div></div>
+        <svg class="i" aria-hidden="true"><use href="assets/icons.svg#right"/></svg>
+        <div class="file"><div class="fname mono">VIDEO_0042.mp4</div><div class="status good"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#done"/></svg>Plays on the TV</div></div>
+      </div>
+      <div class="still" id="still">
+        <svg class="pic" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B1B5A"/><stop offset=".45" stop-color="#C2456B"/><stop offset=".75" stop-color="#F59A4A"/><stop offset="1" stop-color="#FFD27A"/></linearGradient>
+            <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2A35B"/><stop offset="1" stop-color="#3A2150"/></linearGradient>
+            <g id="scene">
+              <rect width="800" height="400" fill="url(#sky)"/>
+              <circle cx="520" cy="262" r="58" fill="#FFE9A8"/>
+              <path d="M0 280 L120 200 L220 250 L330 170 L450 260 L560 215 L680 270 L800 210 V300 H0z" fill="#5B2A63"/>
+              <path d="M0 300 L90 255 L200 290 L300 240 L420 296 L540 262 L660 300 L800 262 V320 H0z" fill="#3B1C4D"/>
+              <rect y="300" width="800" height="100" fill="url(#sea)"/>
+              <path d="M470 312h100M455 328h130M480 344h80M495 360h50" stroke="#FFE9A8" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+            </g>
+          </defs>
+          <use href="#scene"/>
+        </svg>
+        <svg class="pic flat" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#scene"/></svg>
+        <span class="divider"></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Slide between the washed-out picture and the fixed one">
+        <span class="knob"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#slide"/></svg></span>
+        <span class="lab l">HDR on a normal TV</span>
+        <span class="lab r">After CleanCut</span>
+      </div>
+      <p class="note"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#info"/></svg><span>A drawn example. Slide it to compare.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="feature" id="subtitles" aria-labelledby="subtitles-title">
+  <div class="wrap">
+    <div class="copy">
+      <p class="eyebrow">Subtitles</p>
+      <h2 id="subtitles-title">Subtitles, even when there weren’t any.</h2>
+      <p class="say">CleanCut can write English subtitles straight from the audio.</p>
+      <ul class="points">
+        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg><span>If muting’s on, they’re cleaned to match, so nothing surprises you on screen.</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg><span>The video already has some? It can keep those instead.</span></li>
+      </ul>
+      <p class="pairs">Works on its own. Goes well with muting.</p>
+    </div>
+    <div class="card">
+      <div class="frame">
+        <svg class="pic" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1530"/><stop offset=".7" stop-color="#1E3A5F"/><stop offset="1" stop-color="#2E4F73"/></linearGradient></defs>
+          <rect width="800" height="450" fill="url(#night)"/>
+          <circle cx="655" cy="84" r="30" fill="#F4F1DE"/>
+          <path d="M0 214 Q160 168 330 204 T800 178 V450 H0z" fill="#12233F"/>
+          <path d="M0 274 Q220 232 460 264 T800 244 V450 H0z" fill="#0A1224"/>
+          <path d="M150 222l72-54 72 54z" fill="#24385C"/><path d="M166 220h112v52H166z" fill="#1B2C49"/>
+          <rect x="188" y="234" width="24" height="22" fill="#F7C75B"/><rect x="236" y="234" width="20" height="36" fill="#0F1D36"/>
+          <g stroke="#6F86A8" stroke-width="7" stroke-linecap="round"><path d="M400 318V262M500 312V256M690 304V250M790 300V246M400 280L500 274M400 300L500 294M690 268L790 263M690 288L790 283"/></g>
+          <g stroke="#A9BCD6" stroke-width="7" stroke-linecap="round"><path d="M500 274L574 316M500 294L570 334M574 306V340"/></g>
+        </svg>
+        <span class="tag" aria-hidden="true">CC</span>
+        <p class="caption" id="caption">Who left the d*** gate open again?</p>
+      </div>
+      <div class="seg" id="seg" role="group" aria-label="Muting">
+        <button type="button" data-v="on" aria-pressed="true">Muting on</button>
+        <button type="button" data-v="off" aria-pressed="false">Muting off <small>(one mild word)</small></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="feature flip" id="one" aria-labelledby="one-title">
+  <div class="wrap">
+    <div class="copy">
+      <p class="eyebrow">One video or a whole folder</p>
+      <h2 id="one-title">Just the one? That’s fine too.</h2>
+      <p class="say">Drop in a single video, a batch, or a whole folder at once. Tick what you want done and let it run.</p>
+      <ul class="points">
+        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg><span>Your first 3 videos are free, so you can try it on ones you know.</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg><span>Keep the original file, or have CleanCut replace it. Then the old one goes to the Trash.</span></li>
+      </ul>
+      <p class="pairs">Like what it did to a folder? Tick “Keep doing this” and it looks after it from then on.</p>
+    </div>
+    <div class="window" role="img" aria-label="Three videos in CleanCut’s list. The Long Field is done, VIDEO_0042 is being cleaned, and VIDEO_0107 is waiting its turn. Mute swearing and Plays anywhere are ticked, Subtitles isn’t.">
+      <div class="titlebar"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i><span>CleanCut</span></div>
+      <div class="app">
+        <p class="h">Clean videos</p>
+        <div class="panel">
+          <ul class="queue">
+          <li><span class="tick"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg></span><span class="ficon"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#film"/></svg></span><div><div class="fname">The Long Field.mkv</div><div class="fmeta">14 words muted, saved as MP4</div></div><span class="pill plain">Done</span></li>
+          <li><span class="tick"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg></span><span class="ficon"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#film"/></svg></span><div><div class="fname">VIDEO_0042.mkv</div><div class="fmeta">Listening for swearing…</div></div><span class="pill">Cleaning</span></li>
+          <li><span class="tick"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg></span><span class="ficon"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#film"/></svg></span><div><div class="fname">VIDEO_0107.mov</div><div class="fmeta">MOV · 1.10 GB · waiting its turn</div></div><span class="pill plain">Ready</span></li>
+          </ul>
+        </div>
+        <div class="mini"><span><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg>Mute swearing</span><span><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg>Plays anywhere (MP4)</span><span class="off">Subtitles</span></div>
+        <div class="panel">
+          <div class="fname">Cleaning 2 of 3</div>
+          <div class="bar"><i style="width:46%"></i></div>
+        </div>
+        <div class="drop">Drop more videos or a folder here</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="feature" id="drives" aria-labelledby="drives-title">
+  <div class="wrap">
+    <div class="copy">
+      <p class="eyebrow">Drive care</p>
+      <h2 id="drives-title">Your drives, checked while you sleep.</h2>
+      <p class="say">Big libraries live on big drives, and drives wear out. CleanCut can check yours at night and tell you early if one starts to go.</p>
+      <ul class="points">
+        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg><span>Reads the drive’s own health report, when the drive passes one on. Some USB cases don’t.</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg><span>Runs the drive’s self-test and a quick write check.</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg><span>Reads it end to end, a bit each night, looking for bad spots.</span></li>
+      </ul>
+      <p class="pairs">Works on its own. No check catches everything, which is what the next one’s for.</p>
+    </div>
+    <div class="card">
+      <div class="drive">
+        <span class="ficon"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#drive"/></svg></span>
+        <div><div class="fname">Library drive</div><div class="fmeta">8 TB · 5.1 TB used</div></div>
+        <span class="pill">Healthy</span>
+      </div>
+      <ul class="checks">
+        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#done"/></svg><span><b>Health report</b><small>Good · 34°C · 8 months of running</small></span><span class="when">Today</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#done"/></svg><span><b>Self-test</b><small>Passed</small></span><span class="when">Sunday, 1:04 AM</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#done"/></svg><span><b>Write check</b><small>Wrote a test file and read it back</small></span><span class="when">Sunday, 1:07 AM</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#done"/></svg><span><b>Full read-through</b><small>No bad spots</small></span><span class="when">Finished Tuesday night</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="feature flip" id="backup" aria-labelledby="backup-title">
+  <div class="wrap">
+    <div class="copy">
+      <p class="eyebrow">Backup copy</p>
+      <h2 id="backup-title">And a second copy, if you want one.</h2>
+      <p class="say">Pick another drive and CleanCut keeps a copy there: just the folders it looks after, or everything on the drive.</p>
+      <ul class="points">
+        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg><span>Every copy is read back and compared with the original.</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg><span>Replaced or deleted something? The old one stays on the backup for 30 days.</span></li>
+      </ul>
+      <p class="pairs">Works on its own. Off until you set it up.</p>
+    </div>
+    <div class="card" id="backup-card">
+      <div class="drive">
+        <span class="ficon"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#backup"/></svg></span>
+        <div><div class="fname">Copy to: Backup drive</div><div class="fmeta">Try the choices</div></div>
+      </div>
+      <fieldset class="setup">
+        <legend class="label">What to back up</legend>
+        <label class="opt"><input type="radio" name="what" value="folders" checked><span><b>The folders it looks after</b>Movies and Home videos</span></label>
+        <label class="opt"><input type="radio" name="what" value="all"><span><b>Everything on the drive</b>Every other file and folder too</span></label>
+      </fieldset>
+      <fieldset class="setup">
+        <legend class="label">How often</legend>
+        <label class="opt"><input type="radio" name="when" value="new"><span><b>After each new video</b>Soon after it’s added</span></label>
+        <label class="opt"><input type="radio" name="when" value="night" checked><span><b>Every night</b>Only what changed</span></label>
+        <label class="opt"><input type="radio" name="when" value="week"><span><b>Every week</b>One night a week</span></label>
+      </fieldset>
+      <div class="standing" aria-live="polite"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#done"/></svg><span><b id="standing-top">Up to date, 3:12 AM</b><span id="standing-says">Your folders, copied every night. Every copy was read back and matches.</span></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="care" aria-labelledby="care-title">
+  <div class="wrap">
+    <div class="center"><h2 id="care-title">Good to know before you start.</h2></div>
+    <ul>
+      <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#mac"/></svg><b>It stays on your Mac</b>The listening, muting and converting happen right there. Your videos are never uploaded.</li>
+      <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#mute"/></svg><b>It’s good, not perfect</b>Now and then a word gets by, like when it’s mumbled or buried in noise.</li>
+      <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#tracks"/></svg><b>It leaves some alone</b>In a folder it looks after, a video with several sound tracks stays as it is.</li>
+      <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#trash"/></svg><b>Nothing’s gone for good</b>An original it replaces goes to the Trash. You can bring it back until you empty it.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="mix" id="mix" aria-labelledby="mix-title">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow">Try a mix</p>
+      <h2 id="mix-title"><span class="nb">Tick what you want.</span> <span class="nb">See what you get.</span></h2>
+      <p>Nothing ticked? CleanCut leaves it alone.</p>
+    </div>
+    <div class="mixbox">
+      <fieldset class="pick">
+        <legend class="sr">Jobs</legend>
+        <div class="presets" id="presets">
+          <button class="preset" type="button" data-p="mute" aria-pressed="true">Just the audio</button>
+          <button class="preset" type="button" data-p="mp4" aria-pressed="false">Just make it play</button>
+          <button class="preset" type="button" data-p="all" aria-pressed="false">Everything</button>
+        </div>
+        <div class="boxes" id="boxes">
+          <label class="box"><input type="checkbox" name="mute" checked><span><b>Mute swearing</b><span>The words on your list go quiet.</span></span></label>
+          <label class="box"><input type="checkbox" name="mp4"><span><b>Plays anywhere (MP4)</b><span>For TVs, consoles, phones and Plex.</span></span></label>
+          <label class="box"><input type="checkbox" name="subs"><span><b>Subtitles</b><span>English, made from the audio.</span></span></label>
+          <label class="box keep"><input type="checkbox" name="keep"><span><b>Keep doing this for new videos</b><span>Turns a one-time clean into a folder it looks after.</span></span></label>
+        </div>
+      </fieldset>
+      <div class="out">
+        <div>
+          <p class="label">You add</p>
+          <div class="panel"><span class="ficon"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#folder"/></svg></span><div><div class="fname">Movies folder</div><div class="fmeta">671 videos, some won’t play on the TV</div></div></div>
+        </div>
+        <svg class="i down" aria-hidden="true"><use href="assets/icons.svg#right"/></svg>
+        <div aria-live="polite">
+          <p class="label">You get</p>
+          <ul class="result" id="result">
+            <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg><span>The swearing goes quiet, and the original sound is kept.</span></li>
+            <li class="alone"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#dash"/></svg><span>The ones that won’t play on the TV still won’t.</span></li>
+            <li class="alone"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#dash"/></svg><span>No subtitles added.</span></li>
+            <li class="alone"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#dash"/></svg><span>One time through. New videos wait for you.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="qa" id="qa" aria-labelledby="qa-title">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow">Quick Q&amp;A</p>
+      <h2 id="qa-title">Fair questions.</h2>
+    </div>
+    <div class="list">
+      <details open><summary><h3>Do I have to use all of it?</h3></summary><div class="answer"><p>Nope. Pick one job or all of them, for one video or a whole folder. Each one works on its own, and you can change your picks anytime.</p></div></details>
+      <details><summary><h3>Will it mess up my originals?</h3></summary><div class="answer"><p>No. If you have it replace a video, the original goes to the Trash first, so you can get it back until you empty it. The original sound is kept either way.</p></div></details>
+      <details><summary><h3>What if a word slips through?</h3></summary><div class="answer"><p>It’s really good, not perfect. If the word isn’t on your list, add it, and CleanCut mutes again from the original sound it kept. If it’s one it should’ve caught, <a class="link" href="support.html#slips">here’s what to do</a>.</p></div></details>
+      <details><summary><h3>Does my Mac have to stay on?</h3></summary><div class="answer"><p>It works while your Mac is on. Turn it off and it picks up where it left off. The drive checks run at night, so leave it on overnight if you want those.</p></div></details>
+      <details><summary><h3>Do I need Plex?</h3></summary><div class="answer"><p>No. Use whatever player you already have. If you do use Plex, the MP4s play there too, and Plex notices the changed files by itself.</p></div></details>
+      <details><summary><h3>Is my stuff private?</h3></summary><div class="answer"><p>Your videos never leave your Mac. The app sends anonymous usage counts, never titles or file names, and you can switch that off in Settings.</p></div></details>
+      <details><summary><h3>Why is it about <span data-cfg="size">2 GB</span>?</h3></summary><div class="answer"><p>The part that does the listening runs on your Mac instead of on someone else’s computer, and it’s big. There’s nothing else for you to install or set up.</p></div></details>
+      <details><summary><h3>What Mac do I need?</h3></summary><div class="answer"><p>A Mac with Apple silicon (M1 or newer) on <span data-cfg="minMac">macOS 14</span> or later. Intel Macs and Windows aren’t supported.</p></div></details>
+      <details><summary><h3>What if I get a new Mac?</h3></summary><div class="answer"><p>Take your license with you. It works on one Mac at a time, and you can move it from Settings whenever you like.</p></div></details>
+      <details><summary><h3>What if it doesn’t work for me?</h3></summary><div class="answer"><p>Try it on 3 videos first, that’s what they’re for. If you’ve bought it and it doesn’t work for you, email us within 14 days and we’ll help you sort it out or refund you.</p></div></details>
+      <details open><summary><h3>Could I build this myself with AI?</h3></summary><div class="answer"><p>Sure, go for it. You could probably build it in three weeks or so. Fully debugging it and getting it to work well will take months, and a lot more than twenty bucks. I’ll be excited to see what you come up with. But if you don’t want to mess with all that, <a class="link" href="#get">get CleanCut here</a>.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="get" id="get" aria-labelledby="get-title">
+  <div class="wrap" id="downloads">
+    <div class="offer">
+      <p class="eyebrow">Get CleanCut</p>
+      <h2 id="get-title">Try it on your own videos.</h2>
+      <p class="price">Your first <b>3 videos are free</b>. Then <b><span data-cfg="price">$19.99</span>, once</b>.</p>
+      <p class="all">Everything above is included.</p>
+      <div class="ctas">
+        <a class="btn btn-primary btn-lg on-mac" data-href="download" href="https://github.com/EnvelopesApp/cleancut-updates/releases/latest/download/CleanCut.dmg"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#download"/></svg>Download free trial</a>
+        <a class="btn btn-primary btn-lg on-touch" data-send href="mailto:?subject=CleanCut%20for%20Mac&amp;body=https%3A%2F%2Fbuiltuseful.com%2F"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#mac"/></svg>Send this to my Mac</a>
+        <a class="btn btn-ghost btn-lg" data-href="checkout" href="https://buy.polar.sh/polar_cl_ecQVRK65Frv7xlwUFgsDpXMhYEspQDliIrXDZ1W9nYR"><span>Buy for <span data-cfg="price">$19.99</span></span></a>
+      </div>
+      <ul class="specs">
+        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#mac"/></svg><span>Mac with Apple silicon, <span data-cfg="minMac">macOS 14</span> or later.</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#download"/></svg><span>About <span data-cfg="size">2 GB</span>. Version <span data-cfg="version">1.0.44</span>.</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#key"/></svg><span>One Mac per license, and you can <a class="link" href="support.html#move">move it</a>.</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#undo"/></svg><span>Doesn’t work for you? <a class="link" href="support.html#refunds">14-day refund help</a>.</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#code"/></svg><span>Uses FFmpeg (LGPL). <a class="link" href="terms.html#ffmpeg">Source and licenses</a></span></li>
+        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#info"/></svg><span>Bought it before? <a class="link" href="support.html#older">Your downloads are on Support</a>.</span></li>
+      </ul>
+    </div>
+    <p class="next">Coming next: check in from your phone, and tidy names.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="#main"><span class="mark"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#mark"/></svg></span>CleanCut <small>by Built Useful</small></a>
+    <ul>
+      <li><a href="support.html">Support</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="terms.html">Terms</a></li>
+      <li><a data-href="email" data-subject="CleanCut" href="mailto:Envelopes.app.com@gmail.com?subject=CleanCut">Email us</a></li>
+    </ul>
+    <p class="right">© 2026 Built Useful · The pictures here are drawings, with made-up names</p>
+  </div>
+</footer>
 </body>
 </html>
