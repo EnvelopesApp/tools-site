@@ -171,28 +171,28 @@
     </div>
     <div class="card" id="demo">
       <div class="seg" id="demo-seg" role="group" aria-label="Which sound">
-        <button type="button" data-v="before" aria-pressed="false">Original <small>(mild)</small></button>
+        <button type="button" data-v="before" aria-pressed="false">Original <small>(two swear words)</small></button>
         <button type="button" data-v="after" aria-pressed="true">Cleaned</button>
       </div>
       <div class="screen">
-        <video id="demo-video" controls playsinline preload="none" width="1280" height="720" poster="assets/demo/poster.jpg" src="assets/demo/muted-both.mp4" aria-label="A ten second cartoon. A farmer finds his gate open and his sheep walking out."></video>
+        <video id="demo-video" controls playsinline preload="none" width="960" height="540" poster="assets/demo/poster.jpg" src="assets/demo/muted-both.mp4" aria-label="Fourteen seconds of the animated movie Sprite Fright. A girl finds little mushroom people in the woods, and then has to fight them off."></video>
         <button class="start" id="demo-start" type="button" hidden><span><svg class="i" aria-hidden="true"><use href="assets/icons.svg#play"/></svg></span>Play with sound</button>
       </div>
-      <p class="said" id="demo-said" aria-hidden="true">Who left the d*** gate open again?</p>
+      <p class="said" id="demo-said" aria-hidden="true">It’s a new species!</p>
       <p class="label">What was muted</p>
       <ul class="mutes">
         <li>
-          <button class="hear" type="button" data-hear="1" aria-label="Hear the original at 0:01"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#play"/></svg></button>
-          <time>0:01</time><span class="word">d***</span><span class="state" id="state-1">Muted</span>
-          <button class="switch" type="button" role="switch" aria-checked="true" data-mute="1" aria-label="Mute the word at 0:01"></button>
+          <button class="hear" type="button" data-hear="1" aria-label="Hear the original at 0:02"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#play"/></svg></button>
+          <time>0:02</time><span class="word">h***</span><span class="state" id="state-1">Muted</span>
+          <button class="switch" type="button" role="switch" aria-checked="true" data-mute="1" aria-label="Mute the word at 0:02"></button>
         </li>
         <li>
-          <button class="hear" type="button" data-hear="2" aria-label="Hear the original at 0:04"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#play"/></svg></button>
-          <time>0:04</time><span class="word">d***</span><span class="state" id="state-2">Muted</span>
-          <button class="switch" type="button" role="switch" aria-checked="true" data-mute="2" aria-label="Mute the word at 0:04"></button>
+          <button class="hear" type="button" data-hear="2" aria-label="Hear the original at 0:11"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#play"/></svg></button>
+          <time>0:11</time><span class="word">b*******</span><span class="state" id="state-2">Muted</span>
+          <button class="switch" type="button" role="switch" aria-checked="true" data-mute="2" aria-label="Mute the word at 0:11"></button>
         </li>
       </ul>
-      <p class="note"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#info"/></svg><span id="demo-note">Our own little cartoon, really cleaned by CleanCut. Switch a word off and play it again.</span></p>
+      <p class="note"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#info"/></svg><span><span id="demo-note">Really cleaned by CleanCut, with “hell” added to its word list. Switch a word off to hear it come back.</span> <span class="credit">Clip: <a class="link" href="https://studio.blender.org/projects/sprite-fright/">Sprite Fright</a> by Blender Studio, <a class="link" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, shortened.</span></span></p>
     </div>
   </div>
 </section>

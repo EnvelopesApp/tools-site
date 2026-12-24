@@ -194,12 +194,12 @@ h2 { color: var(--text); font-size: 44px; line-height: 1.06; letter-spacing: -.0
 .tl time { color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
 
 /* Mute: one spoken line, word by word, before and after */
-.screen { position: relative; margin-top: 14px; border-radius: 12px; overflow: hidden; background: #141a2c; aspect-ratio: 16 / 9; }
+.screen { position: relative; margin-top: 14px; border-radius: 12px; overflow: hidden; background: #000; aspect-ratio: 16 / 9; }
 .screen video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.screen .start { position: absolute; inset: 0; width: 100%; border: 0; cursor: pointer; display: grid; place-content: center; justify-items: center; gap: 10px; background: rgba(9, 12, 22, .34); color: #fff; font-size: 14.5px; font-weight: 650; text-shadow: 0 1px 6px rgba(0, 0, 0, .7); }
+.screen .start { position: absolute; inset: 0; width: 100%; border: 0; cursor: pointer; display: flex; align-items: flex-end; gap: 12px; padding: 14px; background: linear-gradient(0deg, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0) 45%); color: #fff; font-size: 15px; font-weight: 650; line-height: 52px; text-shadow: 0 1px 6px rgba(0, 0, 0, .7); }
 .screen .start[hidden] { display: none; }
-.screen .start span { width: 66px; height: 66px; border-radius: 50%; background: #fff; color: #14161B; display: grid; place-items: center; box-shadow: 0 8px 30px rgba(0, 0, 0, .4); }
-.screen .start .i { width: 28px; height: 28px; }
+.screen .start span { width: 52px; height: 52px; border-radius: 50%; background: #fff; color: #14161B; display: grid; place-items: center; box-shadow: 0 8px 30px rgba(0, 0, 0, .4); }
+.screen .start .i { width: 23px; height: 23px; }
 .screen .start:focus-visible { outline-offset: -5px; border-radius: 12px; }
 .said { min-height: 1.5em; margin: 10px 0 14px; text-align: center; font-size: 16.5px; font-weight: 600; color: var(--text); }
 .mutes { list-style: none; margin: 0; padding: 0; border: 1px solid var(--stroke); border-radius: 12px; overflow: hidden; }
@@ -218,6 +218,7 @@ h2 { color: var(--text); font-size: 44px; line-height: 1.06; letter-spacing: -.0
 @media (prefers-reduced-motion: no-preference) { .switch, .switch::after { transition: background .15s, left .15s; } }
 :root:not(.js) :is(#demo-seg, .mutes, .said) { display: none; }
 #demo-seg { margin-top: 0; }
+#demo .credit { display: block; margin-top: 6px; font-size: 12px; }
 .wordlist { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 14px; font-size: 13px; color: var(--muted); }
 .chip { font-size: 12.5px; font-weight: 650; color: var(--secondary); border: 1px solid var(--stroke); background: var(--recessed); border-radius: 7px; padding: 3px 8px; }
 

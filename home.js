@@ -4,8 +4,8 @@
   const $ = (id) => document.getElementById(id);
   const icon = (name) => `<svg class="i" aria-hidden="true"><use href="assets/icons.svg#${name}"/></svg>`;
 
-  // Mute the swearing: a little cartoon of ours, cleaned by CleanCut four
-  // ways (both words muted, either one, neither), and a list like the app's.
+  // Mute the swearing: fourteen seconds of a movie, cleaned by CleanCut
+  // four ways (both words muted, either one, neither), and a list like the app's.
   const demo = $("demo");
   if (demo) {
     const video = $("demo-video");
@@ -13,9 +13,11 @@
     const said = $("demo-said");
     // From the subtitles CleanCut made: when, and each version's words.
     const lines = [
-      { from: 1.1, to: 3.4, word: 1, on: "Who left the d*** gate open again?", off: "Who left the damn gate open again?" },
-      { from: 4.55, to: 5.5, word: 2, on: "D*** it.", off: "Damn it." },
-      { from: 5.6, to: 7.3, on: "Walter! Get back here!", off: "Walter! Get back here!" }
+      { from: 0.1, to: 1.8, off: "It’s a new species!" },
+      { from: 1.86, to: 4.5, word: 1, on: "What the bloody h*** are those things?", off: "What the bloody hell are those things?" },
+      { from: 4.9, to: 6.1, off: "I don’t want to hurt you." },
+      { from: 6.13, to: 8.3, off: "Just… just keep your distance." },
+      { from: 9.3, to: 12.7, word: 2, on: "All right then, eat salt, you little green b*******!", off: "All right then, eat salt, you little green bastards!" }
     ];
     const muted = { 1: true, 2: true };
     const files = { "true,true": "muted-both", "true,false": "muted-first", "false,true": "muted-second", "false,false": "original" };
@@ -50,7 +52,7 @@
         b.setAttribute("aria-pressed", String(b.dataset.v === "after" ? muted[1] && muted[2] : !muted[1] && !muted[2]));
       });
       $("demo-note").textContent =
-        muted[1] && muted[2] ? "Our own little cartoon, really cleaned by CleanCut. Switch a word off and play it again."
+        muted[1] && muted[2] ? "Really cleaned by CleanCut, with “hell” added to its word list. Switch a word off to hear it come back."
         : muted[1] || muted[2] ? "One word is back, and the other stays quiet. In CleanCut you press Update this video for that."
         : "This is the original sound. CleanCut always keeps it.";
     };

@@ -120,12 +120,16 @@ The share picture is `docs/share-image.html`, photographed:
 - **Version `2.0.0`** (set 2026-12-23): the release isn't out yet. The download is 1.7 GB (1.69, 2026-12-23).
 - **The pictures**: the app windows are drawings of the features, not
   screenshots.
-- **The clip in `#mute`** (`assets/demo/`, since 2.1): a ten second cartoon of
-  our own, cleaned four ways by CleanCut's engine (both words muted, either
-  one, neither). Drawn, scored and cleaned by the scripts in the Auto Download
-  repository's `site-demo/`; the lines' times in `home.js` come from the
-  subtitles it made. **The voice must be one we may use to sell something**: a
-  person who agreed, or a model whose license allows it. Not a macOS voice.
+- **The clip in `#mute`** (`assets/demo/`, since 2.1): two moments of *Sprite
+  Fright* (Blender Studio, 2021), 14 seconds. CC BY 4.0: free to use, cut and
+  change, also to sell something, with the credit under the clip (keep it).
+  Cleaned four ways by CleanCut's engine (both words muted, either one,
+  neither), with "hell" added to the starting word list. Made by `movie.sh`
+  and `clean.py` in the Auto Download repository's `site-demo/`; the lines in
+  `home.js` are the subtitles it made. Other clips looked at: *Tears of Steel*
+  asks that its actors aren't used in advertising; *Night of the Living Dead*
+  is in the public domain, but shows real people. Never put a clip here that
+  isn't free to use to sell something.
 - **Support's words for the app** (Settings › License › Move to another Mac, Activate, Word list, Copy report, Add a folder,
   and its folder `~/Library/Application Support/com.builtuseful.cleancut`): checked against the source 2026-12-23.
 - **The 1.5 GB of listening files** fetched with the first video (Support and
