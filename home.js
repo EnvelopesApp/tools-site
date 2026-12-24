@@ -4,6 +4,96 @@
   const $ = (id) => document.getElementById(id);
   const icon = (name) => `<svg class="i" aria-hidden="true"><use href="assets/icons.svg#${name}"/></svg>`;
 
+  // Mute the swearing: a little cartoon of ours, cleaned by CleanCut four
+  // ways (both words muted, either one, neither), and a list like the app's.
+  const demo = $("demo");
+  if (demo) {
+    const video = $("demo-video");
+    const start = $("demo-start");
+    const said = $("demo-said");
+    // From the subtitles CleanCut made: when, and each version's words.
+    const lines = [
+      { from: 1.1, to: 3.4, word: 1, on: "Who left the d*** gate open again?", off: "Who left the damn gate open again?" },
+      { from: 4.55, to: 5.5, word: 2, on: "D*** it.", off: "Damn it." },
+      { from: 5.6, to: 7.3, on: "Walter! Get back here!", off: "Walter! Get back here!" }
+    ];
+    const muted = { 1: true, 2: true };
+    const files = { "true,true": "muted-both", "true,false": "muted-first", "false,true": "muted-second", "false,false": "original" };
+    let until = 0; // hearing one moment: where it ends, and what to go back to
+    const file = () => `assets/demo/${files[[muted[1], muted[2]]]}.mp4`;
+    const caption = () => {
+      const now = video.currentTime;
+      const line = lines.find((l) => now >= l.from && now < l.to) || (video.currentTime < 0.1 ? lines[0] : null);
+      said.textContent = !line ? "" : !until && line.word && muted[line.word] ? line.on : line.off;
+    };
+    const load = (src, at, play) => {
+      if (video.getAttribute("src") !== src) video.src = src;
+      const go = () => {
+        if (at !== null) video.currentTime = at;
+        if (play) video.play().catch(() => {});
+        caption();
+      };
+      if (video.readyState > 0) go();
+      else {
+        video.addEventListener("loadedmetadata", go, { once: true });
+        if (play || at) video.load();
+      }
+    };
+    const show = () => {
+      [1, 2].forEach((n) => {
+        const sw = demo.querySelector(`[data-mute="${n}"]`);
+        sw.setAttribute("aria-checked", String(muted[n]));
+        sw.closest("li").classList.toggle("off", !muted[n]);
+        $(`state-${n}`).textContent = muted[n] ? "Muted" : "Not muted";
+      });
+      $("demo-seg").querySelectorAll("button").forEach((b) => {
+        b.setAttribute("aria-pressed", String(b.dataset.v === "after" ? muted[1] && muted[2] : !muted[1] && !muted[2]));
+      });
+      $("demo-note").textContent =
+        muted[1] && muted[2] ? "Our own little cartoon, really cleaned by CleanCut. Switch a word off and play it again."
+        : muted[1] || muted[2] ? "One word is back, and the other stays quiet. In CleanCut you press Update this video for that."
+        : "This is the original sound. CleanCut always keeps it.";
+    };
+    // What changed is heard at once, from [at] on; before the first press of
+    // Play, nothing makes a sound by itself.
+    const change = (at) => {
+      until = 0;
+      show();
+      load(file(), start.hidden ? at : null, start.hidden);
+    };
+    const before = (n) => Math.max(0, lines.find((l) => l.word === n).from - 0.4);
+    start.hidden = false;
+    video.controls = false;
+    start.addEventListener("click", () => { video.play().catch(() => {}); });
+    video.addEventListener("play", () => { start.hidden = true; video.controls = true; });
+    video.addEventListener("timeupdate", () => {
+      if (until && video.currentTime >= until) {
+        video.pause();
+        until = 0;
+        load(file(), video.currentTime, false);
+      }
+      caption();
+    });
+    video.addEventListener("ended", caption);
+    demo.addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      if (b.dataset.v) {
+        muted[1] = muted[2] = b.dataset.v === "after";
+        change(0);
+      } else if (b.dataset.mute) {
+        const n = Number(b.dataset.mute);
+        muted[n] = !muted[n];
+        change(before(n));
+      } else if (b.dataset.hear) {
+        const n = Number(b.dataset.hear);
+        until = lines.find((l) => l.word === n).to + 0.2;
+        load("assets/demo/original.mp4", before(n), true);
+      }
+    });
+    show();
+  }
+
   // Your original sound: one more word on the list, and the counts follow.
   const add = $("add-word");
   if (add) {

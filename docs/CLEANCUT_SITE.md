@@ -119,8 +119,13 @@ The share picture is `docs/share-image.html`, photographed:
 
 - **Version `2.0.0`** (set 2026-12-23): the release isn't out yet. The download is 1.7 GB (1.69, 2026-12-23).
 - **The pictures**: the app windows are drawings of the features, not
-  screenshots. The mute picture is a drawing that says so; there is no
-  recording yet. If one is made, it goes in the `#mute` section.
+  screenshots.
+- **The clip in `#mute`** (`assets/demo/`, since 2.1): a ten second cartoon of
+  our own, cleaned four ways by CleanCut's engine (both words muted, either
+  one, neither). Drawn, scored and cleaned by the scripts in the Auto Download
+  repository's `site-demo/`; the lines' times in `home.js` come from the
+  subtitles it made. **The voice must be one we may use to sell something**: a
+  person who agreed, or a model whose license allows it. Not a macOS voice.
 - **Support's words for the app** (Settings › License › Move to another Mac, Activate, Word list, Copy report, Add a folder,
   and its folder `~/Library/Application Support/com.builtuseful.cleancut`): checked against the source 2026-12-23.
 - **The 1.5 GB of listening files** fetched with the first video (Support and

@@ -13,7 +13,7 @@
       "name": "CleanCut",
       "slug": "cleancut",
       "status": "available",
-      "currentVersion": "2.0.1",
+      "currentVersion": "2.1.0",
       "shortDescription": "Mutes the swearing in your videos, makes them play on your TV, adds subtitles, and looks after your folders and drives. On your Mac.",
       "longDescription": "CleanCut works on videos you already have, entirely on your Mac. It can mute the words on your list, make an MP4 that plays on TVs, consoles, phones and Plex, and add English subtitles made from the audio. It keeps the original sound, so a changed word list mutes again to match. It can look after folders, doing each new video as it arrives, check drives at night, and keep a backup copy on a second drive. Each job works on its own.",
       "priceLabel": "$5 a month",
