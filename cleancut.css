@@ -98,6 +98,11 @@ h2 { color: var(--text); font-size: 44px; line-height: 1.06; letter-spacing: -.0
 .nb { display: inline-block; }
 .sub { font-size: 18.5px; line-height: 1.6; color: var(--secondary); margin: 0 0 30px; max-width: 42ch; }
 .sub b { color: var(--text); font-weight: 600; }
+.sub + .sub { margin-top: -14px; }
+.does { list-style: none; padding: 0; margin: 26px 0 0; display: flex; flex-wrap: wrap; gap: 8px; max-width: 540px; }
+.does a { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border: 1px solid var(--stroke); border-radius: 999px; background: var(--ghost); color: var(--body); font-size: 14px; font-weight: 550; text-decoration: none; }
+.does a:hover { border-color: var(--accent); color: var(--text); }
+.does .i { width: 15px; height: 15px; color: var(--accent); }
 .fine { font-size: 14px; color: var(--muted); margin: 0; }
 .center { text-align: center; max-width: 680px; margin: 0 auto 40px; }
 .center > p:not(.eyebrow) { font-size: 18px; color: var(--secondary); margin: 0; }
@@ -422,6 +427,9 @@ summary h3 { margin: 0; font: inherit; }
   .eyebrow { font-size: 12px; margin-bottom: 12px; }
   h1, .page h1 { font-size: 38px; margin-bottom: 16px; }
   .sub { font-size: 16.5px; margin-bottom: 22px; }
+  .sub + .sub { margin-top: -8px; }
+  .does { gap: 7px; margin-top: 22px; justify-content: center; }
+  .does a { font-size: 13.5px; padding: 8px 11px; }
   .hero .ctas, .offer .ctas { flex-direction: column; }
   .hero .ctas .btn, .offer .ctas .btn { width: 100%; }
   .hero .fine { text-align: center; font-size: 13px; }
