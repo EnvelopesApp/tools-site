@@ -34,6 +34,8 @@ stores, sign-in screens and the older pages may point there.
 - `assets/icons.svg`: every icon, by name.
 - `favicon.svg`, `assets/icon-96.png`, `favicon.ico`: the site's icon (Google shows no SVG one).
 - `sitemap.xml`: a new guide goes in there too; `check_site.py` says when it doesn't.
+- `85863e67f55469cc50c86b45010b1116.txt`: the proof that we may tell Bing and others of a new page at once (IndexNow; no account, not a secret):
+  `python3 scripts/tell_search.py` after a page went live. Google has no such thing: Search Console › URL inspection › Request indexing.
 - `styles.css`, `site.js`, `assets/lucide.min.js`: only for the older pages.
 
 Plain HTML, CSS and JavaScript: no build step, no outside fonts or scripts.
