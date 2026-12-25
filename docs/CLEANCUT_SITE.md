@@ -11,6 +11,7 @@ How builtuseful.com is put together since it became CleanCut's own site
 | `support.html` | Install, key, moving a license, refunds, a word that slipped through, folders and drives, update, uninstall, older versions |
 | `privacy.html` | What the app sends, what stays on the Mac, what the site counts |
 | `terms.html` | License, refunds, no warranty, the FFmpeg notice (`#ffmpeg`), who runs it |
+| `guides/` | How-to pages people search for (since 2026-12-25), each in its own folder. Plain pages; `marketing/site/guides.py` in the Auto Download repository wrote them. The prices of other companies on them are checked by hand: look again once a month and change the date |
 | `thanks.html` | After buying. Not in the sitemap, marked noindex |
 | `404.html` | Its links start with `/`, because it is shown at any address |
 | `cleancut.html` | The old address. Forwards to `/`, keeping what follows `?` and `#` |
@@ -31,6 +32,8 @@ stores, sign-in screens and the older pages may point there.
   from `site-config.js`, and the visit counter.
 - `home.js`: the demos on the home page.
 - `assets/icons.svg`: every icon, by name.
+- `favicon.svg`, `assets/icon-96.png`, `favicon.ico`: the site's icon (Google shows no SVG one).
+- `sitemap.xml`: a new guide goes in there too; `check_site.py` says when it doesn't.
 - `styles.css`, `site.js`, `assets/lucide.min.js`: only for the older pages.
 
 Plain HTML, CSS and JavaScript: no build step, no outside fonts or scripts.

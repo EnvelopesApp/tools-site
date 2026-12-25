@@ -407,6 +407,29 @@ summary h3 { margin: 0; font: inherit; }
 .others summary h3 { margin: 0; color: inherit; font: inherit; }
 .updated { margin-top: 40px; font-size: 14px; color: var(--muted); }
 
+/* ---------- Guides ---------- */
+.guide .fine { margin-top: -14px; }
+.guide .eyebrow a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.guide section .card { margin: 18px 0; }
+.guide section > p + p { margin-top: 0; }
+.tablebox { overflow-x: auto; margin: 0 0 18px; border: 1px solid var(--stroke); border-radius: 14px; background: var(--surface); }
+.tablebox table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; color: var(--secondary); }
+.tablebox th, .tablebox td { padding: 12px 14px; text-align: left; vertical-align: top; }
+.tablebox td, .tablebox tbody th { min-width: 132px; }
+.tablebox thead th { font-size: 13px; font-weight: 650; color: var(--muted); }
+.tablebox tbody th { color: var(--text); font-weight: 650; }
+.tablebox tbody tr { border-top: 1px solid var(--stroke); }
+.clip .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.clip video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; background: #000; }
+.clip .credit { display: block; margin-top: 6px; font-size: 12px; }
+.tiles.guides { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.page .tiles li + li { margin-top: 0; }
+@media (max-width: 760px) {
+  .clip .two, .tiles.guides { grid-template-columns: minmax(0, 1fr); }
+  .guide .tile { display: block; }
+  .tablebox table { font-size: 14px; }
+}
+
 /* ---------- Smaller screens ---------- */
 @media (max-width: 1080px) {
   h1 { font-size: 47px; }

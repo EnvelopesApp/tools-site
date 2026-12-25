@@ -91,6 +91,8 @@
     let from = null;
     try { from = document.referrer ? new URL(document.referrer).hostname : null; } catch { /* none */ }
     if (from && cfg.countOn.includes(from)) from = null;
+    // ChatGPT says who sent the visitor in the address instead.
+    if (!from && new URLSearchParams(location.search).get("utm_source") === "chatgpt.com") from = "chatgpt.com";
     fetch(cfg.counter, {
       method: "POST", mode: "cors", keepalive: true, credentials: "omit", referrerPolicy: "origin",
       headers: { "content-type": "application/json" },

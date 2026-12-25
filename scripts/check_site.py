@@ -20,6 +20,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 NEW = ["index.html", "support.html", "privacy.html", "terms.html", "thanks.html", "404.html", "cleancut.html"]
 OLD = ["envelopes.html", "polishkey.html", "snaptask.html", "about.html", "apps.html"]
 SITE = "https://builtuseful.com/"
+# Their folder's name is their address, and they say other companies' prices.
+GUIDES = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.glob("guides/**/index.html"))
 
 
 class Page(HTMLParser):
@@ -72,7 +74,7 @@ def main():
     ap.add_argument("--words")
     args = ap.parse_args()
     cfg = config()
-    pages = {n: Page((ROOT / n).read_text()) for n in NEW + OLD}
+    pages = {n: Page((ROOT / n).read_text()) for n in NEW + GUIDES + OLD}
     icons = set(Page((ROOT / "assets/icons.svg").read_text()).ids)
     wrong, outside = [], {}
 
@@ -100,6 +102,8 @@ def main():
             path, _, anchor = link.partition("#")
             path = path.split("?")[0]
             target = name if not path else (re.sub(r"^\.?/", "", path) or "index.html")
+            if target.endswith("/"):
+                target += "index.html"
             if not (ROOT / target).is_file():
                 wrong.append(f"{name}: {link} goes nowhere")
             elif anchor and target == "assets/icons.svg":
@@ -108,9 +112,19 @@ def main():
             elif anchor and target in pages and anchor not in pages[target].ids:
                 wrong.append(f"{name}: {link} has no such place on {target}")
 
+    # Every guide is in the sitemap, and the other way round.
+    listed = set(re.findall(r"<loc>(.*?)</loc>", (ROOT / "sitemap.xml").read_text()))
+    for name in GUIDES:
+        if SITE + name.removesuffix("index.html") not in listed:
+            wrong.append(f"sitemap.xml: {name} is missing")
+    for url in listed:
+        path = url.removeprefix(SITE) or "index.html"
+        if not (ROOT / (path + "index.html" if path.endswith("/") else path)).is_file():
+            wrong.append(f"sitemap.xml: {url} goes nowhere")
+
     if args.words:
         patterns = [p for p in pathlib.Path(args.words).read_text().splitlines() if p.strip() and not p.startswith("#")]
-        texts = {n: " ".join(pages[n].words) for n in NEW}
+        texts = {n: " ".join(pages[n].words) for n in NEW + GUIDES}
         texts.update({n: (ROOT / n).read_text() for n in ("home.js", "cleancut.js", "site-config.js", "apps.json", "assets/icons.svg", "docs/share-image.html")})
         for name, text in texts.items():
             for p in patterns:
