@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>How to Check and Back Up a Movie Drive on a Mac</title>
+  <meta name="description" content="Is the external drive with your movies still healthy? Four free checks on a Mac, how to make a second copy you can trust, and what to do if it’s failing.">
+  <link rel="canonical" href="https://builtuseful.com/guides/check-and-back-up-movie-drive-mac/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CleanCut for Mac">
+  <meta property="og:title" content="How to Check and Back Up a Movie Drive on a Mac">
+  <meta property="og:description" content="Is the external drive with your movies still healthy? Four free checks on a Mac, how to make a second copy you can trust, and what to do if it’s failing.">
+  <meta property="og:url" content="https://builtuseful.com/guides/check-and-back-up-movie-drive-mac/">
+  <meta property="og:image" content="https://builtuseful.com/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CleanCut for Mac. Your whole library, cleaned up and looked after.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B0C0F" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F6F6F3" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("look");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/cleancut.css">
+  <script src="/site-config.js" defer></script>
+  <script src="/cleancut.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "How to Check and Back Up a Movie Drive on a Mac", "description": "Is the external drive with your movies still healthy? Four free checks on a Mac, how to make a second copy you can trust, and what to do if it’s failing.", "url": "https://builtuseful.com/guides/check-and-back-up-movie-drive-mac/", "image": "https://builtuseful.com/assets/share.png", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}, "publisher": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CleanCut for Mac", "item": "https://builtuseful.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://builtuseful.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "How to Check and Back Up a Movie Drive on a Mac"}]}, {"@type": "VideoObject", "name": "Drive checks and a backup copy in CleanCut for Mac", "description": "Twenty seconds: a library drive is checked at night, then its videos are copied to a second drive and compared.", "thumbnailUrl": "https://builtuseful.com/assets/press/drives-poster.jpg", "uploadDate": "2026-12-25T00:00:00-05:00", "contentUrl": "https://builtuseful.com/assets/press/drives-and-backup.mp4", "duration": "PT20S"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/#features">Features</a>
+      <a href="/#qa">Q&amp;A</a>
+      <a href="/support.html">Support</a>
+      <button class="look" type="button" data-icons="/assets/icons.svg" hidden><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg><span>Light look</span></button>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="/#get">Get CleanCut</a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<div class="page guide">
+  <div class="wrap">
+    <p class="eyebrow"><a href="/guides/">Guides</a></p>
+    <h1>How to check and back up the drive your movies are on</h1>
+    <p class="lead">Movie drives run for years, and then one day one doesn’t. A few free checks on your Mac can warn you early. A second copy covers the day there’s no warning.</p>
+    <p class="fine">By the maker of CleanCut for Mac. Prices and facts checked December 25, 2026. The other names here belong to their own companies, and we’re not connected to any of them.</p>
+<section id="short"><h2>The short answer</h2>
+<div class="tablebox"><table>
+<thead><tr><th>You want</th><th>Try</th><th>Costs</th></tr></thead>
+<tbody>
+<tr><td>A quick yes or no from the drive</td><td>One line in Terminal</td><td>Free</td></tr>
+<tr><td>To know every movie still opens</td><td>Another line, overnight</td><td>Free</td></tr>
+<tr><td>The drive’s full health report</td><td>DriveDx</td><td>$24.99 once, on sale for $19.99 today</td></tr>
+<tr><td>A second copy, now</td><td>Finder, then one line to compare</td><td>Free</td></tr>
+<tr><td>A second copy that keeps itself up to date</td><td>Carbon Copy Cloner</td><td>$49.99 once</td></tr>
+<tr><td>The checks and the copy, for the folders your movies are in</td><td>CleanCut for Mac</td><td>$5 a month</td></tr>
+</tbody></table></div>
+<p>We make CleanCut for Mac, so keep that in mind. If a backup is all you’re after, Carbon Copy Cloner is paid once and does a lot more of that.</p>
+<p>Short on time? Do number 1 today, and number 4 this weekend.</p></section>
+
+<section id="ask"><h2>1. Ask the drive</h2>
+<p>Drives keep an eye on themselves. Open Terminal, put your drive’s name where it says Movies, and press Return:</p>
+<pre class="code"><code>diskutil info "/Volumes/Movies" | grep SMART</code></pre>
+<ul>
+<li><b>Verified:</b> the drive says it’s fine.</li>
+<li><b>Not Supported:</b> the case it’s in doesn’t pass the answer on. That says nothing about the drive.</li>
+<li><b>Failing:</b> copy your movies off it today.</li>
+</ul>
+<p>We tried it on three USB drives with macOS 26.5, and all three answered. Not every USB case does.</p>
+<p><b>What’s annoying:</b> it’s only a yes or a no, and a drive can say yes and still die next week. <a class="link" href="https://binaryfruit.com/drivedx">DriveDx</a> shows the whole report, and which numbers are getting worse. For USB drives its maker says you may need <a class="link" href="https://binaryfruit.com/drivedx/usb-drive-support">an extra driver</a>.</p></section>
+
+<section id="first-aid"><h2>2. Run First Aid, if something acts up</h2>
+<p>In Disk Utility, pick the drive and press First Aid. It checks how the files are organized on the drive, and repairs that if it can. It isn’t a health check for the drive itself. <a class="link" href="https://support.apple.com/en-us/102611">Apple says</a> to have a backup before you start, and to look at the cable and the power, too. A bad cable looks a lot like a bad drive.</p></section>
+
+<section id="read"><h2>3. Read every movie once</h2>
+<p>A bad spot stays hidden until something reads it. That’s how a movie you haven’t opened in two years turns out to be broken. This line reads every file from start to end, and names the ones that won’t read:</p>
+<pre class="code"><code>find "/Volumes/Movies" -type f -exec sh -c 'cat "$1" &gt; /dev/null || echo "Trouble: $1"' _ {} \;</code></pre>
+<p>It doesn’t change anything. If it prints nothing, everything was read. (A line about a hidden folder, like .Trashes, is normal. macOS keeps those to itself.) A drive with 5 TB on it takes around 8 hours, so start it before bed and keep the Mac awake. Once or twice a year is plenty.</p></section>
+
+<section id="copy"><h2>4. Make a second copy</h2>
+<p>This is the part that counts. No check catches everything, and drives do go without a word.</p>
+<ol>
+<li>Get a second drive, as big as the first or bigger.</li>
+<li>Drag your movie folder onto it in Finder. For a big library that’s an overnight job.</li>
+<li>Compare the two. This reads both, and prints only what’s missing or different:</li>
+</ol>
+<pre class="code"><code>diff -rq -x .DS_Store "/Volumes/Movies/Films" "/Volumes/Backup/Films"</code></pre>
+<p><b>What’s annoying:</b> the copy is only as fresh as the last time you did it. <a class="link" href="https://bombich.com/">Carbon Copy Cloner</a> does it on a schedule, and can read the copies back to check them. Try it for 30 days.</p>
+<p>Time Machine is great for the Mac itself. For a big movie drive it’s a squeeze: Apple wants <a class="link" href="https://support.apple.com/en-us/104984">a disk that’s only for Time Machine</a>, and in its Options you’d have to check that your movie drive isn’t on the list of things it skips.</p>
+<p>And two drives that mirror each other aren’t a backup. Delete a movie by mistake, and it’s gone from both.</p></section>
+
+<section id="cleancut"><h2>5. Or let CleanCut for Mac do it</h2>
+<p>If CleanCut already looks after your movie folder, turn on <b>Drive care</b> and <b>Backup copy</b>. Each works without the other.</p>
+<div class="card clip"><video controls playsinline preload="none" width="1600" height="900" poster="/assets/press/drives-poster.jpg" src="/assets/press/drives-and-backup.mp4" aria-label="Twenty seconds, with music: a library drive is checked at night, then its videos are copied to a second drive and compared"></video><p class="note"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info"/></svg><span>Drawn for the video, with made-up numbers.</span></p></div>
+<ul>
+<li>At night it reads the drive’s health report, runs its self-test, writes a small file and reads it back, and reads your videos through, a bit each night.</li>
+<li>It copies your folders, or everything on the drive, to a second one. After each new video, every night or every week. Every copy is read back and compared.</li>
+<li>The copies are normal files in a folder named CleanCut Backup. Something you deleted by mistake stays there for 30 days.</li>
+</ul>
+<p><b>What it doesn’t do:</b> it can’t see inside a case that won’t pass the report on, it can’t repair a drive, and it needs both drives plugged into the Mac.</p></section>
+
+<section id="failing"><h2>If a drive is on its way out</h2>
+<ol>
+<li>Stop putting new things on it.</li>
+<li>Copy what you can’t get again first. Home videos and photos before movies.</li>
+<li>If it clicks, or keeps vanishing, try another cable and another port once. If that doesn’t help, unplug it. For things that matter, ask a recovery service before you try anything else.</li>
+<li>Give the new drive the exact name of the old one, with the same folders on it. On a Mac, that’s how Plex finds everything where it was.</li>
+</ol>
+<p>Two copies in one room are fine for movies. Photos and home videos deserve a third one somewhere else.</p></section>
+<section><div class="card contact"><div><p class="addr">Want it done while you sleep?</p><p>Try CleanCut on 3 videos. No card needed.</p></div><a class="btn btn-primary btn-lg" href="/#get">Try 3 videos free</a></div></section>
+<section id="more"><h2>More guides</h2><ul class="jump"><li><a href="/guides/plex-profanity-filter/">Plex has no profanity filter. Here’s what works.</a></li><li><a href="/guides/make-movie-subtitles-mac/">How to make subtitles for a movie on a Mac</a></li></ul></section>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut <small>by Built Useful</small></a>
+    <ul>
+      <li><a href="/guides/">Guides</a></li>
+      <li><a href="/support.html">Support</a></li>
+      <li><a href="/privacy.html">Privacy</a></li>
+      <li><a href="/terms.html">Terms</a></li>
+      <li><a href="/press.html">Press</a></li>
+      <li><a data-href="email" data-subject="CleanCut" href="mailto:Envelopes.app.com@gmail.com?subject=CleanCut">Email us</a></li>
+    </ul>
+    <p class="right">© 2026 Built Useful</p>
+  </div>
+</footer>
+</body>
+</html>
