@@ -1,7 +1,7 @@
 # The CleanCut site
 
 How builtuseful.com is put together since it became CleanCut's own site
-(built 2026-12-23 on the branch `launch/cleancut`, not live yet).
+(live since 2026-12-23; the version for 2.1, with the guides, since 2026-12-25).
 
 ## The pages
 
