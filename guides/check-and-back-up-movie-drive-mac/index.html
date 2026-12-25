@@ -55,7 +55,7 @@
 <thead><tr><th>You want</th><th>Try</th><th>Costs</th></tr></thead>
 <tbody>
 <tr><td>A quick yes or no from the drive</td><td>One line in Terminal</td><td>Free</td></tr>
-<tr><td>To know every movie still opens</td><td>Another line, overnight</td><td>Free</td></tr>
+<tr><td>To know every movie can still be read</td><td>Another line, overnight</td><td>Free</td></tr>
 <tr><td>The drive’s full health report</td><td>DriveDx</td><td>$24.99 once, on sale for $19.99 today</td></tr>
 <tr><td>A second copy, now</td><td>Finder, then one line to compare</td><td>Free</td></tr>
 <tr><td>A second copy that keeps itself up to date</td><td>Carbon Copy Cloner</td><td>$49.99 once</td></tr>
@@ -69,19 +69,21 @@
 <pre class="code"><code>diskutil info "/Volumes/Movies" | grep SMART</code></pre>
 <ul>
 <li><b>Verified:</b> the drive says it’s fine.</li>
-<li><b>Not Supported:</b> the case it’s in doesn’t pass the answer on. That says nothing about the drive.</li>
+<li><b>Not Supported:</b> your Mac can’t get an answer, mostly because of the case the drive is in. That says nothing about the drive.</li>
 <li><b>Failing:</b> copy your movies off it today.</li>
+<li><b>Nothing at all:</b> check the name. It has to be exactly as Finder shows it.</li>
 </ul>
 <p>We tried it on three USB drives with macOS 26.5, and all three answered. Not every USB case does.</p>
 <p><b>What’s annoying:</b> it’s only a yes or a no, and a drive can say yes and still die next week. <a class="link" href="https://binaryfruit.com/drivedx">DriveDx</a> shows the whole report, and which numbers are getting worse. For USB drives its maker says you may need <a class="link" href="https://binaryfruit.com/drivedx/usb-drive-support">an extra driver</a>.</p></section>
 
 <section id="first-aid"><h2>2. Run First Aid, if something acts up</h2>
-<p>In Disk Utility, pick the drive and press First Aid. It checks how the files are organized on the drive, and repairs that if it can. It isn’t a health check for the drive itself. <a class="link" href="https://support.apple.com/en-us/102611">Apple says</a> to have a backup before you start, and to look at the cable and the power, too. A bad cable looks a lot like a bad drive.</p></section>
+<p>In Disk Utility, choose View › Show All Devices, pick your drive’s volume and press First Aid. Then do the same for the drive itself. It checks how the files are organized, and repairs that if it can. It isn’t a health check for the drive itself. <a class="link" href="https://support.apple.com/en-us/102611">Apple says</a> to have a backup before you start, and to look at the cable and the power, too. A bad cable looks a lot like a bad drive.</p></section>
 
 <section id="read"><h2>3. Read every movie once</h2>
+<p>Is the drive acting up already, or is this your only copy? Do number 4 first. A whole night of reading is hard on a drive that’s going.</p>
 <p>A bad spot stays hidden until something reads it. That’s how a movie you haven’t opened in two years turns out to be broken. This line reads every file from start to end, and names the ones that won’t read:</p>
 <pre class="code"><code>find "/Volumes/Movies" -type f -exec sh -c 'cat "$1" &gt; /dev/null || echo "Trouble: $1"' _ {} \;</code></pre>
-<p>It doesn’t change anything. If it prints nothing, everything was read. (A line about a hidden folder, like .Trashes, is normal. macOS keeps those to itself.) A drive with 5 TB on it takes around 8 hours, so start it before bed and keep the Mac awake. Once or twice a year is plenty.</p></section>
+<p>It doesn’t change anything. If it prints nothing, every file could be read. (A line about a hidden folder, like .Trashes, is normal. macOS keeps those to itself.) A drive with 5 TB on it takes around 8 hours, so start it before bed and keep the Mac awake. Once or twice a year is plenty.</p></section>
 
 <section id="copy"><h2>4. Make a second copy</h2>
 <p>This is the part that counts. No check catches everything, and drives do go without a word.</p>
@@ -96,20 +98,21 @@
 <p>And two drives that mirror each other aren’t a backup. Delete a movie by mistake, and it’s gone from both.</p></section>
 
 <section id="cleancut"><h2>5. Or let CleanCut for Mac do it</h2>
-<p>If CleanCut already looks after your movie folder, turn on <b>Drive care</b> and <b>Backup copy</b>. Each works without the other.</p>
+<p>Add your movie folder. The drive checks are on from the start. For the backup, press <b>No backup yet</b> and pick the second drive.</p>
 <div class="card clip"><video controls playsinline preload="none" width="1600" height="900" poster="/assets/press/drives-poster.jpg" src="/assets/press/drives-and-backup.mp4" aria-label="Twenty seconds, with music: a library drive is checked at night, then its videos are copied to a second drive and compared"></video><p class="note"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info"/></svg><span>Drawn for the video, with made-up numbers.</span></p></div>
 <ul>
-<li>At night it reads the drive’s health report, runs its self-test, writes a small file and reads it back, and reads your videos through, a bit each night.</li>
-<li>It copies your folders, or everything on the drive, to a second one. After each new video, every night or every week. Every copy is read back and compared.</li>
-<li>The copies are normal files in a folder named CleanCut Backup. Something you deleted by mistake stays there for 30 days.</li>
+<li>Every day it reads the drive’s health report. Once a week it runs the drive’s self-test, and writes a 1 GB test file and reads it back. Once a month it has read all your videos through, a bit each night.</li>
+<li>It copies your folders, or everything on the drive, to a second one. After each new video it cleans, every night, or every week. Every copy is read back and compared.</li>
+<li>The copies are normal files in a folder named CleanCut Backup. Something you deleted by mistake stays there for 30 days, in <a class="link" href="/support.html#restore">a hidden folder</a>.</li>
 </ul>
-<p><b>What it doesn’t do:</b> it can’t see inside a case that won’t pass the report on, it can’t repair a drive, and it needs both drives plugged into the Mac.</p></section>
+<p><b>What it doesn’t do:</b> if the case won’t pass the health report on, the self-test may be missing, too. It can’t repair a drive. And it needs the Mac awake, with both drives plugged in.</p></section>
 
 <section id="failing"><h2>If a drive is on its way out</h2>
 <ol>
 <li>Stop putting new things on it.</li>
 <li>Copy what you can’t get again first. Home videos and photos before movies.</li>
-<li>If it clicks, or keeps vanishing, try another cable and another port once. If that doesn’t help, unplug it. For things that matter, ask a recovery service before you try anything else.</li>
+<li>If it keeps vanishing, try another cable and another port once.</li>
+<li>If it clicks over and over, unplug it. When it holds the only copy of something that matters, ask a recovery service before you try anything else.</li>
 <li>Give the new drive the exact name of the old one, with the same folders on it. On a Mac, that’s how Plex finds everything where it was.</li>
 </ol>
 <p>Two copies in one room are fine for movies. Photos and home videos deserve a third one somewhere else.</p></section>
