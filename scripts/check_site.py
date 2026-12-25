@@ -17,7 +17,7 @@ import urllib.request
 from html.parser import HTMLParser
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-NEW = ["index.html", "support.html", "privacy.html", "terms.html", "thanks.html", "404.html", "cleancut.html"]
+NEW = ["index.html", "support.html", "privacy.html", "terms.html", "thanks.html", "press.html", "404.html", "cleancut.html"]
 OLD = ["envelopes.html", "polishkey.html", "snaptask.html", "about.html", "apps.html"]
 SITE = "https://builtuseful.com/"
 # Their folder's name is their address, and they say other companies' prices.

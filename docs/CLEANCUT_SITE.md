@@ -12,6 +12,7 @@ How builtuseful.com is put together since it became CleanCut's own site
 | `privacy.html` | What the app sends, what stays on the Mac, what the site counts |
 | `terms.html` | License, refunds, no warranty, the FFmpeg notice (`#ffmpeg`), who runs it |
 | `guides/` | How-to pages people search for (since 2026-12-25), each in its own folder. Plain pages; `marketing/site/guides.py` in the Auto Download repository wrote them. The prices of other companies on them are checked by hand: look again once a month and change the date |
+| `press.html` | Facts, pictures and the demo video, for whoever writes about it. Its files are in `assets/press/` (the video is made by `marketing/video/make.sh` in Auto Download) |
 | `thanks.html` | After buying. Not in the sitemap, marked noindex |
 | `404.html` | Its links start with `/`, because it is shown at any address |
 | `cleancut.html` | The old address. Forwards to `/`, keeping what follows `?` and `#` |
