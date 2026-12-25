@@ -6,6 +6,15 @@
 
   // Mute the swearing: fourteen seconds of a movie, cleaned by CleanCut
   // four ways (both words muted, either one, neither), and a list like the app's.
+  const tour = document.querySelector("[data-tour]");
+  if (tour) {
+    const film = tour.parentElement.querySelector("video");
+    tour.hidden = false;
+    film.controls = false;
+    tour.addEventListener("click", () => { film.play().catch(() => {}); });
+    film.addEventListener("play", () => { tour.hidden = true; film.controls = true; });
+  }
+
   const demo = $("demo");
   if (demo) {
     const video = $("demo-video");

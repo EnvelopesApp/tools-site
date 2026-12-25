@@ -26,7 +26,7 @@
   <script src="site-config.js" defer></script>
   <script src="cleancut.js" defer></script>
   <script src="home.js" defer></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "CleanCut for Mac", "alternateName": ["CleanCut by Built Useful", "builtuseful.com"], "url": "https://builtuseful.com/"}, {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/", "logo": "https://builtuseful.com/assets/apple-touch-icon.png"}, {"@type": "SoftwareApplication", "name": "CleanCut for Mac", "url": "https://builtuseful.com/", "applicationCategory": "MultimediaApplication", "operatingSystem": "macOS 14 or later, Apple silicon", "description": "Mutes swearing in video files you own, makes them play on TVs, and adds English subtitles. Runs on your Mac.", "offers": {"@type": "Offer", "price": "5.00", "priceCurrency": "USD", "description": "Per month, after 3 free videos"}, "publisher": {"@type": "Organization", "name": "Built Useful"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "CleanCut for Mac", "alternateName": ["CleanCut by Built Useful", "builtuseful.com"], "url": "https://builtuseful.com/"}, {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/", "logo": "https://builtuseful.com/assets/apple-touch-icon.png"}, {"@type": "SoftwareApplication", "name": "CleanCut for Mac", "url": "https://builtuseful.com/", "applicationCategory": "MultimediaApplication", "operatingSystem": "macOS 14 or later, Apple silicon", "description": "Mutes swearing in video files you own, makes them play on TVs, and adds English subtitles. Runs on your Mac.", "offers": {"@type": "Offer", "price": "5.00", "priceCurrency": "USD", "description": "Per month, after 3 free videos"}, "publisher": {"@type": "Organization", "name": "Built Useful"}}, {"@type": "VideoObject", "name": "CleanCut for Mac in 90 seconds", "description": "Muting swear words, making videos play on a TV, subtitles, new movies, drive checks and a backup copy, in CleanCut for Mac.", "thumbnailUrl": "https://builtuseful.com/assets/press/tour-poster.jpg", "uploadDate": "2026-12-25T17:00:00-05:00", "duration": "PT1M33S", "contentUrl": "https://builtuseful.com/assets/press/cleancut-for-mac-tour.mp4", "embedUrl": "https://www.youtube.com/embed/nUhDM8LNTm8"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -55,7 +55,7 @@
       <div class="ctas">
         <a class="btn btn-primary btn-lg on-mac" data-href="download" href="https://github.com/EnvelopesApp/cleancut-updates/releases/latest/download/CleanCut.dmg"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#download"/></svg>Try 3 videos free</a>
         <a class="btn btn-primary btn-lg on-touch" data-send href="mailto:?subject=CleanCut%20for%20Mac&amp;body=https%3A%2F%2Fbuiltuseful.com%2F"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#mac"/></svg>Send this to my Mac</a>
-        <a class="btn btn-ghost btn-lg" href="#features">See everything it does</a>
+        <a class="btn btn-ghost btn-lg" href="#tour"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#play"/></svg>Watch the tour</a>
       </div>
       <p class="fine">For Macs with Apple silicon · <span data-cfg="minMac">macOS 14</span> or later</p>
       <p class="fine hearit"><a class="link" href="#demo">Hear 14 seconds of a movie, before and after</a></p>
@@ -108,6 +108,20 @@
     <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#videos"/></svg>3 videos free</li>
     <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#price"/></svg><span><span data-cfg="price">$5</span> a month</span></li>
   </ul>
+</section>
+
+<section class="tour" id="tour" aria-labelledby="tour-title">
+  <div class="wrap">
+    <div class="center">
+      <h2 id="tour-title">See all of it in 90 seconds.</h2>
+      <p>Every job it does, one after the other.</p>
+    </div>
+    <div class="screen">
+      <video controls playsinline preload="none" width="1600" height="900" poster="assets/press/tour-poster.jpg" src="assets/press/cleancut-for-mac-tour.mp4" aria-label="A tour of CleanCut for Mac, with music and words on the screen: pointing it at a library, a movie clip before and after the swearing is muted, a file that plays anywhere, subtitles, a new movie done by itself, drive checks, and a backup copy."></video>
+      <button class="start" type="button" data-tour hidden><span><svg class="i" aria-hidden="true"><use href="assets/icons.svg#play"/></svg></span>Watch the tour</button>
+    </div>
+    <p class="fine">The app’s pages are drawn for the video, with made-up names. Clip: <a class="link" href="https://studio.blender.org/projects/sprite-fright/">Sprite Fright</a> by Blender Studio, <a class="link" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, shortened, one word muted, one picture recolored.</p>
+  </div>
 </section>
 
 <section class="overview" id="features" aria-labelledby="features-title">
