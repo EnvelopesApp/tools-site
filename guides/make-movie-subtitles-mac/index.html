@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>How to Make Subtitles for a Movie on a Mac</title>
+  <meta name="description" content="Your movie has no subtitles? How to make a subtitle file on your own Mac, free or paid, what to name it for Plex, and what to expect from the result.">
+  <link rel="canonical" href="https://builtuseful.com/guides/make-movie-subtitles-mac/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CleanCut for Mac">
+  <meta property="og:title" content="How to Make Subtitles for a Movie on a Mac">
+  <meta property="og:description" content="Your movie has no subtitles? How to make a subtitle file on your own Mac, free or paid, what to name it for Plex, and what to expect from the result.">
+  <meta property="og:url" content="https://builtuseful.com/guides/make-movie-subtitles-mac/">
+  <meta property="og:image" content="https://builtuseful.com/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CleanCut for Mac. Your whole library, cleaned up and looked after.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B0C0F" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F6F6F3" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("look");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/cleancut.css">
+  <script src="/site-config.js" defer></script>
+  <script src="/cleancut.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "How to Make Subtitles for a Movie on a Mac", "description": "Your movie has no subtitles? How to make a subtitle file on your own Mac, free or paid, what to name it for Plex, and what to expect from the result.", "url": "https://builtuseful.com/guides/make-movie-subtitles-mac/", "image": "https://builtuseful.com/assets/share.png", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}, "publisher": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CleanCut for Mac", "item": "https://builtuseful.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://builtuseful.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "How to Make Subtitles for a Movie on a Mac"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/#features">Features</a>
+      <a href="/#qa">Q&amp;A</a>
+      <a href="/support.html">Support</a>
+      <button class="look" type="button" data-icons="/assets/icons.svg" hidden><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg><span>Light look</span></button>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="/#get">Get CleanCut</a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<div class="page guide">
+  <div class="wrap">
+    <p class="eyebrow"><a href="/guides/">Guides</a></p>
+    <h1>How to make subtitles for a movie on a Mac</h1>
+    <p class="lead">If a movie came without subtitles, your Mac can write them by listening to it. You get a small text file that sits beside the movie, and it’s free if you don’t mind Terminal.</p>
+    <p class="fine">By the maker of CleanCut for Mac. Prices and facts checked December 25, 2026.</p>
+<section id="short"><h2>The short answer</h2>
+<div class="tablebox"><table>
+<thead><tr><th>You want</th><th>Try</th><th>Costs</th></tr></thead>
+<tbody>
+<tr><td>Just to watch it</td><td>What macOS does by itself</td><td>Free</td></tr>
+<tr><td>A file, and Terminal is fine</td><td>whisper.cpp</td><td>Free</td></tr>
+<tr><td>A file, from an app with windows</td><td>MacWhisper</td><td>Free, or €64 once</td></tr>
+<tr><td>Your Plex server to make them</td><td>Subgen</td><td>Free</td></tr>
+<tr><td>A whole folder, with the swearing starred out if you like</td><td>CleanCut for Mac, ours</td><td>3 videos free, then <span data-cfg="price">$5</span> a month</td></tr>
+</tbody></table></div>
+<p>All of them do it on your own computer. We make CleanCut for Mac, so keep that in mind.</p></section>
+
+<section id="macos"><h2>1. See if macOS already does it</h2>
+<p>From macOS 27 on, a Mac with an M1 or newer can <a class="link" href="https://support.apple.com/guide/mac-help/mchlc1cb8d54/mac">show English subtitles it makes up as it listens</a>, in apps that support it. That’s enough if you only want to follow along on the Mac. Apple’s page doesn’t mention a way to save them, so for the TV you’ll want a file.</p></section>
+
+<section id="whisper"><h2>2. whisper.cpp, free, in Terminal</h2>
+<p><a class="link" href="https://github.com/ggml-org/whisper.cpp">whisper.cpp</a> runs OpenAI’s Whisper on your Mac. You need ffmpeg and a few build tools first, and its page walks you through that. Then it’s two lines: pull the sound out of the movie, and let it listen.</p>
+<pre class="code"><code>ffmpeg -i "Movie.mkv" -ar 16000 -ac 1 -c:a pcm_s16le movie.wav
+./build/bin/whisper-cli -m models/ggml-base.en.bin -f movie.wav -osrt -of "Movie.en"</code></pre>
+<p>You get <span class="path">Movie.en.srt</span>. The base model is small and quick. The bigger ones hear more. Is the movie in another language? Pick a model without “.en” in its name, say which language with <span class="path">-l es</span>, and add <span class="path">-tr</span> to get English.</p></section>
+
+<section id="macwhisper"><h2>3. MacWhisper</h2>
+<p><a class="link" href="https://www.macwhisper.com/">MacWhisper</a> is a Mac app around the same idea, with a free version and a paid one for €64, once. It takes MP4 and MOV files and can save .srt. Try the free version first and see if it does what you need.</p></section>
+
+<section id="subgen"><h2>4. Subgen, on your server</h2>
+<p><a class="link" href="https://github.com/McCloudS/subgen">Subgen</a> makes subtitles for Plex, Jellyfin and Emby by itself, when something is added or played. It’s free and open source, and it runs in Docker or with Python. A good pick if you already have a home server.</p></section>
+
+<section id="cleancut"><h2>5. CleanCut for Mac, ours</h2>
+<p>Drop in a video or a folder and tick “Subtitles”. If the video already has English subtitles, it can use those. If not, it writes them from the sound. You don’t have to mute anything for that.</p>
+<ul>
+<li><b>Another language in between?</b> Those lines can come out in English. In a test of ours, somebody says “¿Dónde está mi dinero? No lo sé, señor, se lo juro por mi madre.” The subtitle it wrote: “Where is my money? I don’t know, sir, I swear by my mother.”</li>
+<li><b>Muting the swearing, too?</b> Then those words are starred out in the subtitles.</li>
+<li><b>A lot of movies?</b> Point it at the folder, and it does each new one while it’s open.</li>
+</ul>
+<p><b>What’s annoying:</b> it needs a Mac with Apple silicon, it’s a big download, and it’s only for English subtitles.</p></section>
+
+<section id="name"><h2>What to name the file</h2>
+<p>Same name as the movie, then <span class="path">.en.srt</span>, in the same folder. That’s how <a class="link" href="https://support.plex.tv/articles/200471133-adding-local-subtitles-to-your-media/">Plex</a> and most players find it:</p>
+<pre class="code"><code>The Long Field (2009).mp4
+The Long Field (2009).en.srt</code></pre></section>
+
+<section id="expect"><h2>What to expect</h2>
+<p>Good enough to follow every conversation, not good enough to frame. Names come out oddly, two people talking over each other get mixed up, and a mumbled line can be wrong or missing. It’s a normal text file, so you can fix a line in TextEdit.</p></section>
+<section><div class="card contact"><div><p class="addr">Got a movie without subtitles?</p><p>Try it on 3 videos. No card needed.</p></div><a class="btn btn-primary btn-lg" href="/#get">Try 3 videos free</a></div></section>
+<section id="more"><h2>More guides</h2><ul class="jump"><li><a href="/guides/mute-swearing-in-movies-mac/">How to mute swearing in movies you own, on a Mac</a></li><li><a href="/guides/plex-profanity-filter/">Plex has no profanity filter. Here’s what works.</a></li></ul></section>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut <small>by Built Useful</small></a>
+    <ul>
+      <li><a href="/guides/">Guides</a></li>
+      <li><a href="/support.html">Support</a></li>
+      <li><a href="/privacy.html">Privacy</a></li>
+      <li><a href="/terms.html">Terms</a></li>
+      <li><a data-href="email" data-subject="CleanCut" href="mailto:Envelopes.app.com@gmail.com?subject=CleanCut">Email us</a></li>
+    </ul>
+    <p class="right">© 2026 Built Useful</p>
+  </div>
+</footer>
+</body>
+</html>
