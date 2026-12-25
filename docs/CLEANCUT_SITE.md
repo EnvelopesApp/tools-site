@@ -34,6 +34,7 @@ stores, sign-in screens and the older pages may point there.
 - `home.js`: the demos on the home page.
 - `assets/icons.svg`: every icon, by name.
 - `favicon.svg`, `assets/icon-96.png`, `favicon.ico`: the site's icon (Google shows no SVG one).
+- `googlee463842c3397a02e.html`: the proof for Google Search Console (account envelopes.app.com). Leave it there.
 - `sitemap.xml`: a new guide goes in there too; `check_site.py` says when it doesn't.
 - `85863e67f55469cc50c86b45010b1116.txt`: the proof that we may tell Bing and others of a new page at once (IndexNow; no account, not a secret):
   `python3 scripts/tell_search.py` after a page went live. Google has no such thing: Search Console › URL inspection › Request indexing.
