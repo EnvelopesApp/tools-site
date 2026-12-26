@@ -23,7 +23,7 @@ window.CLEANCUT = {
   olderIntel: "https://github.com/EnvelopesApp/cleancut-updates/releases/download/v1.0.43/CleanCut-Intel.dmg",
   olderWindows: "https://github.com/EnvelopesApp/cleancut-updates/releases/download/windows-v1.0.44/CleanCut-Windows-Setup-1.0.44.exe",
 
-  email: "Envelopes.app.com@gmail.com",
+  email: "support@builtuseful.com",
   site: "https://builtuseful.com/",
 
   /* The visit counter: which page, from which site, phone or computer.
