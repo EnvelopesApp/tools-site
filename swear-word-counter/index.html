@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Free Swear Word Counter for Movies and Shows</title>
+  <meta name="description" content="Drop in a movie's subtitle file and see how many swear words it has, which ones and when. Free, and the file never leaves your browser.">
+  <link rel="canonical" href="https://builtuseful.com/swear-word-counter/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CleanCut for Mac">
+  <meta property="og:title" content="Free Swear Word Counter for Movies and Shows">
+  <meta property="og:description" content="Drop in a movie's subtitle file and see how many swear words it has, which ones and when. Free, and the file never leaves your browser.">
+  <meta property="og:url" content="https://builtuseful.com/swear-word-counter/">
+  <meta property="og:image" content="https://builtuseful.com/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CleanCut for Mac. Your whole library, cleaned up and looked after.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B0C0F" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F6F6F3" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("look");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/cleancut.css">
+  <script src="/site-config.js" defer></script>
+  <script src="/cleancut.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Swear word counter", "url": "https://builtuseful.com/swear-word-counter/", "description": "Drop in a movie's subtitle file and see how many swear words it has, which ones and when. Free, and the file never leaves your browser.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any, in the browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does my file get uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The counting happens in your browser, on your own computer or phone. You can turn off the internet after the page has loaded and it still works."}}, {"@type": "Question", "name": "Why is the number lower than I expected?", "acceptedAnswer": {"@type": "Answer", "text": "It counts what the subtitles say. Subtitles shorten lines, and some leave swear words out or write them as stars. The stars it can read, it counts. What isn’t written, it can’t."}}, {"@type": "Question", "name": "Can it count from the movie itself?", "acceptedAnswer": {"@type": "Answer", "text": "No, only from the subtitles. An app has to listen to the sound for that. Ours does, on a Mac."}}, {"@type": "Question", "name": "Can I count a whole season?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Drop in all the subtitle files at once. You get the total and a number for each episode."}}]}]}</script>
+<style>
+.drop { display: grid; justify-items: center; gap: 12px; text-align: center; padding: 38px 22px; border: 2px dashed var(--control); border-radius: 18px; background: var(--surface); }
+.drop.over { border-color: var(--accent); background: var(--tint-accent); }
+.drop p { margin: 0; color: var(--secondary); }
+.drop .say { color: var(--text); font-size: 19px; font-weight: 650; }
+.drop .fine { margin: 0; }
+.drop:has(#pick:focus-visible) .btn { outline: 3px solid var(--accent); outline-offset: 3px; }
+.drop .plain { background: none; border: 0; padding: 4px 0; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+#result { margin-top: 26px; display: grid; gap: 18px; }
+#result .card { margin: 0; }
+.sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.sum .n { font-size: 64px; line-height: 1; font-weight: 750; letter-spacing: -.03em; color: var(--text); font-variant-numeric: tabular-nums; }
+.sum .what { font-size: 18px; color: var(--secondary); }
+.named { margin: 0 0 6px; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+.line { position: relative; height: 34px; margin-top: 20px; border-radius: 8px; background: var(--recessed); border: 1px solid var(--stroke); overflow: hidden; }
+.line i { position: absolute; top: 5px; bottom: 5px; width: 3px; margin-left: -1px; border-radius: 2px; background: var(--accent); }
+.ends { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.kinds { list-style: none; margin: 16px 0 0; padding: 0; }
+.page .kinds li { margin: 0; border-top: 1px solid var(--stroke); }
+.kinds label { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 11px 2px; cursor: pointer; }
+.kinds input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+.kinds b { font-size: 15.5px; display: block; }
+.kinds small { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.kinds .n { font-variant-numeric: tabular-nums; color: var(--text); font-weight: 650; }
+.kinds .off b, .kinds .off .n { color: var(--muted); font-weight: 500; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.row .btn { padding: 10px 16px; font-size: 14.5px; }
+.every { max-height: 420px; overflow: auto; margin: 12px 0 0; padding: 0; list-style: none; }
+.page .every li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 12px; padding: 9px 2px; border-top: 1px solid var(--stroke); margin: 0; font-size: 14.5px; color: var(--secondary); }
+.every .t { color: var(--muted); font-variant-numeric: tabular-nums; }
+.every mark { background: var(--tint-accent); color: var(--accent); border-radius: 4px; padding: 0 3px; font-weight: 650; }
+.eps { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.eps td { padding: 9px 2px; border-top: 1px solid var(--stroke); overflow-wrap: anywhere; color: var(--secondary); }
+.eps td:last-child { text-align: right; font-variant-numeric: tabular-nums; color: var(--text); font-weight: 650; }
+.wrong { color: var(--warn); }
+summary { cursor: pointer; color: var(--text); font-weight: 650; }
+@media (max-width: 720px) { .sum .n { font-size: 52px; } .drop { padding: 28px 16px; } }
+</style>
+  <script src="/swear-word-counter/counter.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/#features">Features</a>
+      <a href="/#qa">Q&amp;A</a>
+      <a href="/support.html">Support</a>
+      <button class="look" type="button" data-icons="/assets/icons.svg" hidden><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg><span>Light look</span></button>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="/#get">Get CleanCut</a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<div class="page guide">
+  <div class="wrap">
+    <h1>How many swear words are in that movie?</h1>
+    <p class="lead">Drop in its subtitle file. You’ll see how many there are, which ones, and when they come.</p>
+    <div class="drop" id="drop">
+      <p class="say">Drop a subtitle file here</p>
+      <label class="btn btn-primary btn-lg" for="pick"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#cc"/></svg>Choose a file</label>
+      <input class="sr" id="pick" type="file" multiple accept=".srt,.vtt,.ass,.ssa,.sbv,.txt,text/plain,text/vtt,application/x-subrip">
+      <p class="fine">.srt, .vtt or .ass. A whole season at once is fine. Nothing is uploaded: your browser does the counting.</p>
+      <button class="plain" id="example" type="button">No file here? See an example</button>
+    </div>
+    <div id="result" aria-live="polite" hidden></div>
+    <noscript><p>The counter needs JavaScript, because it counts on your computer and not on ours.</p></noscript>
+
+<section id="file"><h2>Where do I get the subtitle file?</h2>
+<ul>
+<li><b>Next to the movie.</b> Look for the same name ending in .srt, like <span class="path">Movie.en.srt</span>.</li>
+<li><b>Inside the movie.</b> Many .mkv and .mp4 files have subtitles in them. The free <a class="link" href="https://mkvtoolnix.download/">MKVToolNix</a> takes them out of an .mkv, and the free <a class="link" href="https://subler.org/">Subler</a> out of an .mp4 on a Mac. Picture subtitles from a disc can’t be counted, because they’re pictures.</li>
+<li><b>There are none.</b> An app can write them from the sound. Here are <a class="link" href="/guides/make-movie-subtitles-mac/">the free ways to make subtitles on a Mac</a>, and ours.</li>
+</ul>
+<p>Don’t have the movie yet? <a class="link" href="https://kids-in-mind.com/">Kids-In-Mind</a> counts the language in thousands of films by hand, along with everything else a parent might ask about.</p></section>
+
+<section id="misses"><h2>What the number leaves out</h2>
+<p>It goes by what’s written. Subtitles shorten what people say, so a movie often has more swearing than its subtitles do. A background voice or a song may not be written down at all.</p>
+<p>It also can’t tell a prayer from a curse. That’s why “God’s name” has its own line, and you can leave it out of the total.</p></section>
+
+<section id="gone"><h2>Want them gone?</h2>
+<p>If the movie is a file on your Mac, that can be done. <a class="link" href="/guides/mute-swearing-in-movies-mac/">Here are five ways, the free ones first</a>. Ours listens to the sound, so it finds the words the subtitles left out, and mutes just those.</p>
+<div class="card contact"><div><p class="addr">CleanCut for Mac</p><p>Hear a before and after, and try it on 3 videos, no card needed.</p></div><a class="btn btn-primary btn-lg" href="/#get">Try 3 videos free</a></div></section>
+
+<section id="qa"><h2>Questions</h2>
+<p><b>Does my file get uploaded?</b><br>No. The counting happens in your browser, on your own computer or phone. You can turn off the internet after the page has loaded and it still works.</p><p><b>Why is the number lower than I expected?</b><br>It counts what the subtitles say. Subtitles shorten lines, and some leave swear words out or write them as stars. The stars it can read, it counts. What isn’t written, it can’t.</p><p><b>Can it count from the movie itself?</b><br>No, only from the subtitles. An app has to listen to the sound for that. Ours does, on a Mac.</p><p><b>Can I count a whole season?</b><br>Yes. Drop in all the subtitle files at once. You get the total and a number for each episode.</p></section>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut <small>by Built Useful</small></a>
+    <ul>
+      <li><a href="/guides/">Guides</a></li>
+      <li><a href="/support.html">Support</a></li>
+      <li><a href="/privacy.html">Privacy</a></li>
+      <li><a href="/terms.html">Terms</a></li>
+      <li><a href="/press.html">Press</a></li>
+      <li><a data-href="email" data-subject="CleanCut" href="mailto:support@builtuseful.com?subject=CleanCut">Email us</a></li>
+    </ul>
+    <p class="right">© 2026 Built Useful</p>
+  </div>
+</footer>
+</body>
+</html>

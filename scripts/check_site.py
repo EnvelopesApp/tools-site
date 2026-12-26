@@ -21,7 +21,7 @@ NEW = ["index.html", "support.html", "privacy.html", "terms.html", "thanks.html"
 OLD = ["envelopes.html", "polishkey.html", "snaptask.html", "about.html", "apps.html"]
 SITE = "https://builtuseful.com/"
 # Their folder's name is their address, and they say other companies' prices.
-GUIDES = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.glob("guides/**/index.html"))
+GUIDES = sorted([p.relative_to(ROOT).as_posix() for p in ROOT.glob("guides/**/index.html")] + ["swear-word-counter/index.html"])
 
 
 class Page(HTMLParser):
