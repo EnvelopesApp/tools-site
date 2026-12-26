@@ -133,8 +133,11 @@ def main():
 
     if args.online:
         for url, name in outside.items():
+            # YouTube answers 200 for a video that isn't there; this address says 404.
+            video = re.match(r"https://(?:youtu\.be/|(?:www\.)?youtube(?:-nocookie)?\.com/(?:watch\?v=|embed/|shorts/))([\w-]{11})", url)
+            ask = f"https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v={video[1]}" if video else url
             try:
-                req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "Mozilla/5.0"})
+                req = urllib.request.Request(ask, method="GET" if video else "HEAD", headers={"User-Agent": "Mozilla/5.0"})
                 code = urllib.request.urlopen(req, timeout=25).status
             except urllib.error.HTTPError as e:
                 code = e.code
