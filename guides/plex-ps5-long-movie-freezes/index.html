@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Plex on PS5: Why a Long Movie Freezes, and the Fix</title>
+  <meta name="description" content="Short movies play fine on your PlayStation 5, and the long one freezes with subtitles on? We measured why. How to check yours, and a free fix without losing quality.">
+  <link rel="canonical" href="https://builtuseful.com/guides/plex-ps5-long-movie-freezes/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CleanCut for Mac">
+  <meta property="og:title" content="Plex on PS5: Why a Long Movie Freezes, and the Fix">
+  <meta property="og:description" content="Short movies play fine on your PlayStation 5, and the long one freezes with subtitles on? We measured why. How to check yours, and a free fix without losing quality.">
+  <meta property="og:url" content="https://builtuseful.com/guides/plex-ps5-long-movie-freezes/">
+  <meta property="og:image" content="https://builtuseful.com/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CleanCut for Mac. Your whole library, cleaned up and looked after.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B0C0F" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F6F6F3" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("look");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/cleancut.css">
+  <script src="/site-config.js" defer></script>
+  <script src="/cleancut.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Plex on PS5: Why a Long Movie Freezes, and the Fix", "description": "Short movies play fine on your PlayStation 5, and the long one freezes with subtitles on? We measured why. How to check yours, and a free fix without losing quality.", "url": "https://builtuseful.com/guides/plex-ps5-long-movie-freezes/", "image": "https://builtuseful.com/assets/share.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}, "publisher": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CleanCut for Mac", "item": "https://builtuseful.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://builtuseful.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Plex on PS5: Why a Long Movie Freezes, and the Fix"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/#features">Features</a>
+      <a href="/#qa">Q&amp;A</a>
+      <a href="/support.html">Support</a>
+      <button class="look" type="button" data-icons="/assets/icons.svg" hidden><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg><span>Light look</span></button>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="/#get">Get CleanCut</a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<div class="page guide">
+  <div class="wrap">
+    <p class="eyebrow"><a href="/guides/">Guides</a></p>
+    <h1>Plex on PS5: why a long movie keeps freezing</h1>
+    <p class="lead">A two-hour movie froze on our PlayStation 5 four times in one evening. Shorter ones were fine. It wasn’t the drive, and it wasn’t the network. The file had too many pieces in it.</p>
+    <p class="fine">By the maker of CleanCut for Mac. Measured on December 27, 2026, with one PlayStation 5, the Plex app on it, and 18 test copies of our own files. We’re not connected to Plex or Sony, and neither has confirmed this.</p>
+<section id="short"><h2>The short answer</h2>
+<p>A movie file is a long row of small pieces: every picture is one, and every little slice of sound is one. Our PS5 opened MP4 files with up to about 790,000 pieces. With 799,000 and more, it gave up within a second.</p>
+<p>Plex doesn’t tell you. It quietly repackages the movie while you watch, and that’s where it froze for us, with subtitles on.</p>
+<p><b>The fix:</b> if your file has two sound tracks, take one out. That’s a lot fewer pieces, and the picture stays exactly as it was. After that, our movie played for 103 minutes straight, subtitles on, until we switched it off ourselves.</p></section>
+
+<section id="long"><h2>How long is too long?</h2>
+<p>It depends on the sound, more than on the picture. For a normal movie with 24 pictures a second:</p>
+<div class="tablebox"><table>
+<thead><tr><th>Sound in the file</th><th>Pieces a minute</th><th>Too much after about</th></tr></thead>
+<tbody>
+<tr><td>AAC and AC3, both</td><td>6,130</td><td>2 hours</td></tr>
+<tr><td>AAC only</td><td>4,250</td><td>3 hours</td></tr>
+<tr><td>AC3 only</td><td>3,320</td><td>Close to 4 hours</td></tr>
+</tbody></table></div>
+<p>We tried the first row for real: 119 minutes played, 130 didn’t. We tried the second one, too, with that same 130-minute movie. The rest is arithmetic.</p>
+<p>What made no difference: the size of the file, how it’s laid out inside, and where its index is. MKV isn’t part of this. <a class="link" href="https://support.plex.tv/articles/204377253-what-media-formats-are-supported/">Plex says</a> its PlayStation app doesn’t play those directly at all, so those always get repackaged.</p></section>
+
+<section id="check"><h2>Is this your problem?</h2>
+<ol>
+<li>Play the movie on the PS5. Open Plex on a computer, go to the Dashboard, and look at what’s playing. If a short movie says <b>Direct Play</b> and the long one doesn’t, you’re close.</li>
+<li>Count the pieces. On a Mac with <a class="link" href="https://brew.sh/">Homebrew</a>, get the free tool once:
+<pre class="code"><code>brew install ffmpeg</code></pre></li>
+<li>Then ask the file, and add up the numbers:
+<pre class="code"><code>ffprobe -v error -show_entries stream=codec_name,nb_frames -of csv=p=0 "Movie.mp4"</code></pre></li>
+</ol>
+<p>Ours said 188,000 pictures, 367,000 for the AAC sound and 245,000 for the AC3 sound. That’s 800,000, just over the line.</p>
+<p>Way under 700,000? Then it’s something else. A very high bitrate is the usual one. There’s <a class="link" href="https://forums.plex.tv/t/ps5-buffering-problem-direct-stream-direct-play-not-working/675402">a long thread about it</a> on the Plex forum.</p></section>
+
+<section id="fix"><h2>The fix, in one line</h2>
+<p>This makes a new file next to the old one. It keeps the picture, the first sound track and any subtitles inside, and leaves the second sound track out. Nothing is encoded again, so nothing gets worse, and it only takes a minute or so:</p>
+<pre class="code"><code>ffmpeg -i "Movie.mp4" -map 0:v -map 0:a:0 -map "0:s?" -c copy -movflags +faststart "Movie fixed.mp4"</code></pre>
+<ol>
+<li>First look at which sound track is which. The line in the last part lists them in order.</li>
+<li>Play the new file on the PS5, and check that the Dashboard says Direct Play.</li>
+<li>Then swap the two, with the old name. Keep the old file until you’ve watched the movie to the end.</li>
+</ol>
+<p><b>What you give up:</b> the AC3 track is there for players and receivers that can’t take surround sound as AAC. If one of those is in your house, too, keep both files.</p></section>
+
+<section id="tonight"><h2>Just want to finish the movie tonight?</h2>
+<p>Turn the subtitles off. Ours didn’t freeze again without them. We only had half an hour left to watch, so that’s a good sign and not a promise.</p></section>
+
+<section id="cleancut"><h2>What this has to do with us</h2>
+<p>CleanCut for Mac gives a surround movie both tracks on purpose, so that it plays on nearly everything. A long one can run into this on a PS5, then. If that’s you, use the line above, or <a class="link" href="/support.html">write to us</a>.</p>
+<p>And if you try this with your own files, tell us what you find. One PS5 isn’t many.</p></section>
+<section><div class="card contact"><div><p class="addr">Movies with a bit too much swearing?</p><p>Try CleanCut on 3 videos. No card needed.</p></div><a class="btn btn-primary btn-lg" href="/#get">Try 3 videos free</a></div></section>
+<section id="more"><h2>More guides</h2><ul class="jump"><li><a href="/guides/plex-profanity-filter/">Plex has no profanity filter. Here’s what works.</a></li><li><a href="/guides/make-movie-subtitles-mac/">How to make subtitles for a movie on a Mac</a></li></ul></section>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut <small>by Built Useful</small></a>
+    <ul>
+      <li><a href="/guides/">Guides</a></li>
+      <li><a href="/support.html">Support</a></li>
+      <li><a href="/privacy.html">Privacy</a></li>
+      <li><a href="/terms.html">Terms</a></li>
+      <li><a href="/press.html">Press</a></li>
+      <li><a data-href="email" data-subject="CleanCut" href="mailto:support@builtuseful.com?subject=CleanCut">Email us</a></li>
+    </ul>
+    <p class="right">© 2026 Built Useful</p>
+  </div>
+</footer>
+</body>
+</html>
