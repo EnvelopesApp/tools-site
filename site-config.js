@@ -8,7 +8,7 @@
 window.CLEANCUT = {
   /* A month. */
   price: "$5",
-  version: "2.1.2",
+  version: "2.1.3",
   minMac: "macOS 14",
   size: "1.7 GB",
 
