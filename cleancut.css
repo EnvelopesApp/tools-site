@@ -344,6 +344,15 @@ h2 { color: var(--text); font-size: 44px; line-height: 1.06; letter-spacing: -.0
 .result .alone, .result .alone .i { color: var(--muted); }
 
 /* ---------- Q&A (also Support's answers) ---------- */
+.why { padding: 112px 0 0; }
+.why .wrap { text-align: center; }
+.why h2 { font-size: 32px; margin: 0 0 20px; }
+.why blockquote { margin: 0 auto; max-width: 720px; }
+.why blockquote p { font-size: 21px; line-height: 1.6; color: var(--text); margin: 0; text-wrap: pretty; }
+.why .by { margin: 18px 0 0; font-size: 14.5px; color: var(--secondary); }
+.said-by { margin: 12px 0 0; padding: 0 0 0 18px; border-left: 3px solid var(--accent); }
+.said-by p { margin: 0; }
+
 .qa { padding: 112px 0 0; }
 .list { max-width: 780px; margin: 0 auto; border-top: 1px solid var(--stroke); }
 details { border-bottom: 1px solid var(--stroke); }
@@ -481,7 +490,7 @@ summary h3 { margin: 0; font: inherit; }
   .strip ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; padding-block: 18px; }
   .strip li { font-size: 14px; }
 
-  .overview, .care, .mix, .qa { padding-top: 72px; }
+  .overview, .care, .mix, .why, .qa { padding-top: 72px; }
   .tour { padding-top: 60px; }
   .center { margin-bottom: 24px; }
   .center > p:not(.eyebrow) { font-size: 16.5px; }
@@ -510,6 +519,8 @@ summary h3 { margin: 0; font: inherit; }
   .checks li { grid-template-columns: 20px minmax(0, 1fr); }
   .checks .when { grid-column: 2; text-align: left; margin-top: -8px; }
   .care .center h2 { font-size: 26px; }
+  .why h2 { font-size: 26px; }
+  .why blockquote p { font-size: 18px; }
   .care li { padding: 18px; font-size: 14px; }
   .care b { font-size: 15px; }
   .mixbox { grid-template-columns: minmax(0, 1fr); border-radius: 16px; }
