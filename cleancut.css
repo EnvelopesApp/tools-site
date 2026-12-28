@@ -412,6 +412,7 @@ summary h3 { margin: 0; font: inherit; }
 .steps li::before { content: counter(step); width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--tint-accent); color: var(--accent); font-weight: 700; }
 .steps b { display: block; font-size: 17px; margin-bottom: 2px; }
 .steps .btn { margin-top: 12px; }
+.page .steps + p { margin-top: 20px; }
 .older { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; }
 .path { font-size: .88em; background: var(--recessed); border: 1px solid var(--stroke); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
 .others { margin-top: 72px; font-size: 14px; }
