@@ -62,11 +62,11 @@
   paint();
 
   // Phones: the share sheet (AirDrop, Messages, Mail), or the link's own
-  // ready-made email where there is none.
+  // ready-made email where there is none. "?sent" says no more than that.
   all("[data-send]").forEach((el) => el.addEventListener("click", (e) => {
     if (!navigator.share) return;
     e.preventDefault();
-    navigator.share({ title: el.dataset.title || "CleanCut for Mac", url: el.dataset.send || cfg.site || "https://builtuseful.com/" }).catch(() => {});
+    navigator.share({ title: el.dataset.title || "CleanCut for Mac", url: `${el.dataset.send || cfg.site || "https://builtuseful.com/"}?sent` }).catch(() => {});
   }));
 
   // An address that points into a closed answer opens it.
@@ -93,8 +93,11 @@
     if (from && cfg.countOn.includes(from)) from = null;
     // ChatGPT says who sent the visitor in the address instead, and so does
     // the link on our YouTube channel: its app sends no site.
-    const sent = new URLSearchParams(location.search).get("utm_source");
-    if (!from && (sent === "chatgpt.com" || sent === "youtube.com")) from = sent;
+    // A page sent to one's own Mac (or to somebody) ends in "?sent".
+    const says = new URLSearchParams(location.search);
+    const by = says.get("utm_source");
+    if (!from && says.has("sent")) from = "sent";
+    else if (!from && (by === "chatgpt.com" || by === "youtube.com")) from = by;
     fetch(cfg.counter, {
       method: "POST", mode: "cors", keepalive: true, credentials: "omit", referrerPolicy: "origin",
       headers: { "content-type": "application/json" },
