@@ -71,7 +71,8 @@
 <section id="check"><h2>Is this your problem?</h2>
 <ol>
 <li>Play the movie on the PS5. Open Plex on a computer, go to the Dashboard, and look at what’s playing. If a short movie says <b>Direct Play</b> and the long one doesn’t, you’re close.</li>
-<li>Count the pieces. On a Mac with <a class="link" href="https://brew.sh/">Homebrew</a>, get the free tool once:
+<li>Count the pieces. The quick way: drop the movie on our free page <a class="link" href="/movie-file-check/">Will this movie play on my TV?</a> and look for “Pieces”. It reads the file in your browser, nothing is uploaded.</li>
+<li>Or count them yourself. On a Mac with <a class="link" href="https://brew.sh/">Homebrew</a>, get the free tool once:
 <pre class="code"><code>brew install ffmpeg</code></pre></li>
 <li>Then ask the file, and add up the numbers:
 <pre class="code"><code>ffprobe -v error -show_entries stream=codec_name,nb_frames -of csv=p=0 "Movie.mp4"</code></pre></li>
