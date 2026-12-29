@@ -32,6 +32,9 @@ if (window.lucide) {
 (() => {
   const here = ["builtuseful.com", "www.builtuseful.com"];
   if (!here.includes(location.hostname) || navigator.globalPrivacyControl || navigator.doNotTrack === "1") return;
+  // Robots, and a browser that opened the site once with "?dont-count" (ours).
+  if (navigator.webdriver || /bot[/;)-]|crawl|spider|inspectiontool|lighthouse|pagespeed|headless|preview/i.test(navigator.userAgent || "")) return;
+  try { if (localStorage.getItem("dont-count") === "1") return; } catch { /* none */ }
   let from = null;
   try { from = document.referrer ? new URL(document.referrer).hostname : null; } catch { /* none */ }
   if (here.includes(from)) from = null;

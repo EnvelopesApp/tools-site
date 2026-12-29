@@ -110,8 +110,19 @@
 
   // Counts the visit: which page, from which site, phone or computer. No
   // cookie, no ID, and nothing at all when the browser asks not to be tracked.
+  // Not counted either: robots (Google looks at a page as a phone and as a
+  // computer), a page that isn't there, and a browser that opened the site
+  // once with "?dont-count" (our own).
+  const ours = () => {
+    try {
+      if (new URLSearchParams(location.search).has("dont-count")) localStorage.setItem("dont-count", "1");
+      return localStorage.getItem("dont-count") === "1";
+    } catch { return false; }
+  };
+  const robot = navigator.webdriver || /bot[/;)-]|crawl|spider|inspectiontool|lighthouse|pagespeed|headless|preview/i.test(navigator.userAgent || "");
+  const missing = document.documentElement.dataset.missing != null;
   if (cfg.counter && (cfg.countOn || []).includes(location.hostname)
-      && !navigator.globalPrivacyControl && navigator.doNotTrack !== "1") {
+      && !navigator.globalPrivacyControl && navigator.doNotTrack !== "1" && !robot && !missing && !ours()) {
     let from = null;
     try { from = document.referrer ? new URL(document.referrer).hostname : null; } catch { /* none */ }
     if (from && cfg.countOn.includes(from)) from = null;
