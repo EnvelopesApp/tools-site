@@ -331,7 +331,7 @@
     else add(silent[main.kind] ? 2 : 1, "Sound", sound, silent[main.kind] || "Not every TV plays this. If you hear nothing, that’s why.", silent[main.kind] ? ["#sound", "Fix just the sound"] : ["#sound", "Fix just the sound"]);
     const text = m.subs.filter((s) => !s.picture);
     if (!m.subs.length) add("note", "Subtitles", "None inside", "That’s fine. A subtitle file with the movie’s name next to it works, too.");
-    else if (text.length) add(0, "Subtitles", both(text.map((s) => tongue(s.language) || "Not named")), "Text, so nearly everything can show them.");
+    else if (text.length) add(0, "Subtitles", both(text.map((s) => tongue(s.language) || "Not named")), text.length === m.subs.length ? "Text, so nearly everything can show them." : "These are text, which nearly everything can show. There are pictures, too, as on a disc: for those Plex often has to redo the whole movie, so pick a text one.");
     else add(1, "Subtitles", both(m.subs.map((s) => tongue(s.language) || "Not named")), "They’re pictures, as on a disc. Many TVs can’t show those, and Plex often has to redo the whole movie while you watch.");
     if (m.container === "mp4") add(0, "File", "MP4", "The one that works in most places.");
     else add(m.container === "avi" ? 1 : "note", "File", m.container.toUpperCase(), { mkv: "Newer TVs and Plex open it. iPhones and QuickTime don’t.", webm: "Made for the web. Browsers open it, many TVs don’t.", mov: "Apple’s kind. Macs and iPhones love it, some TVs don’t.", avi: "An old kind. Newer TVs often don’t open it." }[m.container] || "");
