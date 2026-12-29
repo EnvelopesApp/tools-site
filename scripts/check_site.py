@@ -10,6 +10,7 @@
 """
 import argparse
 import pathlib
+import json
 import re
 import sys
 import urllib.error
@@ -136,9 +137,17 @@ def main():
             # YouTube answers 200 for a video that isn't there; this address says 404.
             video = re.match(r"https://(?:youtu\.be/|(?:www\.)?youtube(?:-nocookie)?\.com/(?:watch\?v=|embed/|shorts/))([\w-]{11})", url)
             ask = f"https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v={video[1]}" if video else url
+            # GitHub counts even this question as a download: its list of the
+            # release's files is asked instead.
+            file = re.match(r"https://github\.com/([^/]+/[^/]+)/releases/(latest/download|download/([^/]+))/([^/?#]+)$", url)
+            if file:
+                ask = f"https://api.github.com/repos/{file[1]}/releases/" + (f"tags/{file[3]}" if file[3] else "latest")
             try:
-                req = urllib.request.Request(ask, method="GET" if video else "HEAD", headers={"User-Agent": "Mozilla/5.0"})
-                code = urllib.request.urlopen(req, timeout=25).status
+                req = urllib.request.Request(ask, method="GET" if video or file else "HEAD", headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(req, timeout=25) as answer:
+                    code = answer.status
+                    if file and file[4] not in {asset["name"] for asset in json.load(answer)["assets"]}:
+                        code = "no such file"
             except urllib.error.HTTPError as e:
                 code = e.code
             except Exception as e:  # noqa: BLE001
