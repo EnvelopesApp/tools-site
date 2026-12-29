@@ -415,7 +415,9 @@
   }
   const system = typeof navigator === "undefined" ? "" : navigator.userAgentData?.platform || navigator.platform || "", mac = /mac/i.test(system), windows = /win/i.test(system);
   function copyBox(text) {
-    const code = el("pre", { class: "code m-line", tabindex: "0" }, el("code", { text }));
+    // An option stays in one piece: a browser would break it after its "-". (A long season does without.)
+    const words = text.length > 60000 ? [text] : text.split(/( -[a-z][\w:]*)(?= )/).map((x, i) => (i % 2 ? el("span", { class: "m-word", text: x }) : x));
+    const code = el("pre", { class: "code m-line", tabindex: "0" }, el("code", {}, ...words));
     const copy = el("button", { type: "button", text: "Copy", onclick: async () => {
       try { await navigator.clipboard.writeText(text); copy.textContent = "Copied"; } catch { getSelection().selectAllChildren(code); copy.textContent = mac ? "Press ⌘C" : "Press Ctrl+C"; }
       setTimeout(() => { copy.textContent = "Copy"; }, 2000);
@@ -451,7 +453,7 @@
     }
     if (!quick.length) return null;
     const some = (n, one, more) => ` ${n.toLocaleString("en-US")} ${n === 1 ? one : more}`;
-    return el("div", { class: "m-fix on-mac" }, el("h3", { text: `Make MP4s of ${quick.length === 1 ? "one of them" : `${quick.length.toLocaleString("en-US")} of them`}, free` }),
+    return el("div", { class: "m-fix on-mac" }, el("h3", { text: `Make MP4s of ${quick.length === 1 ? "one of them" : `${quick.length === all.length ? "all " : ""}${quick.length.toLocaleString("en-US")}${quick.length === all.length ? "" : " of them"}`}, free` }),
       el("p", { text: `One line for each movie whose picture can be copied as it is. They look exactly the same, and it doesn’t take long. Your files stay, and the new ones land next to them, so have ${gigabytes(quick.reduce((n, x) => n + x.size, 0) * 1.03)} free.${
         quick.some((x) => x.made.length) ? " Sound that many TVs can’t play turns into Dolby Digital 5.1 or AAC." : ""}${quick.some((x) => x.left) ? " Subtitles that are pictures stay out." : ""}${
         had ? some(had, "already has an MP4 next to it.", "already have an MP4 next to them.") : ""}${slow.length ? some(slow.length, "more needs a new picture, which takes long. Click on its name for that line.", "more need a new picture, which takes long. Click on a name for its line.") : ""}` }),
