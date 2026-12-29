@@ -69,6 +69,30 @@
     navigator.share({ title: el.dataset.title || "CleanCut for Mac", url: `${el.dataset.send || cfg.site || "https://builtuseful.com/"}?sent` }).catch(() => {});
   }));
 
+  // A Copy button above each command, where copying works.
+  if (navigator.clipboard) all("pre.code:not([data-names])").forEach((pre) => {
+    const box = document.createElement("div");
+    const button = document.createElement("button");
+    box.className = "copybox";
+    button.type = "button";
+    button.textContent = "Copy";
+    pre.replaceWith(box);
+    box.append(button, pre);
+    pre.tabIndex = 0;  // (wide ones scroll, with the arrow keys too)
+    let back;
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(pre.textContent.trim());
+        button.textContent = "Copied";
+      } catch {
+        getSelection().selectAllChildren(pre);
+        button.textContent = "Press ⌘C";
+      }
+      clearTimeout(back);
+      back = setTimeout(() => { button.textContent = "Copy"; }, 2000);
+    });
+  });
+
   // An address that points into a closed answer opens it.
   const reveal = () => {
     let el = null;

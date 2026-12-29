@@ -439,6 +439,11 @@ summary h3 { margin: 0; font: inherit; }
 .clip video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; background: #000; }
 .clip .credit { display: block; margin-top: 6px; font-size: 12px; }
 .code { margin: 0 0 16px; padding: 14px 16px; overflow-x: auto; border: 1px solid var(--stroke); border-radius: 12px; background: var(--recessed); font: 13.5px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--text); }
+.copybox { margin: 0 0 16px; border: 1px solid var(--stroke); border-radius: 12px; background: var(--recessed); overflow: hidden; }
+.copybox .code { margin: 0; border: 0; border-top: 1px solid var(--stroke); border-radius: 0; background: none; }
+.copybox .code:focus-visible { outline-offset: -3px; }
+.copybox button { display: block; margin: 0 0 0 auto; min-height: 40px; padding: 0 16px; border: 0; background: none; color: var(--accent); font-family: inherit; font-size: 14px; font-weight: 650; cursor: pointer; }
+.copybox button:hover { text-decoration: underline; }
 .shot { margin: 18px 0; }
 .shot img { display: block; width: 100%; height: auto; border: 1px solid var(--stroke); border-radius: 14px; }
 .shot figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
