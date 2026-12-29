@@ -1,4 +1,4 @@
-/* The swear word counter: reads subtitle files in the browser. Nothing is sent anywhere.
+/* The swear word counter, and the page that takes them out: reads subtitle files in the browser. Nothing is sent anywhere.
    The words to look for are in DATA, packed only so that they don't stand here in the open. */
 (() => {
   "use strict";
@@ -7,7 +7,9 @@
   for (const k of kinds) k.find = new RegExp(k.re, "gi");
   const $ = (id) => document.getElementById(id);
   const drop = $("drop"), pick = $("pick"), result = $("result");
-  let files = [], shown = false, left = new Set(), open = false;
+  let files = [], shown = false, left = new Set(), open = false, first = true;
+  // The page that takes them out shows the same card, with its button first.
+  const cleaner = drop.dataset?.for === "clean";
 
   // ── reading ──
   function decode(bytes) {
@@ -23,35 +25,50 @@
     const m = /(?:(\d+):)?(\d{1,2}):(\d{2})[.,](\d{1,3})/.exec(t);
     return m ? (+m[1] || 0) * 3600 + +m[2] * 60 + +m[3] + +m[4].padEnd(3, "0") / 1000 : null;
   };
-  const clean = (t) => t.replace(/\{\\[^}]*\}/g, "").replace(/<[^>]*>/g, "").replace(/\\[Nnh]/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
-  function cues(text) {
-    text = text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
-    const out = [];
-    if (/^\s*Dialogue:/m.test(text)) {
+  /* What stands between [from] and [to] of a file as one line of plain words, and where each of its letters stands in the
+     file: without the marks for slanted or coloured letters, and with one space for any gap. */
+  function flatten(raw, from, to) {
+    const mark = /\{\\[^}]*\}|<[^>]*>|\\[Nnh]|&nbsp;|&amp;|\s+/g;
+    mark.lastIndex = from;
+    let text = "", last = from;
+    const at = [];
+    const put = (c, i) => { if (c !== " " || (text && !text.endsWith(" "))) { text += c; at.push(i); } };
+    const plain = (end) => { for (let i = last; i < end; i++) put(raw[i], i); };
+    for (let m; (m = mark.exec(raw)) && m.index < to; last = mark.lastIndex) {
+      plain(m.index);
+      if (m[0] === "&amp;") put("&", m.index);
+      else if (!/^[{<]/.test(m[0])) put(" ", m.index);
+    }
+    if (last < to) plain(to);
+    if (text.endsWith(" ")) { text = text.slice(0, -1); at.pop(); }
+    return { text, at };
+  }
+  /* The lines of a file: when each is said, its words, and where they stand in it. */
+  function cues(raw) {
+    const out = [], lines = [];
+    for (const m of raw.matchAll(/[^\r\n]*(?:\r\n?|\n|$)/g)) if (m[0]) lines.push({ from: m.index, to: m.index + m[0].length, text: m[0].replace(/[\r\n]+$/, "") });
+    if (lines.some((l) => /^\s*Dialogue:/.test(l.text))) {
       // .ass: the text is after the ninth comma; [start, end] are the second and third fields.
-      for (const line of text.split("\n")) {
-        const m = /^\s*Dialogue:\s*(.*)$/.exec(line);
+      for (const line of lines) {
+        const m = /^(\s*Dialogue:\s*)((?:[^,]*,){9})/.exec(line.text);
         if (!m) continue;
-        const f = m[1].split(",");
-        const [from, to] = [seconds(f[1] || ""), seconds(f[2] || "")];
-        if (from !== null) out.push({ from, to: to ?? from, text: clean(f.slice(9).join(",")) });
+        const f = m[2].split(","), [from, to] = [seconds(f[1]), seconds(f[2])];
+        if (from !== null) out.push({ from, to: to ?? from, ...flatten(raw, line.from + m[0].length, line.from + line.text.length) });
       }
       return out;
     }
     const time = /^\s*((?:\d+:)?\d{1,2}:\d{2}[.,]\d{1,3})\s*(?:-->|,)\s*((?:\d+:)?\d{1,2}:\d{2}[.,]\d{1,3}).*$/;
-    let cue = null;
-    const lines = text.split("\n");
-    for (let i = 0; i < lines.length; i++) {
-      const m = time.exec(lines[i]);
-      if (m) {
-        // The number above a time is the next one's, not a line of the last one's.
-        if (cue && /^\s*\d+\s*$/.test(cue.lines[cue.lines.length - 1] || "")) cue.lines.pop();
-        cue = { from: seconds(m[1]), to: seconds(m[2]), lines: [] };
-        out.push(cue);
-      } else if (cue) cue.lines.push(lines[i]);
-    }
-    if (out.length) return out.map((c) => ({ from: c.from, to: c.to, text: clean(c.lines.join(" ")) }));
-    return clean(text) ? [{ from: null, to: null, text: clean(text) }] : [];
+    const starts = [];
+    lines.forEach((l, i) => { const m = time.exec(l.text); if (m) starts.push({ i, from: seconds(m[1]), to: seconds(m[2]) }); });
+    starts.forEach((c, n) => {
+      let end = n + 1 < starts.length ? starts[n + 1].i : lines.length;
+      // The number above a time is the next one's, not a line of the last one's.
+      if (n + 1 < starts.length && end - 1 > c.i && /^\s*\d+\s*$/.test(lines[end - 1].text)) end--;
+      out.push({ from: c.from, to: c.to, ...(end > c.i + 1 ? flatten(raw, lines[c.i + 1].from, lines[end - 1].to) : { text: "", at: [] }) });
+    });
+    if (out.length) return out;
+    const all = flatten(raw, 0, raw.length);
+    return all.text ? [{ from: null, to: null, ...all }] : [];
   }
   function find(text) {
     const hits = [];
@@ -64,7 +81,9 @@
         const word = text.slice(from, to);
         // Dick, the name: a capital in the middle of a sentence.
         if (/^Dick$/.test(word) && /[a-z,’'] $/.test(text.slice(0, from))) continue;
-        if (hits.some((h) => from < h.to && to > h.from)) continue;
+        const met = hits.find((h) => from < h.to && to > h.from);
+        // (What goes on past the one before is looked at by itself: "f***-a**".)
+        if (met) { if (met.to > m.index && met.to < to) k.find.lastIndex = met.to; continue; }
         hits.push({ from, to, word, kind: k });
       }
     }
@@ -73,8 +92,74 @@
   function read(name, text) {
     const all = cues(text);
     const hits = [];
-    for (const c of all) for (const h of find(c.text)) hits.push({ ...h, at: c.from, text: c.text });
-    return { name, hits, cues: all.length, length: all.reduce((a, c) => Math.max(a, c.to || 0), 0) };
+    for (const c of all) for (const h of find(c.text)) hits.push({ ...h, at: c.from, text: c.text, spots: c.at.slice(h.from, h.to) });
+    return { name, raw: text, hits, cues: all.length, length: all.reduce((a, c) => Math.max(a, c.to || 0), 0) };
+  }
+
+  // ── taking them out ──
+  const letter = /[a-z@#$!*]/i;
+  /* The letters of a word that turn into stars. Of "for God's sake" only the name does. */
+  function starred(hit, first) {
+    const out = [];
+    for (const m of hit.word.matchAll(/[a-z@#$!*]+/gi)) {
+      if (hit.kind.plain && !/god|jesus|christ|chris+ake|lord|pete|dam/i.test(m[0])) continue;
+      if (hit.kind.plain ? false : m.index > 0 && /['’]/.test(hit.word[m.index - 1]) && m[0].length < 3) continue;
+      for (let i = 0; i < m[0].length; i++) if (!(first && i === 0 && (hit.kind.plain || m.index === 0)) && letter.test(m[0][i])) out.push(m.index + i);
+    }
+    return out;
+  }
+  /* The file as it was, with stars for the letters of [hits]. */
+  function without(file, hits, first = true) {
+    const out = file.raw.split("");
+    for (const h of hits) for (const i of starred(h, first)) out[h.spots[i]] = "*";
+    return out.join("");
+  }
+  const crcs = Uint32Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n; });
+  const crc = (bytes) => { let c = ~0; for (const b of bytes) c = crcs[(c ^ b) & 255] ^ (c >>> 8); return ~c >>> 0; };
+  /* Several files in one .zip, not packed smaller. */
+  function zip(list) {
+    const text = new TextEncoder(), parts = [], index = [];
+    let at = 0;
+    const d = new Date(), time = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), day = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+    const row = (sign, fields) => {
+      const v = new DataView(new ArrayBuffer(4 + fields.reduce((a, [n]) => a + n, 0)));
+      v.setUint32(0, sign, true);
+      let i = 4;
+      for (const [n, value] of fields) { n === 2 ? v.setUint16(i, value, true) : v.setUint32(i, value, true); i += n; }
+      return new Uint8Array(v.buffer);
+    };
+    for (const { name, bytes } of list) {
+      const its = text.encode(name), sum = crc(bytes);
+      // (Bit 11: the name is UTF-8.)
+      const both = [[2, 20], [2, 0x800], [2, 0], [2, time], [2, day], [4, sum], [4, bytes.length], [4, bytes.length], [2, its.length], [2, 0]];
+      const head = row(0x04034b50, both);
+      index.push(row(0x02014b50, [[2, 20], ...both, [2, 0], [2, 0], [2, 0], [4, 0], [4, at]]), its);
+      parts.push(head, its, bytes);
+      at += head.length + its.length + bytes.length;
+    }
+    const size = index.reduce((a, x) => a + x.length, 0);
+    return [...parts, ...index, row(0x06054b50, [[2, 0], [2, 0], [2, list.length], [2, list.length], [4, size], [4, at], [2, 0]])];
+  }
+  function save(name, parts, type) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob(parts, { type }));
+    link.download = name;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+  }
+  /* Two of the same name (from two folders) both get in. */
+  function saveAll(good) {
+    const text = new TextEncoder(), names = new Set();
+    const made = good.map((f) => {
+      let name = f.name;
+      for (let n = 2; names.has(name.toLowerCase()); n++) name = f.name.replace(/(\.[^.]*)?$/, (end) => ` (${n})${end}`);
+      names.add(name.toLowerCase());
+      return { name, bytes: text.encode(without(f, counted(f), first)) };
+    });
+    if (made.length === 1) save(made[0].name, [made[0].bytes], "application/x-subrip");
+    else save("Clean subtitles.zip", zip(made), "application/zip");
   }
 
   // ── showing ──
@@ -84,7 +169,8 @@
     e.append(...kids.filter((x) => x !== null && x !== undefined));
     return e;
   };
-  const mask = (w, kind) => (shown || kind.plain ? w : w.replace(/[a-z]+/gi, (x, i) => (i === 0 ? x[0] + "*".repeat(Math.max(x.length - 1, 1)) : "*".repeat(x.length))));
+  const asSaved = (word, kind) => { const out = word.split(""); for (const i of starred({ word, kind }, first)) out[i] = "*"; return out.join(""); };
+  const mask = (w, kind) => (shown ? w : cleaner ? asSaved(w, kind) : kind.plain ? w : w.replace(/[a-z]+/gi, (x, i) => (i === 0 ? x[0] + "*".repeat(Math.max(x.length - 1, 1)) : "*".repeat(x.length))));
   const clock = (s) => (s === null ? "" : [Math.floor(s / 3600), Math.floor(s / 60) % 60, Math.floor(s) % 60].map((x) => String(x).padStart(2, "0")).join(":").replace(/^00:/, ""));
   const many = (n, one) => `${n.toLocaleString("en-US")} ${one}${n === 1 ? "" : "s"}`;
   const counted = (f) => f.hits.filter((h) => !left.has(h.kind.id));
@@ -124,13 +210,20 @@
     }
     if (list.children.length) card.append(list);
     else card.append(el("p", { class: "fine", text: "None that this page knows. Subtitles leave words out, though, so the movie may have some." }));
+    let extra = null;
     const copy = el("button", { class: "btn btn-ghost", type: "button", text: "Copy the result", onclick: async () => {
       const line = `${many(all.length, "swear word")}${rate(all.length, length) ? `, ${rate(all.length, length)}` : ""}. Counted from the subtitles at builtuseful.com/swear-word-counter`;
       try { await navigator.clipboard.writeText(line); copy.textContent = "Copied"; } catch { copy.textContent = line; }
     } });
+    if (all.length) {
+      const keep = el("input", { type: "checkbox", id: "first", checked: first, onchange: (e) => { first = e.target.checked; draw("first"); } });
+      const button = el("button", { class: `btn ${cleaner ? "btn-primary" : "btn-ghost"}`, type: "button", id: "save", text: cleaner ? (good.length > 1 ? "Save the clean files" : "Save the clean file") : good.length > 1 ? "Save them all without these" : "Save the subtitles without these", onclick: () => saveAll(good) });
+      if (cleaner) card.append(el("label", { class: "keep" }, keep, el("span", { text: "Keep the first letter, like s***" })), el("div", { class: "row" }, button));
+      else extra = button;
+    }
     card.append(el("div", { class: "row" },
-      list.children.length ? el("button", { class: "btn btn-ghost", type: "button", id: "show", "aria-pressed": String(shown), text: shown ? "Hide the words" : "Show the words", onclick: () => { shown = !shown; draw("show"); } }) : null,
-      copy));
+      extra, list.children.length ? el("button", { class: "btn btn-ghost", type: "button", id: "show", "aria-pressed": String(shown), text: shown ? "Hide the words" : "Show the words", onclick: () => { shown = !shown; draw("show"); } }) : null,
+      cleaner ? null : copy));
     result.append(card);
 
     if (good.length > 1) {
@@ -168,7 +261,7 @@
       const bytes = new Uint8Array(await f.arrayBuffer());
       // A movie, or a picture subtitle: nothing to read as text.
       const text = /\.(srt|vtt|ass|ssa|sbv|txt)$/i.test(f.name) || !bytes.slice(0, 4000).includes(0) ? decode(bytes) : "";
-      return text ? read(f.name, text) : { name: f.name, hits: [], cues: 0, length: 0 };
+      return text ? read(f.name, text) : { name: f.name, raw: "", hits: [], cues: 0, length: 0 };
     }));
     draw();
   }
@@ -177,5 +270,5 @@
   for (const name of ["dragenter", "dragover"]) document.addEventListener(name, (e) => { e.preventDefault(); drop.classList.add("over"); });
   document.addEventListener("dragleave", (e) => { if (!e.relatedTarget) drop.classList.remove("over"); });
   document.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("over"); take(e.dataTransfer.files); });
-  if (typeof window !== "undefined") window.swearCounter = { read };
+  if (typeof window !== "undefined") window.swearCounter = { read, without, zip };
 })();
