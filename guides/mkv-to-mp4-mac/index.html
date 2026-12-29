@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MKV to MP4 on a Mac, Free and Without Losing Quality</title>
+  <meta name="description" content="Most MKV files become an MP4 in minutes, free, with the picture copied bit for bit. A page writes the command for your file, DTS, HEVC and subtitles included.">
+  <link rel="canonical" href="https://builtuseful.com/guides/mkv-to-mp4-mac/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CleanCut for Mac">
+  <meta property="og:title" content="MKV to MP4 on a Mac, Free and Without Losing Quality">
+  <meta property="og:description" content="Most MKV files become an MP4 in minutes, free, with the picture copied bit for bit. A page writes the command for your file, DTS, HEVC and subtitles included.">
+  <meta property="og:url" content="https://builtuseful.com/guides/mkv-to-mp4-mac/">
+  <meta property="og:image" content="https://builtuseful.com/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CleanCut for Mac. Your whole library, cleaned up and looked after.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B0C0F" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F6F6F3" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("look");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/cleancut.css">
+  <script src="/site-config.js" defer></script>
+  <script src="/cleancut.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "MKV to MP4 on a Mac, Free and Without Losing Quality", "description": "Most MKV files become an MP4 in minutes, free, with the picture copied bit for bit. A page writes the command for your file, DTS, HEVC and subtitles included.", "url": "https://builtuseful.com/guides/mkv-to-mp4-mac/", "image": "https://builtuseful.com/assets/share.png", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}, "publisher": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CleanCut for Mac", "item": "https://builtuseful.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://builtuseful.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "MKV to MP4 on a Mac, Free and Without Losing Quality"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/#features">Features</a>
+      <a href="/#qa">Q&amp;A</a>
+      <a href="/support.html">Support</a>
+      <button class="look" type="button" data-icons="/assets/icons.svg" hidden><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg><span>Light look</span></button>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="/#get">Get CleanCut</a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<div class="page guide">
+  <div class="wrap">
+    <p class="eyebrow"><a href="/guides/">Guides</a></p>
+    <h1>MKV to MP4 on a Mac, without losing quality</h1>
+    <p class="lead">Most of the time nothing has to be converted. An MKV is a box, and an MP4 is another one. You can move the movie from one box to the other: it takes a minute or two, and the picture stays exactly the same.</p>
+    <p class="fine">By the maker of CleanCut for Mac. Tried out on December 29, 2026, with ffmpeg 9 on a Mac with Apple silicon and macOS 26. We’re not connected to ffmpeg, LosslessCut, MKV2MP4, HandBrake, Plex or Apple.</p>
+<section id="need"><h2>Do you need to?</h2>
+<p>To watch a movie on the Mac, no. <a class="link" href="https://www.videolan.org/vlc/download-macosx.html">VLC</a> and <a class="link" href="https://iina.io/">IINA</a> are free and open MKV files as they are, and Plex does, too.</p>
+<p>You need an MP4 for QuickTime, for the iPhone and iPad without an extra app, for iMovie, and for many older TVs.</p>
+<p><b>Renaming it doesn’t help.</b> We changed the end of a name from .mkv to .mp4, and the Mac’s own player still wouldn’t open it. It’s the same box with another label.</p></section>
+
+<section id="line"><h2>The quick way: let a page write the line</h2>
+<p>Drop your movie on <a class="link" href="/movie-file-check/">Will this movie play on my TV?</a> It looks inside, in your browser, without uploading anything, and writes one line for exactly this file. You copy it and paste it into Terminal. Drop a whole folder, and you get a line for each movie, to paste all at once.</p>
+<p>You need ffmpeg for it, a free program you type to. With <a class="link" href="https://brew.sh/">Homebrew</a> on your Mac, you get it like this:</p>
+<pre class="code"><code>brew install ffmpeg</code></pre>
+<p>Then type <code>cd</code> and a space, drag the movie’s folder onto the Terminal window, press Return, and paste the line. Our two-hour test movie took 21 seconds to copy, and two and a half minutes when its DTS sound had to be made new.</p></section>
+
+<section id="hand"><h2>The lines, if you’d rather know</h2>
+<h3>The usual one</h3>
+<p>For a movie with an H.264 picture and AAC or Dolby Digital sound:</p>
+<pre class="code"><code>ffmpeg -i "Movie.mkv" -map 0:V:0 -map 0:a -c copy -movflags +faststart "Movie.mp4"</code></pre>
+<p><code>-c copy</code> is the part that matters: copy, don’t convert. We compared the picture before and after, and it was the same down to the last bit.</p>
+<h3>HEVC (H.265): one more word</h3>
+<pre class="code"><code>ffmpeg -i "Movie.mkv" -map 0:V:0 -map 0:a -c copy -tag:v hvc1 -movflags +faststart "Movie.mp4"</code></pre>
+<p>Without <code>-tag:v hvc1</code>, the Mac’s own player won’t open the new file, though there’s nothing wrong with it. We tried both. Only for HEVC: with an H.264 picture that word stops ffmpeg.</p>
+<h3>DTS or TrueHD sound: copy only the picture</h3>
+<pre class="code"><code>ffmpeg -i "Movie.mkv" -map 0:V:0 -map 0:a -c:v copy -c:a ac3 -b:a 640k -movflags +faststart "Movie.mp4"</code></pre>
+<p>If you copy DTS along, the Mac plays the movie without a sound, and so do many TVs. This turns the sound into Dolby Digital 5.1 and leaves the picture alone. With an HEVC picture, add <code>-tag:v hvc1</code> here as well.</p>
+<h3>Subtitles</h3>
+<p>The lines above leave them out. If they’re text, add <code>-map 0:s -c:s mov_text</code> before <code>-movflags</code>, and they come along. If they’re pictures, as on a Blu-ray, an MP4 can’t hold them, and ffmpeg stops with an error. The page above knows which ones you have. No subtitles left then? <a class="link" href="/guides/make-movie-subtitles-mac/">You can make some</a>.</p>
+<h3>A whole folder</h3>
+<p>For a season where every file is of the same kind. In Terminal, in that folder:</p>
+<pre class="code"><code>for f in *.mkv; do
+  ffmpeg -nostdin -i "$f" -map 0:V:0 -map 0:a -c copy -movflags +faststart "${f%.mkv}.mp4"
+done</code></pre></section>
+
+<section id="windows"><h2>Rather not type?</h2>
+<p>Two free apps do the same with a window. We haven’t tried them ourselves, so this is what their makers say:</p>
+<ul>
+<li><a class="link" href="https://github.com/mifi/lossless-cut">LosslessCut</a> changes the box from MKV to MP4 without converting. It’s free on GitHub; the one in the App Store costs money and supports its maker.</li>
+<li><a class="link" href="https://apps.apple.com/us/app/mkv2mp4/id585396074?mt=12">MKV2MP4</a> is free in the Mac App Store and copies the picture, too. Its last update was in November 2024.</li>
+</ul>
+<p><b><a class="link" href="https://handbrake.fr/">HandBrake</a> is the wrong tool for this.</b> It’s good and free, but <a class="link" href="https://handbrake.fr/docs/en/latest/introduction/about.html">it always makes the picture new</a>. That takes far longer, and the picture gets a little worse each time.</p></section>
+
+<section id="new"><h2>When the picture has to be made new</h2>
+<p>Some pictures don’t play on TVs in any box: old DivX and Xvid files, MPEG-2 from DVDs, VP9 and AV1 from the web. And an HEVC movie stays an HEVC movie, so an older HD TV still can’t play it. Then converting is right, and HandBrake’s preset “Fast 1080p30” is a good start. If the movie is in HDR, <a class="link" href="/guides/hdr-movie-washed-out-mac-plex/">read this first</a>, or it comes out gray.</p></section>
+
+<section id="cleancut"><h2>CleanCut for Mac, ours</h2>
+<p>Drop in a movie or a folder and tick “Plays anywhere”. It looks at each file by itself: an H.264 picture that’s already fine is copied, everything else becomes an H.264 picture that TVs, phones, consoles and Plex can play. Point it at your movie folder, and it does every new one on its own. Your originals stay.</p>
+<p><b>What’s annoying:</b> it always makes HEVC pictures new, in 1080p at most and without HDR. If you just want your HEVC movie in another box, take the line above. And it needs a Mac with Apple silicon.</p></section>
+
+<section id="before"><h2>Before you delete the MKV</h2>
+<p>Open the new file, jump to the middle and to the end, and listen to a minute. Check that it’s as long as the old one. MKV files often hold more than an MP4 can take: picture subtitles, extra sound tracks, covers. If you want those one day, keep it.</p></section>
+<section><div class="card contact"><div><p class="addr">A whole folder of them?</p><p>CleanCut for Mac looks at each file, copies what’s fine and converts the rest. Try it on 3 videos, free. No card needed.</p></div><a class="btn btn-primary btn-lg" href="/#get">Try 3 videos free</a></div></section>
+<section id="more"><h2>More guides</h2><ul class="jump"><li><a href="/guides/hdr-movie-washed-out-mac-plex/">Why an HDR movie looks washed out, or green and purple</a></li><li><a href="/guides/make-movie-subtitles-mac/">How to make subtitles for a movie on a Mac</a></li><li><a href="/guides/movie-voices-too-quiet/">Voices too quiet, explosions too loud</a></li></ul></section>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut <small>by Built Useful</small></a>
+    <ul>
+      <li><a href="/guides/">Guides</a></li>
+      <li><a href="/support.html">Support</a></li>
+      <li><a href="/privacy.html">Privacy</a></li>
+      <li><a href="/terms.html">Terms</a></li>
+      <li><a href="/press.html">Press</a></li>
+      <li><a data-href="email" data-subject="CleanCut" href="mailto:support@builtuseful.com?subject=CleanCut">Email us</a></li>
+    </ul>
+    <p class="right">© 2026 Built Useful</p>
+  </div>
+</footer>
+</body>
+</html>

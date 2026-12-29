@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Will This Movie Play on My TV? Check the File, Free</title>
-  <meta name="description" content="Drop in a movie and see what your TV, Plex or PlayStation may trip over: DTS sound, HDR, Dolby Vision, picture subtitles. Free, and nothing is uploaded.">
+  <meta name="description" content="Drop in a movie and see what your TV, Plex or PlayStation may trip over: DTS, HDR, picture subtitles. It writes the free command that fixes your file. Nothing is uploaded.">
   <link rel="canonical" href="https://builtuseful.com/movie-file-check/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CleanCut for Mac">
   <meta property="og:title" content="Will This Movie Play on My TV? Check the File, Free">
-  <meta property="og:description" content="Drop in a movie and see what your TV, Plex or PlayStation may trip over: DTS sound, HDR, Dolby Vision, picture subtitles. Free, and nothing is uploaded.">
+  <meta property="og:description" content="Drop in a movie and see what your TV, Plex or PlayStation may trip over: DTS, HDR, picture subtitles. It writes the free command that fixes your file. Nothing is uploaded.">
   <meta property="og:url" content="https://builtuseful.com/movie-file-check/">
   <meta property="og:image" content="https://builtuseful.com/assets/share.png">
   <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="/cleancut.css">
   <script src="/site-config.js" defer></script>
   <script src="/cleancut.js" defer></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Movie file check", "url": "https://builtuseful.com/movie-file-check/", "description": "Drop in a movie and see what your TV, Plex or PlayStation may trip over: DTS sound, HDR, Dolby Vision, picture subtitles. Free, and nothing is uploaded.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any, in the browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does my movie get uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your browser reads the first bit of the file on your own computer, where the list of what’s inside is. Nothing leaves it, and that’s why even a 60 GB movie takes about a second."}}, {"@type": "Question", "name": "Can I check my whole library?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, on a computer. Drop the whole folder on the page. The ones with trouble come first, and a click on a name shows why."}}, {"@type": "Question", "name": "Is it always right?", "acceptedAnswer": {"@type": "Answer", "text": "It’s right about what’s in the file. Whether your TV plays that depends on the TV, its year and the app. The words “many TVs” on this page mean just that. Your TV’s manual has the exact list."}}, {"@type": "Question", "name": "Which files can it read?", "acceptedAnswer": {"@type": "Answer", "text": "MP4, M4V, MOV, MKV, WebM and AVI."}}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Movie file check", "url": "https://builtuseful.com/movie-file-check/", "description": "Drop in a movie and see what your TV, Plex or PlayStation may trip over: DTS, HDR, picture subtitles. It writes the free command that fixes your file. Nothing is uploaded.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any, in the browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does my movie get uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your browser reads the first bit of the file on your own computer, where the list of what’s inside is. Nothing leaves it, and that’s why even a 60 GB movie takes about a second."}}, {"@type": "Question", "name": "Is the line it writes safe?", "acceptedAnswer": {"@type": "Answer", "text": "It only reads your movie and writes a new file next to it. A file that’s there already is left alone. We ran the lines on more than thirty made-up movies, with every kind of picture, sound and subtitle this page knows how to fix, and looked at what came out."}}, {"@type": "Question", "name": "Can I check my whole library?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, on a computer. Drop the whole folder on the page. The ones with trouble come first, and a click on a name shows why."}}, {"@type": "Question", "name": "Is it always right?", "acceptedAnswer": {"@type": "Answer", "text": "It’s right about what’s in the file. Whether your TV plays that depends on the TV, its year and the app. The words “many TVs” on this page mean just that. Your TV’s manual has the exact list."}}, {"@type": "Question", "name": "Which files can it read?", "acceptedAnswer": {"@type": "Answer", "text": "MP4, M4V, MOV, MKV, WebM and AVI."}}]}]}</script>
 <style>
 .drop { display: grid; justify-items: center; gap: 12px; text-align: center; padding: 38px 22px; border: 2px dashed var(--control); border-radius: 18px; background: var(--surface); }
 .drop.over { border-color: var(--accent); background: var(--tint-accent); }
@@ -75,6 +75,12 @@ summary { cursor: pointer; color: var(--text); font-weight: 650; }
 .m-found span.m-is { display: block; color: var(--text); font-size: 15px; overflow-wrap: anywhere; }
 .page .m-found p { margin: 2px 0 0; font-size: 14.5px; color: var(--secondary); }
 .page { --caution: #DB9A12; }
+.page .m-fix { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--stroke); }
+.page .m-fix h3 { margin: 0 0 8px; }
+.m-fix .m-line { white-space: pre-wrap; overflow-wrap: anywhere; }
+.page .m-files + .m-fix { margin-top: 0; border-top: 0; }
+.m-files + .m-fix .m-line { max-height: 13em; overflow-y: auto; }
+.page .m-fix p.fine { margin: 0 0 8px; }
 .page .m-verdict { margin: 0; font-size: 26px; line-height: 1.2; font-weight: 750; letter-spacing: -.02em; color: var(--text); }
 .page .m-tally { display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 0; font-size: 16px; color: var(--secondary); }
 .m-tally b { font-size: 34px; line-height: 1; letter-spacing: -.02em; color: var(--text); font-variant-numeric: tabular-nums; }
@@ -114,7 +120,7 @@ summary { cursor: pointer; color: var(--text); font-weight: 650; }
 <div class="page guide">
   <div class="wrap">
     <h1>Will this movie play on my TV?</h1>
-    <p class="lead">Drop in the movie file. You’ll see what’s inside, what a TV, Plex or a PlayStation may trip over, and what helps.</p>
+    <p class="lead">Drop in the movie file. You’ll see what’s inside, what a TV, Plex or a PlayStation may trip over, and a free way to fix it.</p>
     <div class="drop" id="drop">
       <p class="say">Drop a movie here, or a whole folder</p>
       <label class="btn btn-primary btn-lg" for="pick"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#folder"/></svg>Choose a movie</label>
@@ -134,11 +140,12 @@ summary { cursor: pointer; color: var(--text); font-weight: 650; }
 <p>DTS is a kind of sound that’s common on discs. <a class="link" href="https://www.samsung.com/my/support/tv-audio-video/how-to-troubleshoot-using-dts/">Samsung says</a> only its TVs from before 2018 play it. LG <a class="link" href="https://www.whathifi.com/tv-home-cinema/televisions/lgs-oled-tvs-are-losing-these-two-features-and-one-will-affect-all-users">dropped it in 2020, brought it back in 2023 and dropped it again in 2025</a>.</p>
 <p>First look in the player’s sound menu. Often there’s a second sound track that works. If not, you can change only the sound and leave the picture as it is. With the free ffmpeg, that’s one command in Terminal:</p>
 <pre class="code"><code>ffmpeg -i "Movie.mkv" -map 0 -c copy -c:a ac3 -b:a 640k "Movie (new sound).mkv"</code></pre>
-<p>You get Dolby Digital in 5.1, which TVs have known for decades. The picture and the subtitles are copied as they are, so it doesn’t take long.</p></section>
+<p>You get Dolby Digital in 5.1, which TVs have known for decades. The picture and the subtitles are copied as they are, so it doesn’t take long. Drop the movie on this page on a Mac, and it writes the line for you, with your file’s name in it.</p></section>
 
 <section id="fix"><h2>One file that plays nearly anywhere</h2>
-<p>That’s an MP4 with an H.264 picture, AAC or Dolby Digital sound, and text subtitles. Two free ways to get there:</p>
+<p>That’s an MP4 with an H.264 picture, AAC or Dolby Digital sound, and text subtitles. Free ways to get there:</p>
 <ul>
+<li><b>The line this page writes</b>, on a Mac. It copies the picture if it can stay as it is, which takes minutes and not hours. <a class="link" href="/guides/mkv-to-mp4-mac/">More about that, and one line for a whole folder</a>.</li>
 <li><b><a class="link" href="https://handbrake.fr/">HandBrake</a></b>, for one movie at a time or a list of them. Take the preset “Fast 1080p30” and save as MP4.</li>
 <li><b>Plex</b> converts while you watch, if your player can’t take the file as it is. Nothing to do, but the computer Plex runs on has to be quick enough, every time.</li>
 </ul>
@@ -153,8 +160,8 @@ summary { cursor: pointer; color: var(--text); font-weight: 650; }
 </ul></section>
 
 <section id="qa"><h2>Questions</h2>
-<p><b>Does my movie get uploaded?</b><br>No. Your browser reads the first bit of the file on your own computer, where the list of what’s inside is. Nothing leaves it, and that’s why even a 60 GB movie takes about a second.</p><p><b>Can I check my whole library?</b><br>Yes, on a computer. Drop the whole folder on the page. The ones with trouble come first, and a click on a name shows why.</p><p><b>Is it always right?</b><br>It’s right about what’s in the file. Whether your TV plays that depends on the TV, its year and the app. The words “many TVs” on this page mean just that. Your TV’s manual has the exact list.</p><p><b>Which files can it read?</b><br>MP4, M4V, MOV, MKV, WebM and AVI.</p></section>
-<section id="others"><h2>More</h2><ul class="jump"><li><a href="/guides/check-and-back-up-movie-drive-mac/">How to check and back up the drive your movies are on</a></li><li><a href="/swear-word-counter/">Count a movie’s swear words</a></li><li><a href="/clean-subtitles/">Take the swear words out of a subtitle file</a></li><li><a href="/guides/plex-for-kids/">Plex for kids</a></li></ul></section>
+<p><b>Does my movie get uploaded?</b><br>No. Your browser reads the first bit of the file on your own computer, where the list of what’s inside is. Nothing leaves it, and that’s why even a 60 GB movie takes about a second.</p><p><b>Is the line it writes safe?</b><br>It only reads your movie and writes a new file next to it. A file that’s there already is left alone. We ran the lines on more than thirty made-up movies, with every kind of picture, sound and subtitle this page knows how to fix, and looked at what came out.</p><p><b>Can I check my whole library?</b><br>Yes, on a computer. Drop the whole folder on the page. The ones with trouble come first, and a click on a name shows why.</p><p><b>Is it always right?</b><br>It’s right about what’s in the file. Whether your TV plays that depends on the TV, its year and the app. The words “many TVs” on this page mean just that. Your TV’s manual has the exact list.</p><p><b>Which files can it read?</b><br>MP4, M4V, MOV, MKV, WebM and AVI.</p></section>
+<section id="others"><h2>More</h2><ul class="jump"><li><a href="/guides/mkv-to-mp4-mac/">MKV to MP4 on a Mac, without losing quality</a></li><li><a href="/guides/hdr-movie-washed-out-mac-plex/">Why an HDR movie looks washed out</a></li><li><a href="/guides/check-and-back-up-movie-drive-mac/">How to check and back up the drive your movies are on</a></li><li><a href="/swear-word-counter/">Count a movie’s swear words</a></li></ul></section>
   </div>
 </div>
 </main>

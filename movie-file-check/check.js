@@ -119,7 +119,9 @@
           const t = { type: "" };
           await walk(b, t);
           // Covers and chapter names are in there as tracks, too.
-          if (t.type === "vide" && !/^(jpeg|png |mjpa|mjpb|tmcd)$/.test(t.code || "")) out.video.push(t);
+          if (t.type === "vide" && /^(jpeg|png |mjpa|mjpb|tmcd)$/.test(t.code || "")) out.coverFirst = out.coverFirst || !out.video.length;
+          else if (t.type === "vide") out.video.push(t);
+          else if (t.type === "text") out.captions = true;  // (or the chapters' names)
           else if (t.type === "soun") out.sound.push(t);
           else if (/^(sbtl|subt|subp|clcp)$/.test(t.type) || t.code === "tx3g") out.subs.push({ ...t, picture: t.type === "subp" || t.code === "mp4s" });
         } else if (/^(mdia|minf|stbl)$/.test(b.type)) await walk(b, track);
@@ -260,7 +262,7 @@
   }
 
   async function read(file) {
-    const pages = new Pages(file), out = { name: file.name, size: file.size, container: "", seconds: 0, pieces: 0, video: [], sound: [], subs: [] };
+    const pages = new Pages(file), out = { name: file.name, path: file.within || file.name, size: file.size, container: "", seconds: 0, pieces: 0, video: [], sound: [], subs: [] };
     try {
       const b = await pages.read(0, 400);
       if (b.length < 12) out.problem = "empty";
@@ -319,6 +321,7 @@
       else if (v.light || v.dolby) add(1, "Color", v.dolby ? `Dolby Vision, with ${v.light === "hlg" ? "HLG" : v.light ? "HDR10" : "another picture"} underneath` : v.light === "hlg" ? "HDR (HLG)" : "HDR10", "Great on an HDR TV. On a screen without HDR it can look gray and dull.", [hdrGuide, "How to fix that"]);
       else if (v.bits > 8 && v.kind !== "h264") add("note", "Color", "Not said", "The file doesn’t say if it’s HDR. If it looks gray and dull on your TV, it is.", [hdrGuide, "How to fix that"]);
     }
+    if (v && wrongLabel(m)) add(1, "Label", "hev1", "QuickTime on a Mac won’t open an MP4 with this label, though the picture in it is fine. Changing the label is mostly enough.");
     const main = m.sound.find((s) => !s.off) || m.sound[0], good = m.sound.filter((s) => everywhere.has(s.kind));
     const sound = both(m.sound.map((s) => [names[s.kind], speakers(s.channels)].filter(Boolean).join(" ")));
     const silent = { dts: "Samsung says its TVs from 2018 on don’t play DTS, and LG has left it out in many years, too. You’d see the movie and hear nothing.", truehd: "Most TVs can’t play it by themselves. It’s made for a home theater receiver." };
@@ -338,11 +341,56 @@
     if (m.size > 4294967295) add("note", "Size", gigabytes(m.size), "Too big for a USB stick in the old FAT32 format. Format the stick as exFAT.");
     return { level: Math.max(0, ...list.map((x) => (x.level === "note" ? 0 : x.level))), list };
   }
+  // ── the free way out ── one line for ffmpeg that makes an MP4 of this very file, copying whatever can stay as it is
+  const mp4Text = /^(S_TEXT\/(UTF8|ASS|SSA|WEBVTT|ASCII)|S_ASS|S_SSA|D_WEBVTT\/\w+|tx3g)$/, wrongLabel = (m) => /^(mp4|mov)$/.test(m.container) && /^hev1$/.test(m.video[0]?.code || "");
+  /* A name as one word for zsh and bash, whatever is in it: a file's name must never do anything there. null: better not. */
+  function quoted(name) {
+    if (/[\p{Cc}\p{Cf}\u2028\u2029]/u.test(name)) return null;
+    const n = /^-|:/.test(name) ? `./${name}` : name;  // (ffmpeg would take these for an option, or an address)
+    return n.includes("'") && !/["$`\\!]/.test(n) ? `"${n}"` : `'${n.replaceAll("'", "'\\''")}'`;
+  }
+  function recipe(m, many = false) {
+    const v = m.video[0];
+    // Dolby Vision, and HDR in a kind that has to be made new, need more than one line.
+    if (m.problem || !v || v.dolby || v.kind === "other" || m.coverFirst) return null;
+    const plain = v.kind === "h264" && !(v.bits > 8) && !v.odd, copy = (plain || (v.kind === "hevc" && !v.odd && !(v.bits > 10))) && m.container !== "avi";
+    if (!copy && (v.light || (v.bits > 8 && v.kind !== "h264"))) return null;
+    const keeps = (s) => /^(aac|ac3|eac3|mp3)$/.test(s.kind), text = m.subs.map((s, i) => (mp4Text.test(s.code || "") ? i : -1)).filter((i) => i >= 0);
+    if (copy && m.container === "mp4" && !wrongLabel(m) && m.sound.every(keeps)) return null;
+    const name = (many && m.path) || m.name, target = `${name.replace(/\.[^./]{2,4}$/, "")}${/\.mp4$/i.test(name) ? " (fixed)" : ""}.mp4`, from = quoted(name), to = quoted(target);
+    // -n: a file that's there already stays as it is.
+    const line = ["ffmpeg", "-n", ...(many ? ["-nostdin"] : []), "-i", from, "-map 0:V:0"], old = m.captions && text.length === m.subs.length;
+    if (m.sound.length) line.push("-map 0:a");
+    if (old) line.push("-map '0:s?'");
+    else if (text.length) line.push(...(text.length === m.subs.length ? ["-map 0:s"] : text.map((i) => `-map 0:s:${i}`)));
+    if (copy) line.push("-c:v copy", ...(v.kind === "hevc" ? ["-tag:v hvc1"] : []));
+    else {
+      const wide = v.width > 1920, odd = v.width % 2 || v.height % 2;
+      const looks = [/^(mpeg2|vc1|h264)$/.test(v.kind) ? "bwdif=deint=interlaced" : "", wide ? "scale=1920:-2" : odd ? `scale=${v.width - (v.width % 2)}:${v.height - (v.height % 2)}` : ""].filter(Boolean);
+      if (looks.length) line.push(`-vf "${looks.join(",")}"`);
+      line.push("-c:v libx264 -preset fast -crf 19 -pix_fmt yuv420p");
+    }
+    const made = m.sound.filter((s) => !keeps(s));
+    if (m.sound.length) {
+      if (made.length < m.sound.length) line.push("-c:a copy");
+      m.sound.forEach((s, i) => {
+        if (keeps(s)) return;
+        const n = m.sound.length > 1 ? `:${i}` : "";
+        line.push(s.channels > 2 ? `-c:a${n} ac3 -b:a${n} 640k${s.channels > 6 ? ` -ac:a${n} 6` : ""}` : `-c:a${n} aac -b:a${n} 256k`);
+      });
+    }
+    if (text.length || old) line.push("-c:s mov_text");
+    line.push("-movflags +faststart", to);
+    return { line: from && to ? line.join(" ") : null, target, copy, plain, light: !!v.light, left: m.subs.length - text.length, pictures: m.subs.filter((s) => s.picture).length,
+      made: [...new Set(made.map((s) => s.kind))], becomes: [made.some((s) => s.channels > 2) ? "Dolby Digital 5.1" : "", made.some((s) => !(s.channels > 2)) ? "AAC" : ""].filter(Boolean),
+      size: m.size + made.reduce((n, s) => n + ((m.seconds || 0) * (s.channels > 2 ? 640e3 : 256e3)) / 8, 0) };
+  }
+
   const problems = { old: "An older kind of file", disc: "A whole disc", closed: "Couldn’t be opened", broken: "Damaged, or not all there", empty: "Empty", unknown: "Not a kind this page knows" };
   const gigabytes = (n) => (n >= 1e9 ? `${(n / 1e9).toFixed(1)} GB` : `${Math.max(1, Math.round(n / 1e6))} MB`);
   const clock = (s) => (s >= 60 ? `${s >= 3600 ? `${Math.floor(s / 3600)} h ` : ""}${Math.floor(s / 60) % 60} min` : s > 0 ? `${Math.round(s)} seconds` : "");
 
-  if (typeof window !== "undefined") window.movieCheck = { read, judge };
+  if (typeof window !== "undefined") window.movieCheck = { read, judge, recipe };
   const $ = (id) => document.getElementById(id), drop = $("drop"), result = $("result"), pick = $("pick");
   if (!drop) return;
 
@@ -365,6 +413,51 @@
     }
     return list;
   }
+  const system = typeof navigator === "undefined" ? "" : navigator.userAgentData?.platform || navigator.platform || "", mac = /mac/i.test(system), windows = /win/i.test(system);
+  function copyBox(text) {
+    const code = el("pre", { class: "code m-line", tabindex: "0" }, el("code", { text }));
+    const copy = el("button", { type: "button", text: "Copy", onclick: async () => {
+      try { await navigator.clipboard.writeText(text); copy.textContent = "Copied"; } catch { getSelection().selectAllChildren(code); copy.textContent = mac ? "Press ⌘C" : "Press Ctrl+C"; }
+      setTimeout(() => { copy.textContent = "Copy"; }, 2000);
+    } });
+    return el("div", { class: "copybox" }, copy, code);
+  }
+  const typed = (folder, one) => el("p", { class: "fine" }, "It needs ffmpeg, a free program you type to", mac ? ": " : " (", mac ? el("code", { text: "brew install ffmpeg" }) : el("a", { class: "link", href: "https://ffmpeg.org/download.html", text: "here’s where to get it" }),
+    mac ? ", if you have Homebrew. In Terminal, type " : "). ", ...(mac ? [el("code", { text: "cd" }), ` and a space, drag ${folder} onto the window, press Return, and paste ${one}.`] : [`Open a terminal in ${folder} and paste ${one}.`]));
+  function fix(m, found) {
+    const it = windows ? null : recipe(m);  // (no two of its command lines read a name alike)
+    if (!it) return null;
+    if (!it.line) return el("div", { class: "m-fix on-mac" }, el("p", { class: "fine", text: "There’s a free way to turn this one into an MP4, but its name has invisible characters in it that don’t belong in Terminal. Rename the file and drop it again." }));
+    const makes = it.copy && !it.plain ? `This makes an MP4 for iPhones, Macs and 4K TVs${it.light ? ", still in HDR" : ""}.` : "This makes an MP4 that plays nearly anywhere.";
+    const takes = it.copy ? "The picture is copied, not made again, so it looks exactly the same and doesn’t take long." : "The picture has to be made again, so it takes a good while.";
+    const sound = it.made.length ? ` The sound (${it.made.map((k) => names[k]).join(", ")}) turns into ${it.becomes.join(" and ")}.` : "";
+    const left = !it.left ? "" : it.pictures === it.left ? " The subtitles that are pictures stay out: an MP4 can’t hold those." : " Some subtitles stay out: an MP4 can’t hold them.";
+    return el("div", { class: "m-fix on-mac" }, el("h3", { text: found.level ? "Fix it, free" : "Want it as an MP4?" }),
+      el("p", { text: `${makes} ${takes}${sound}${left} Your file stays as it is, and the new one lands next to it.` }), copyBox(it.line), typed("the movie’s folder", "the line"),
+      mac ? el("p", { class: "fine" }, "Rather not type? ", el("a", { class: "link", href: "/#plays", text: "CleanCut for Mac" }), ", ours, does it, for one movie or a whole folder.") : null);
+  }
+  /* A whole folder: a line for each one whose picture can stay, and that has no MP4 next to it yet. */
+  function fixAll(found) {
+    const all = [...found].sort((a, b) => a.path.localeCompare(b.path, undefined, { numeric: true })), there = new Set(all.map((m) => m.path.toLowerCase()));
+    if (windows || there.size < all.length) return null;  // (two of the same name: which one would the line mean?)
+    const quick = [], slow = [];
+    let had = 0;
+    for (const m of all) {
+      const it = recipe(m, true);
+      if (!it?.line) continue;
+      if (there.has(it.target.toLowerCase())) { had++; continue; }
+      there.add(it.target.toLowerCase());
+      (it.copy ? quick : slow).push(it);
+    }
+    if (!quick.length) return null;
+    const some = (n, one, more) => ` ${n.toLocaleString("en-US")} ${n === 1 ? one : more}`;
+    return el("div", { class: "m-fix on-mac" }, el("h3", { text: `Make MP4s of ${quick.length === 1 ? "one of them" : `${quick.length.toLocaleString("en-US")} of them`}, free` }),
+      el("p", { text: `One line for each movie whose picture can be copied as it is. They look exactly the same, and it doesn’t take long. Your files stay, and the new ones land next to them, so have ${gigabytes(quick.reduce((n, x) => n + x.size, 0) * 1.03)} free.${
+        quick.some((x) => x.made.length) ? " Sound that many TVs can’t play turns into Dolby Digital 5.1 or AAC." : ""}${quick.some((x) => x.left) ? " Subtitles that are pictures stay out." : ""}${
+        had ? some(had, "already has an MP4 next to it.", "already have an MP4 next to them.") : ""}${slow.length ? some(slow.length, "more needs a new picture, which takes long. Click on its name for that line.", "more need a new picture, which takes long. Click on a name for its line.") : ""}` }),
+      copyBox(`${quick.map((x) => x.line).join("\n")}\n`), typed(found.dropped ? "the same folder" : "the folder they’re in", "the lines"),
+      mac ? el("p", { class: "fine" }, "Rather not type? ", el("a", { class: "link", href: "/#plays", text: "CleanCut for Mac" }), ", ours, looks after a whole folder and does each new movie, too.") : null);
+  }
   const asText = (m, found) => [m.name, about(m), ...found.list.map((x) => `${x.part}: ${x.what}`)].join("\n");
   function draw(all) {
     result.replaceChildren();
@@ -375,7 +468,7 @@
       const copy = el("button", { class: "btn btn-ghost", type: "button", text: "Copy the details", onclick: async () => {
         try { await navigator.clipboard.writeText(asText(m, found)); copy.textContent = "Copied"; } catch { copy.textContent = "Your browser didn’t allow it"; }
       } });
-      result.append(el("div", { class: "card" }, el("p", { class: "named", text: [m.name, about(m)].filter(Boolean).join(" · ") }), el("p", { class: "m-verdict", text: m.problem ? "Hard to say" : verdicts[found.level] }), details(m, found), m.problem ? null : el("div", { class: "row" }, copy)));
+      result.append(el("div", { class: "card" }, el("p", { class: "named", text: [m.name, about(m)].filter(Boolean).join(" · ") }), el("p", { class: "m-verdict", text: m.problem ? "Hard to say" : verdicts[found.level] }), details(m, found), m.problem ? null : el("div", { class: "row" }, copy), fix(m, found)));
     } else {
       judged.sort((a, b) => b.found.level - a.found.level || a.m.name.localeCompare(b.m.name, undefined, { numeric: true }));
       const count = [0, 1, 2].map((n) => judged.filter((x) => x.found.level === n).length);
@@ -385,11 +478,12 @@
       for (const { m, found } of judged.slice(0, 1000)) {
         const why = problems[m.problem] || found.list.filter((x) => x.level === found.level && found.level).map((x) => x.what || x.part).join(", ");
         const one = el("details", {}, el("summary", {}, el("span", { class: "m-name", text: m.name }), el("span", { class: `m-is ${kind(found.level)}`, text: short[found.level] }), why ? el("small", { text: why }) : null));
-        one.addEventListener("toggle", () => { if (one.open && one.children.length === 1) one.append(details(m, found)); });
+        one.addEventListener("toggle", () => { if (one.open && one.children.length === 1) one.append(...[details(m, found), fix(m, found)].filter(Boolean)); });
         list.append(one);
       }
       card.append(list);
       if (judged.length > 1000) card.append(el("p", { class: "fine", text: "The list stops at 1,000. The numbers above count them all." }));
+      card.append(...[fixAll(all)].filter(Boolean));
       result.append(card);
     }
     result.scrollIntoView({ block: "nearest" });
@@ -398,7 +492,7 @@
   // ── taking files ──
   const movie = /\.(mp4|m4v|mov|qt|mkv|webm|avi|divx|ts|m2ts|mts|mpg|mpeg|vob|wmv|asf|flv|iso|3gp)$/i;
   let turn = 0;
-  async function take(list, picked) {
+  async function take(list, picked, dropped = false) {
     const mine = ++turn, files = picked && list.length === 1 ? list : list.filter((f) => movie.test(f.name) && !f.name.startsWith("."));
     result.hidden = false;
     if (!files.length) return result.replaceChildren(el("div", { class: "card" }, el("p", { class: "named", text: "No movie files in there. MP4, MKV, MOV, WebM and AVI are the ones this page can read." })));
@@ -412,10 +506,10 @@
         if (files.length > 1) says.textContent = `Looked at ${++done} of ${files.length}`;
       }
     }));
-    if (mine === turn) draw(out);
+    if (mine === turn) draw(Object.assign(out, { dropped }));
   }
-  async function inside(entry) {
-    if (entry.isFile) return new Promise((ok) => entry.file((f) => ok([f]), () => ok([])));
+  async function inside(entry, top = 0) {
+    if (entry.isFile) return new Promise((ok) => entry.file((f) => { f.within = entry.fullPath.slice(top + 1); ok([f]); }, () => ok([])));
     const reader = entry.createReader(), all = [];
     for (;;) {
       const some = await new Promise((ok) => reader.readEntries(ok, () => ok([])));
@@ -423,7 +517,7 @@
       all.push(...some);
     }
     const files = [];
-    for (const e of all) if (!e.name.startsWith(".")) files.push(...await inside(e));
+    for (const e of all) if (!e.name.startsWith(".")) files.push(...await inside(e, top));
     return files;
   }
   pick.addEventListener("change", () => { take([...pick.files], true); pick.value = ""; });
@@ -435,7 +529,8 @@
     e.preventDefault();
     drop.classList.remove("over");
     const entries = [...e.dataTransfer.items].map((i) => i.webkitGetAsEntry?.()).filter(Boolean), plain = [...e.dataTransfer.files];
-    const files = entries.length ? (await Promise.all(entries.map(inside))).flat() : plain;
-    take(files, files.length === 1);
+    const folder = entries.length === 1 && entries[0].isDirectory;  // (then the names count from inside it)
+    const files = entries.length ? (await Promise.all(entries.map((e) => inside(e, folder ? e.fullPath.length : 0)))).flat() : plain;
+    take(files, files.length === 1 && !folder, folder);
   });
 })();
