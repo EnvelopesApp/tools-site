@@ -66,7 +66,7 @@
   all("[data-send]").forEach((el) => el.addEventListener("click", (e) => {
     if (!navigator.share) return;
     e.preventDefault();
-    navigator.share({ title: "CleanCut for Mac", url: cfg.site || "https://builtuseful.com/" }).catch(() => {});
+    navigator.share({ title: el.dataset.title || "CleanCut for Mac", url: el.dataset.send || cfg.site || "https://builtuseful.com/" }).catch(() => {});
   }));
 
   // An address that points into a closed answer opens it.
