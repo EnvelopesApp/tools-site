@@ -166,7 +166,7 @@ h2 { color: var(--text); font-size: 44px; line-height: 1.06; letter-spacing: -.0
 .tile { display: block; height: 100%; background: var(--surface); border: 1px solid var(--stroke); border-radius: 16px; padding: 20px; }
 .tile:hover { border-color: var(--control); }
 .tile .ic { width: 40px; height: 40px; border-radius: 11px; background: var(--tint-accent); color: var(--accent); display: grid; place-items: center; margin-bottom: 14px; }
-.tile h3 { margin: 0 0 4px; color: var(--text); font-size: 17px; letter-spacing: -.01em; }
+.tile h3, .page .tile h2 { margin: 0 0 4px; color: var(--text); font-size: 17px; font-weight: 700; line-height: 1.5; letter-spacing: -.01em; text-wrap: wrap; }
 .tile p { margin: 0; color: var(--secondary); font-size: 14.5px; line-height: 1.5; }
 
 /* ---------- Feature sections ---------- */
@@ -499,7 +499,7 @@ summary h3 { margin: 0; font: inherit; }
   .tiles { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .tile { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 0 14px; padding: 16px; }
   .tile .ic { margin: 0; grid-row: span 2; }
-  .tile h3 { font-size: 16px; }
+  .tile h3, .page .tile h2 { font-size: 16px; }
   .tile p { font-size: 14px; }
 
   .feature { padding-top: 72px; }
