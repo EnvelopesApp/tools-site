@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Plex File Name Checker: Will Plex Find Your Movies?</title>
+  <meta name="description" content="Drop in your movies and shows, or type a name. See which ones Plex gets wrong or skips, why, and what to call them. Free, tried on a real Plex, nothing is uploaded.">
+  <link rel="canonical" href="https://builtuseful.com/plex-name-check/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CleanCut for Mac">
+  <meta property="og:title" content="Plex File Name Checker: Will Plex Find Your Movies?">
+  <meta property="og:description" content="Drop in your movies and shows, or type a name. See which ones Plex gets wrong or skips, why, and what to call them. Free, tried on a real Plex, nothing is uploaded.">
+  <meta property="og:url" content="https://builtuseful.com/plex-name-check/">
+  <meta property="og:image" content="https://builtuseful.com/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CleanCut for Mac. Your whole library, cleaned up and looked after.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B0C0F" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F6F6F3" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("look");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/cleancut.css">
+  <script src="/site-config.js" defer></script>
+  <script src="/cleancut.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Plex file name checker", "url": "https://builtuseful.com/plex-name-check/", "description": "Drop in your movies and shows, or type a name. See which ones Plex gets wrong or skips, why, and what to call them. Free, tried on a real Plex, nothing is uploaded.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any, in the browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do my files get uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The page reads the names, in your browser. It doesn’t open the files, and nothing leaves your computer. You can turn off the internet after the page has loaded and it still works."}}, {"@type": "Question", "name": "Does it rename my files?", "acceptedAnswer": {"@type": "Answer", "text": "No. It shows you the new name, and you change it. For a whole library there are apps, further up on this page."}}, {"@type": "Question", "name": "Is it always right?", "acceptedAnswer": {"@type": "Answer", "text": "It knows how Plex reads a name. It can’t know whether the year is the right one, or whether Plex knows the title at all."}}, {"@type": "Question", "name": "Do the folders matter?", "acceptedAnswer": {"@type": "Answer", "text": "For shows, yes: Plex takes the season from them if the file name doesn’t say it. For movies they’re optional, but a folder for each movie keeps its subtitles and extras together."}}, {"@type": "Question", "name": "What about my subtitles?", "acceptedAnswer": {"@type": "Answer", "text": "Give them the movie’s name plus the language, like Movie (1999).en.srt. If you rename the movie, rename them too."}}, {"@type": "Question", "name": "Does this work for Jellyfin or Emby?", "acceptedAnswer": {"@type": "Answer", "text": "We only tried it on Plex. The names it suggests are the plain kind, title and year or s01e05, and those are what the others ask for too. The {imdb-…} and {edition-…} parts are Plex’s own."}}]}]}</script>
+<style>
+.drop { display: grid; justify-items: center; gap: 12px; text-align: center; padding: 38px 22px; border: 2px dashed var(--control); border-radius: 18px; background: var(--surface); }
+.drop.over { border-color: var(--accent); background: var(--tint-accent); }
+.drop p { margin: 0; color: var(--secondary); }
+.drop .say { color: var(--text); font-size: 19px; font-weight: 650; }
+.drop .fine { margin: 0; }
+.drop:has(#pick:focus-visible) .btn { outline: 3px solid var(--accent); outline-offset: 3px; }
+.drop .plain { background: none; border: 0; padding: 4px 0; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+#result { margin-top: 26px; display: grid; gap: 18px; }
+#result .card { margin: 0; }
+.sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.sum .n { font-size: 64px; line-height: 1; font-weight: 750; letter-spacing: -.03em; color: var(--text); font-variant-numeric: tabular-nums; }
+.sum .what { font-size: 18px; color: var(--secondary); }
+.named { margin: 0 0 6px; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+.line { position: relative; height: 34px; margin-top: 20px; border-radius: 8px; background: var(--recessed); border: 1px solid var(--stroke); overflow: hidden; }
+.line i { position: absolute; top: 5px; bottom: 5px; width: 3px; margin-left: -1px; border-radius: 2px; background: var(--accent); }
+.ends { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.kinds { list-style: none; margin: 16px 0 0; padding: 0; }
+.page .kinds li { margin: 0; border-top: 1px solid var(--stroke); }
+.kinds label { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 11px 2px; cursor: pointer; }
+.kinds input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+.kinds b { font-size: 15.5px; display: block; }
+.kinds small { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.kinds .n { font-variant-numeric: tabular-nums; color: var(--text); font-weight: 650; }
+.kinds .off b, .kinds .off .n { color: var(--muted); font-weight: 500; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.row .btn { padding: 10px 16px; font-size: 14.5px; }
+.every { max-height: 420px; overflow: auto; margin: 12px 0 0; padding: 0; list-style: none; }
+.page .every li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 12px; padding: 9px 2px; border-top: 1px solid var(--stroke); margin: 0; font-size: 14.5px; color: var(--secondary); }
+.every .t { color: var(--muted); font-variant-numeric: tabular-nums; }
+.every mark { background: var(--tint-accent); color: var(--accent); border-radius: 4px; padding: 0 3px; font-weight: 650; }
+.eps { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.eps td { padding: 9px 2px; border-top: 1px solid var(--stroke); overflow-wrap: anywhere; color: var(--secondary); }
+.eps td:last-child { text-align: right; font-variant-numeric: tabular-nums; color: var(--text); font-weight: 650; }
+.wrong { color: var(--warn); }
+.keep { display: inline-flex; align-items: center; gap: 12px; margin-top: 16px; padding-left: 2px; cursor: pointer; color: var(--secondary); }
+.keep input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+summary { cursor: pointer; color: var(--text); font-weight: 650; }
+@media (max-width: 720px) { .sum .n { font-size: 52px; } .drop { padding: 28px 16px; } }
+.m-found { list-style: none; margin: 18px 0 0; padding: 0; }
+.page .m-found li { display: grid; grid-template-columns: 6.6em minmax(0, 1fr); gap: 4px 14px; margin: 0; padding: 13px 0; border-top: 1px solid var(--stroke); }
+.m-found li > b { position: relative; padding-left: 20px; color: var(--text); font-size: 15px; }
+.m-found li > b::before { content: ""; position: absolute; left: 0; top: .42em; width: 10px; height: 10px; box-sizing: border-box; border-radius: 50%; background: var(--accent); }
+.m-found .m-catch > b::before { background: none; border: 3px solid var(--caution); }
+.m-found .m-trouble > b::before { background: var(--warn); border-radius: 2px; transform: rotate(45deg); }
+.m-found .m-aside > b::before { background: none; border: 2px solid var(--control); }
+.m-found span.m-is { display: block; color: var(--text); font-size: 15px; overflow-wrap: anywhere; }
+.page .m-found p { margin: 2px 0 0; font-size: 14.5px; color: var(--secondary); }
+.page { --caution: #DB9A12; }
+.page .m-fix { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--stroke); }
+.page .m-fix h3 { margin: 0 0 8px; }
+.m-fix .m-line { white-space: pre-wrap; overflow-wrap: anywhere; }
+.m-word { display: inline; white-space: nowrap; }
+.page .m-files + .m-fix { margin-top: 0; border-top: 0; }
+.m-files + .m-fix .m-line { max-height: 13em; overflow-y: auto; }
+.page .m-fix p.fine { margin: 0 0 8px; }
+.page .m-verdict { margin: 0; font-size: 26px; line-height: 1.2; font-weight: 750; letter-spacing: -.02em; color: var(--text); }
+.page .m-tally { display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 0; font-size: 16px; color: var(--secondary); }
+.m-tally b { font-size: 34px; line-height: 1; letter-spacing: -.02em; color: var(--text); font-variant-numeric: tabular-nums; }
+.m-tally .m-trouble b { color: var(--warn); }
+.m-files { margin-top: 18px; }
+.m-files details { border-top: 1px solid var(--stroke); }
+.m-files summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; padding: 11px 2px; font-weight: 500; list-style: none; }
+.m-files summary::-webkit-details-marker { display: none; }
+.m-files details > summary::after { content: none; }
+.m-files .m-name { overflow-wrap: anywhere; font-size: 15px; }
+.m-files small { grid-column: 1 / -1; color: var(--muted); font-size: 13px; }
+.m-files summary .m-is { font-size: 13.5px; font-weight: 650; color: var(--accent); }
+.m-files summary .m-is.m-catch { color: var(--secondary); }
+.m-files summary .m-is.m-trouble { color: var(--warn); }
+.m-files .m-found { margin: 0 0 12px; padding-left: 12px; }
+@media (max-width: 560px) { .page .m-found li { grid-template-columns: minmax(0, 1fr); } .page .m-verdict { font-size: 22px; } }
+.n-in { display: grid; gap: 20px; }
+.n-in > * { min-width: 0; }
+.n-type { display: grid; gap: 8px; }
+@media (hover: none) and (pointer: coarse) { .n-type { order: -1; } }
+.n-type span { font-weight: 650; color: var(--text); }
+.n-type textarea { width: 100%; min-height: 92px; padding: 12px 14px; resize: vertical; font: inherit; font-size: 16px; line-height: 1.5; color: var(--text); background: var(--surface); border: 1px solid var(--control); border-radius: 12px; }
+.n-type textarea::placeholder { color: var(--muted); }
+.page .n-why { margin-top: 10px; }
+.page .n-why li { display: block; position: relative; padding: 6px 0 6px 24px; border-top: 0; }
+.n-why li::before { content: ""; position: absolute; left: 2px; top: 13px; width: 11px; height: 11px; box-sizing: border-box; border-radius: 50%; background: var(--accent); }
+.n-why li.m-catch::before { background: none; border: 3px solid var(--caution); }
+.n-why li.m-trouble::before { background: var(--warn); border-radius: 2px; transform: rotate(45deg); }
+.page .n-why p { margin: 0; font-size: 15.5px; color: var(--text); }
+.n-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 12px; }
+.n-ask span { font-weight: 650; color: var(--text); font-size: 15.5px; }
+.n-ask input { width: 5.6em; padding: 9px 12px; font: inherit; font-size: 16px; color: var(--text); background: var(--recessed); border: 1px solid var(--control); border-radius: 10px; }
+.n-ask input.n-wide { width: min(100%, 19em); }
+.page .n-new { margin-top: 16px; }
+.page .n-new:empty { display: none; }
+.page #result .fine { margin: 0 0 8px; }
+.n-tree { padding: 12px 14px; background: var(--recessed); border: 1px solid var(--stroke); border-radius: 12px; }
+.n-step { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 9px; align-items: start; padding: 3px 0 3px calc(var(--in) * 22px); font-size: 15px; color: var(--secondary); overflow-wrap: anywhere; }
+.n-step .i { width: 18px; height: 18px; margin-top: 2px; color: var(--muted); }
+.n-step:last-child { color: var(--text); font-weight: 650; }
+.n-step mark { background: var(--tint-accent); color: var(--accent); border-radius: 4px; padding: 0 3px; }
+.n-new .row { margin-top: 12px; }
+.n-tidy { margin-top: 10px; }
+.n-tidy summary { font-weight: 500; font-size: 14.5px; color: var(--secondary); }
+.n-tidy .n-tree { margin-top: 8px; }
+.m-files .n-spot { padding: 0 2px 18px; }
+.m-files details[open] > summary small { display: none; }
+.m-files small.n-to { color: var(--text); font-size: 14px; overflow-wrap: anywhere; }
+.m-files small.n-to:empty { display: none; }
+.n-to mark { background: var(--tint-accent); color: var(--accent); border-radius: 4px; padding: 0 3px; }
+.n-all { padding-top: 4px; border-top: 1px solid var(--stroke); }
+.page #result .n-all .fine { margin: 8px 0 0; }
+.page .n-tries td:first-child { min-width: 230px; color: var(--text); overflow-wrap: anywhere; }
+@media (max-width: 560px) { .page .n-tries td:first-child { min-width: 170px; } .n-step { padding-left: calc(var(--in) * 14px); } }
+</style>
+  <script src="/plex-name-check/check.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/#features">Features</a>
+      <a href="/#qa">Q&amp;A</a>
+      <a href="/support.html">Support</a>
+      <button class="look" type="button" data-icons="/assets/icons.svg" hidden><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg><span>Light look</span></button>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="/#get">Get CleanCut</a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<div class="page guide">
+  <div class="wrap">
+    <h1>Will Plex find it?</h1>
+    <p class="lead">Check the names of your movies and shows. You’ll see which ones Plex gets wrong or leaves out, why, and what to call them instead.</p>
+    <div class="n-in">
+    <div class="drop" id="drop">
+      <p class="say">Drop movies, shows or a whole folder here</p>
+      <label class="btn btn-primary btn-lg" for="pick"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#film"/></svg>Choose files</label>
+      <input class="sr" id="pick" type="file" multiple accept="video/*,.mkv,.avi,.m4v,.ts,.m2ts,.iso">
+      <p class="fine">It only reads the names. Your files aren’t opened, and nothing is uploaded.</p>
+      <button class="plain" id="example" type="button">See an example</button>
+      <a class="plain on-touch" data-send="https://builtuseful.com/plex-name-check/" data-title="Will Plex find it?" href="mailto:?subject=Will%20Plex%20find%20it%3F&amp;body=https%3A%2F%2Fbuiltuseful.com%2Fplex-name-check%2F%3Fsent">Are they on your computer? Send this page there</a>
+    </div>
+    <label class="n-type"><span>Type names here, one on each line</span><textarea id="typed" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Friends/Season 1/Episode 5.mkv"></textarea></label>
+    </div>
+    <div id="result" aria-live="polite" hidden></div>
+    <noscript><p>This needs JavaScript, because it works on your computer and not on ours.</p></noscript>
+
+<section id="names"><h2>The names Plex gets right</h2>
+<p>A movie is its title and its year:</p>
+<pre class="code"><code>Movies/Jaws (1975)/Jaws (1975).mkv</code></pre>
+<p>A show is its name, a folder for each season, and the season and episode in the file:</p>
+<pre class="code"><code>TV Shows/Friends/Season 01/Friends - s01e05.mkv</code></pre>
+<p>The rest of the name is free. Dots for spaces, 1080p, BluRay and so on don’t bother Plex, as long as the year is there.</p>
+<p>Keep movies and shows in two separate folders, and make a library in Plex for each: one of the kind “Movies”, one of the kind “TV Shows”.</p></section>
+
+<section id="tried"><h2>We tried 255 names on a real Plex</h2>
+<p>In December 2026 we gave a Plex Media Server small test videos with 255 different names, and wrote down what it made of each. Then we gave it the new names this page suggests. It got every one of them right.</p>
+<h3>Movies</h3>
+<div class="tablebox n-tries"><table><thead><tr><th>Name</th><th>What Plex made of it</th></tr></thead><tbody><tr><td>Dune.mkv</td><td>The Dune from 2021. For the one from 1984 it needs the year.</td></tr><tr><td>King Kong.mkv</td><td>The one from 2005, not the one from 1933.</td></tr><tr><td>Blade Runner 2049.mkv</td><td>“9”, a movie from 2009. Plex takes 2049 for the year. “Blade Runner 2049 (2017)” is found.</td></tr><tr><td>Wonder Woman 1984.mkv</td><td>A different movie, from 1982. Same reason.</td></tr><tr><td>Psycho (1961).mkv</td><td>A different movie. Psycho is from 1960, and one year off can be enough.</td></tr><tr><td>www.site.com - Jaws (1975).mkv</td><td>Nothing. The website in front counts as part of the title.</td></tr><tr><td>IMG_2041.mp4</td><td>A movie we’d never heard of.</td></tr><tr><td>My favorite {imdb-tt0032138}.mkv</td><td>The Wizard of Oz. The number from the movie’s IMDb address beats everything else in the name.</td></tr></tbody></table></div>
+<h3>Shows</h3>
+<div class="tablebox n-tries"><table><thead><tr><th>Name</th><th>What Plex made of it</th></tr></thead><tbody><tr><td>Episode 1.mkv, Ep 3.mkv, E8.mkv</td><td>Left out completely. After the word, Plex wants two digits: “Episode 01.mkv” is found.</td></tr><tr><td>Pilot.mkv</td><td>Left out. The name of the episode isn’t enough.</td></tr><tr><td>Friends - S01E01-02.mkv</td><td>Only episode 1. With “s01e01-e02”, both show up.</td></tr><tr><td>Fargo/Season 1/103.mkv</td><td>Episode 103, which doesn’t exist.</td></tr><tr><td>Monk/Season Two/01.mkv</td><td>Season 1, episode 1. It wants a digit: Season 2.</td></tr><tr><td>The Office/Season 1/…</td><td>The American one. For the British one it has to be “The Office (2001)”.</td></tr><tr><td>S01E02.mkv, without a folder</td><td>An episode of a show that had nothing to do with it.</td></tr></tbody></table></div></section>
+
+<section id="parts"><h2>Two files, one movie</h2>
+<p>End them in <span class="path">- pt1</span> and <span class="path">- pt2</span>, and Plex plays them as one. “Part 1”, “CD1” and “1 of 2” worked too. “Part One” didn’t: Plex took the halves as two versions of the same movie, so after the first half it’s over.</p></section>
+
+<section id="extras"><h2>Trailers, making-ofs and different cuts</h2>
+<p>A “Making of” next to the movie becomes a second version of the movie itself. Put it in a folder inside the movie’s folder, and it shows up as an extra: <span class="path">Trailers</span>, <span class="path">Behind The Scenes</span>, <span class="path">Deleted Scenes</span>, <span class="path">Interviews</span> or <span class="path">Featurettes</span>.</p>
+<p>For a director’s cut, write it like this. Without the curly brackets Plex finds the movie, but doesn’t say which cut it is.</p>
+<pre class="code"><code>Blade Runner (1982) {edition-Final Cut}.mkv</code></pre></section>
+
+<section id="still"><h2>The name is fine, and it still doesn’t show up</h2>
+<ul>
+<li><b>Is it in the right library?</b> Movies only show up in a library of the kind “Movies”, and shows in one of the kind “TV Shows”.</li>
+<li><b>Has Plex looked?</b> Click the three dots next to the library and choose “Scan Library Files”.</li>
+<li><b>What does the file end in?</b> Plex leaves .iso and .vob files out, whatever they’re called. They have to become MKV or MP4 first.</li>
+<li><b>Is it there, but as the wrong movie?</b> Click the three dots on the movie, choose “Fix Match…” and pick the right one.</li>
+</ul>
+<p>Plex’s own rules, with more examples: <a class="link" href="https://support.plex.tv/articles/naming-and-organizing-your-movie-media-files/">movies</a> and <a class="link" href="https://support.plex.tv/articles/naming-and-organizing-your-tv-show-files/">TV shows</a>.</p></section>
+
+<section id="many"><h2>Renaming a whole library</h2>
+<p>For more than a handful, use an app that looks the titles up and renames them all. Try it on a copy of one folder first.</p>
+<ul>
+<li><b><a class="link" href="https://www.tinymediamanager.org/">tinyMediaManager</a></b> renames movies and shows in its free version.</li>
+<li><b><a class="link" href="https://www.filebot.net/">FileBot</a></b> is quick with big folders. You can try it free, and it costs $8 a year.</li>
+</ul></section>
+
+<section id="next"><h2>When Plex finds it, but you’d skip a few words</h2>
+<p>That’s what we make: <a class="link" href="/">CleanCut for Mac</a> listens to a movie and mutes the swearing. It also makes missing subtitles, and turns movies into files that play anywhere. Your files keep the names they have. It needs a Mac with Apple silicon.</p>
+<div class="card contact"><div><p class="addr">CleanCut for Mac</p><p>Try it on 3 videos, no card needed.</p></div><a class="btn btn-primary btn-lg" href="/#get">Try 3 videos free</a></div></section>
+
+<section id="qa"><h2>Questions</h2>
+<p><b>Do my files get uploaded?</b><br>No. The page reads the names, in your browser. It doesn’t open the files, and nothing leaves your computer. You can turn off the internet after the page has loaded and it still works.</p><p><b>Does it rename my files?</b><br>No. It shows you the new name, and you change it. For a whole library there are apps, further up on this page.</p><p><b>Is it always right?</b><br>It knows how Plex reads a name. It can’t know whether the year is the right one, or whether Plex knows the title at all.</p><p><b>Do the folders matter?</b><br>For shows, yes: Plex takes the season from them if the file name doesn’t say it. For movies they’re optional, but a folder for each movie keeps its subtitles and extras together.</p><p><b>What about my subtitles?</b><br>Give them the movie’s name plus the language, like Movie (1999).en.srt. If you rename the movie, rename them too.</p><p><b>Does this work for Jellyfin or Emby?</b><br>We only tried it on Plex. The names it suggests are the plain kind, title and year or s01e05, and those are what the others ask for too. The {imdb-…} and {edition-…} parts are Plex’s own.</p></section>
+<section id="others"><h2>More</h2><ul class="jump"><li><a href="/movie-file-check/">Will this movie play on my TV?</a></li><li><a href="/guides/plex-for-kids/">Plex for kids</a></li><li><a href="/guides/check-and-back-up-movie-drive-mac/">How to check and back up the drive your movies are on</a></li><li><a href="/guides/make-movie-subtitles-mac/">How to make subtitles for a movie on a Mac</a></li><li><a href="/guides/plex-profanity-filter/">Plex has no profanity filter. Here’s what works.</a></li></ul></section>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut <small>by Built Useful</small></a>
+    <ul>
+      <li><a href="/guides/">Guides</a></li>
+      <li><a href="/support.html">Support</a></li>
+      <li><a href="/privacy.html">Privacy</a></li>
+      <li><a href="/terms.html">Terms</a></li>
+      <li><a href="/press.html">Press</a></li>
+      <li><a data-href="email" data-subject="CleanCut" href="mailto:support@builtuseful.com?subject=CleanCut">Email us</a></li>
+    </ul>
+    <p class="right">© 2026 Built Useful</p>
+  </div>
+</footer>
+</body>
+</html>
