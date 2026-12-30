@@ -132,7 +132,7 @@
     const up = at.at(-1) || "", why = [];
     const out = { path, file, name, end, why, level: 0, kind: "movie", need: null, target: null };
     const say = (level, key, text) => { why.push({ level, key, text }); out.level = Math.max(out.level, level); };
-    const films = at.some((f) => /^(?:movies?|films?)$/i.test(f)), shows = !films && at.some((f) => /^(?:tv|tv ?shows?|shows|series|anime)$/i.test(f));
+    const place = [...at].reverse().find((f) => /^(?:movies?|films?|tv|tv ?shows?|shows|series|anime)$/i.test(f)) || "", films = /^(?:movie|film)/i.test(place), shows = place !== "" && !films;
     if (at.some((f, i) => extraFolder.test(f) && i > 0 && !roots.test(at[i - 1])) || extraEnd.test(name)) {
       out.kind = "extra";
       say(0, "extra", "Plex takes this as an extra and puts it on the movie’s page.");
