@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>89 Clean Swear Words, and a Machine That Swaps Them In</title>
+  <meta name="description" content="Funny stand-ins for swear words, for kids, grandpas and space pilots. Type a sentence and get the TV edit, or make up a new clean insult. Free, in your browser.">
+  <link rel="canonical" href="https://builtuseful.com/clean-swear-words/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CleanCut for Mac">
+  <meta property="og:title" content="89 Clean Swear Words, and a Machine That Swaps Them In">
+  <meta property="og:description" content="Funny stand-ins for swear words, for kids, grandpas and space pilots. Type a sentence and get the TV edit, or make up a new clean insult. Free, in your browser.">
+  <meta property="og:url" content="https://builtuseful.com/clean-swear-words/">
+  <meta property="og:image" content="https://builtuseful.com/assets/share/clean-swear-words.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="89 Clean Swear Words, and a Machine That Swaps Them In">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B0C0F" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F6F6F3" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("look");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/cleancut.css">
+  <script src="/site-config.js" defer></script>
+  <script src="/cleancut.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "TV edit machine", "url": "https://builtuseful.com/clean-swear-words/", "description": "Funny stand-ins for swear words, for kids, grandpas and space pilots. Type a sentence and get the TV edit, or make up a new clean insult. Free, in your browser.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any, in the browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What can I say instead of swearing?", "acceptedAnswer": {"@type": "Answer", "text": "Something with the same first sound works best, because your mouth is already on its way: fudge, sugar, shoot, biscuit, darn, heck. Or go long and silly, like “son of a nutcracker”. By the end you’ve forgotten what you were mad about."}}, {"@type": "Question", "name": "What are clean swear words called?", "acceptedAnswer": {"@type": "Answer", "text": "Minced oaths. You take a word you don’t want to say and change it until you can: “gosh” from God, “heck” from hell, “darn” from damn."}}, {"@type": "Question", "name": "What are the symbols for swearing called?", "acceptedAnswer": {"@type": "Answer", "text": "Grawlix, also known as obscenicons. Cartoonist Mort Walker made the name popular in 1964, but comics had used signs like #@&! long before. The machine here makes them, too: pick “#@&!”."}}, {"@type": "Question", "name": "Is what I type sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The swapping happens in your browser, and nobody gets to see it. “Hear it” uses the voice your own device or browser has."}}]}]}</script>
+<style>
+.drop { display: grid; justify-items: center; gap: 12px; text-align: center; padding: 38px 22px; border: 2px dashed var(--control); border-radius: 18px; background: var(--surface); }
+.drop.over { border-color: var(--accent); background: var(--tint-accent); }
+.drop p { margin: 0; color: var(--secondary); }
+.drop .say { color: var(--text); font-size: 19px; font-weight: 650; }
+.drop .fine { margin: 0; }
+.drop:has(#pick:focus-visible) .btn { outline: 3px solid var(--accent); outline-offset: 3px; }
+.drop .plain { background: none; border: 0; padding: 4px 0; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+#result { margin-top: 26px; display: grid; gap: 18px; }
+#result .card { margin: 0; }
+.sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.sum .n { font-size: 64px; line-height: 1; font-weight: 750; letter-spacing: -.03em; color: var(--text); font-variant-numeric: tabular-nums; }
+.sum .what { font-size: 18px; color: var(--secondary); }
+.named { margin: 0 0 6px; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+.line { position: relative; height: 34px; margin-top: 20px; border-radius: 8px; background: var(--recessed); border: 1px solid var(--stroke); overflow: hidden; }
+.line i { position: absolute; top: 5px; bottom: 5px; width: 3px; margin-left: -1px; border-radius: 2px; background: var(--accent); }
+.ends { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.kinds { list-style: none; margin: 16px 0 0; padding: 0; }
+.page .kinds li { margin: 0; border-top: 1px solid var(--stroke); }
+.kinds label { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 11px 2px; cursor: pointer; }
+.kinds input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+.kinds b { font-size: 15.5px; display: block; }
+.kinds small { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.kinds .n { font-variant-numeric: tabular-nums; color: var(--text); font-weight: 650; }
+.kinds .off b, .kinds .off .n { color: var(--muted); font-weight: 500; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.row .btn { padding: 10px 16px; font-size: 14.5px; }
+.every { max-height: 420px; overflow: auto; margin: 12px 0 0; padding: 0; list-style: none; }
+.page .every li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 12px; padding: 9px 2px; border-top: 1px solid var(--stroke); margin: 0; font-size: 14.5px; color: var(--secondary); }
+.every .t { color: var(--muted); font-variant-numeric: tabular-nums; }
+.every mark { background: var(--tint-accent); color: var(--accent); border-radius: 4px; padding: 0 3px; font-weight: 650; }
+.eps { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.eps td { padding: 9px 2px; border-top: 1px solid var(--stroke); overflow-wrap: anywhere; color: var(--secondary); }
+.eps td:last-child { text-align: right; font-variant-numeric: tabular-nums; color: var(--text); font-weight: 650; }
+.wrong { color: var(--warn); }
+.keep { display: inline-flex; align-items: center; gap: 12px; margin-top: 16px; padding-left: 2px; cursor: pointer; color: var(--secondary); }
+.keep input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+summary { cursor: pointer; color: var(--text); font-weight: 650; }
+@media (max-width: 720px) { .sum .n { font-size: 52px; } .drop { padding: 28px 16px; } }
+.t-card { padding: 24px; border: 1px solid var(--stroke); border-radius: 20px; background: var(--surface); }
+.t-card label { display: block; margin: 0 0 8px; font-weight: 650; }
+.t-card textarea { display: block; width: 100%; min-height: 84px; padding: 13px 16px; font: inherit; font-size: 18px; line-height: 1.45; color: var(--text); background: var(--bg, var(--surface)); border: 1px solid var(--control); border-radius: 12px; resize: vertical; }
+.t-card textarea::placeholder { color: var(--muted); }
+.t-ways { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.t-ways button { padding: 8px 15px; border: 1px solid var(--control); border-radius: 99px; background: none; color: var(--secondary); font-size: 15px; cursor: pointer; }
+.t-ways [aria-pressed="true"] { background: var(--tint-accent); border-color: var(--accent); color: var(--accent); font-weight: 700; }
+#out { margin: 20px 0 0; }
+.page #line { margin: 0; padding: 20px 22px; border-radius: 16px; background: var(--recessed); font-size: 25px; line-height: 1.4; font-weight: 650; letter-spacing: -.01em; color: var(--text); overflow-wrap: anywhere; white-space: pre-wrap; }
+#line mark { padding: 0 .12em; border-radius: 6px; background: var(--tint-accent); color: var(--accent); }
+.page #note:empty { display: none; } .page #note { margin: 10px 0 0; }
+.t-card .row, .t-new .row { margin-top: 16px; }
+.page #made { margin: 0; font-size: 27px; line-height: 1.3; font-weight: 750; letter-spacing: -.015em; color: var(--text); overflow-wrap: anywhere; }
+.c-words { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.page .c-words li { margin: 0; } .c-words button { padding: 7px 13px; border: 1px solid var(--stroke); border-radius: 10px; background: var(--surface); color: var(--text); font-size: 16px; cursor: pointer; }
+.c-words button:hover { border-color: var(--accent); } .page .c-words + p { margin-top: 20px; }
+@media (max-width: 640px) { .t-card { padding: 18px 16px; } .page #line { font-size: 21px; padding: 16px; } .page #made { font-size: 23px; } }
+</style>
+  <script src="/clean-swear-words/tvedit.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/#features">Features</a>
+      <a href="/#qa">Q&amp;A</a>
+      <a href="/support.html">Support</a>
+      <button class="look" type="button" data-icons="/assets/icons.svg" hidden><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg><span>Light look</span></button>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="/#get">Get CleanCut</a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<div class="page guide">
+  <div class="wrap">
+    <h1>Clean swear words, TV edit style</h1>
+    <p class="lead">Type what you’d really like to say. The machine makes it fit for television.</p>
+    <div class="t-card">
+      <label for="say">What you’d say</label>
+      <textarea id="say" maxlength="400" spellcheck="false" autocapitalize="sentences" data-first="Who the hell parked that damn boat on my lawn?" placeholder="Who the hell parked that damn boat on my lawn?"></textarea>
+      <div class="t-ways" role="group" aria-label="What kind of words">
+        <button type="button" data-way="tv" aria-pressed="true">TV edit</button><button type="button" data-way="kids" aria-pressed="false">For kids</button><button type="button" data-way="old" aria-pressed="false">Grandpa</button><button type="button" data-way="space" aria-pressed="false">Space</button><button type="button" data-way="signs" aria-pressed="false">#@&amp;!</button>
+      </div>
+      <div id="out" hidden><p id="line" aria-live="polite"></p><p class="fine" id="note" role="status"></p>
+      <div class="row"><button class="btn btn-primary" id="again" type="button">Another take</button><button class="btn btn-ghost" id="hear" type="button" hidden>Hear it</button><button class="btn btn-ghost" id="copy" type="button">Copy</button><button class="btn btn-ghost" id="send" type="button" hidden>Send it</button></div></div>
+      <noscript><p>The machine needs JavaScript. The list further down works without it.</p></noscript>
+    </div>
+
+<section id="make"><h2>Need one nobody has used yet?</h2>
+<div class="card t-new"><p id="made" aria-live="polite">You half-baked trombone polisher!</p>
+<div class="row"><button class="btn btn-primary" id="new" type="button">Make me a new one</button><button class="btn btn-ghost" id="hear-new" type="button" hidden>Hear it</button><button class="btn btn-ghost" id="copy-new" type="button">Copy</button><button class="btn btn-ghost" id="send-new" type="button" hidden>Send it</button></div></div></section>
+
+<section id="list"><h2>89 clean stand-ins</h2>
+<p>Tap one to copy it.</p>
+<h3>For kids, and around them</h3>
+<ul class="c-words"><li><button type="button">fudge</button></li><li><button type="button">sugar</button></li><li><button type="button">shoot</button></li><li><button type="button">shucks</button></li><li><button type="button">darn</button></li><li><button type="button">dang</button></li><li><button type="button">rats</button></li><li><button type="button">crud</button></li><li><button type="button">heck</button></li><li><button type="button">phooey</button></li><li><button type="button">yikes</button></li><li><button type="button">oh, biscuits</button></li><li><button type="button">oh, bananas</button></li><li><button type="button">fiddlesticks</button></li><li><button type="button">good grief</button></li><li><button type="button">oh, crumbs</button></li><li><button type="button">cheese and crackers</button></li><li><button type="button">son of a biscuit</button></li><li><button type="button">what the fudge</button></li><li><button type="button">holy guacamole</button></li><li><button type="button">holy moly</button></li><li><button type="button">for Pete’s sake</button></li><li><button type="button">buzz off</button></li><li><button type="button">silly goose</button></li></ul>
+<h3>Funny ones for grown-ups</h3>
+<ul class="c-words"><li><button type="button">son of a nutcracker</button></li><li><button type="button">shiitake mushrooms</button></li><li><button type="button">what the forklift</button></li><li><button type="button">holy shrimp</button></li><li><button type="button">flaming flamingos</button></li><li><button type="button">mother of pearl</button></li><li><button type="button">barnacles</button></li><li><button type="button">sweet baby carrots</button></li><li><button type="button">shut the front door</button></li><li><button type="button">kiss my grits</button></li><li><button type="button">fudge nuggets</button></li><li><button type="button">sheep dip</button></li><li><button type="button">great googly moogly</button></li><li><button type="button">what the French toast</button></li><li><button type="button">monkey-fighter</button></li><li><button type="button">melon farmer</button></li><li><button type="button">cheese and whiskers</button></li><li><button type="button">bull spit</button></li><li><button type="button">you donkey</button></li></ul>
+<h3>British and Irish</h3>
+<ul class="c-words"><li><button type="button">blimey</button></li><li><button type="button">crikey</button></li><li><button type="button">flipping heck</button></li><li><button type="button">blooming</button></li><li><button type="button">bother</button></li><li><button type="button">ruddy</button></li><li><button type="button">codswallop</button></li><li><button type="button">poppycock</button></li><li><button type="button">balderdash</button></li><li><button type="button">Gordon Bennett</button></li><li><button type="button">numpty</button></li><li><button type="button">muppet</button></li><li><button type="button">wally</button></li><li><button type="button">daft apeth</button></li><li><button type="button">pants</button></li><li><button type="button">sugar honey</button></li></ul>
+<h3>Your grandpa’s</h3>
+<ul class="c-words"><li><button type="button">dagnabbit</button></li><li><button type="button">tarnation</button></li><li><button type="button">consarn it</button></li><li><button type="button">horsefeathers</button></li><li><button type="button">hogwash</button></li><li><button type="button">flapdoodle</button></li><li><button type="button">jumpin’ Jehoshaphat</button></li><li><button type="button">great Scott</button></li><li><button type="button">heavens to Betsy</button></li><li><button type="button">land sakes</button></li><li><button type="button">dad-gummed</button></li><li><button type="button">great Caesar’s ghost</button></li><li><button type="button">nincompoop</button></li><li><button type="button">rapscallion</button></li><li><button type="button">scallywag</button></li><li><button type="button">suffering succotash</button></li><li><button type="button">leaping lizards</button></li><li><button type="button">jeepers</button></li></ul>
+<h3>From movies, shows and books</h3>
+<ul class="c-words"><li><button type="button">frak</button></li><li><button type="button">gorram</button></li><li><button type="button">smeg</button></li><li><button type="button">frell</button></li><li><button type="button">dren</button></li><li><button type="button">fork</button></li><li><button type="button">shirt</button></li><li><button type="button">bench</button></li><li><button type="button">shazbot</button></li><li><button type="button">Belgium</button></li><li><button type="button">tanj</button></li><li><button type="button">nerf herder</button></li></ul>
+<p>The last group has real pedigrees. “Frak” comes from <i>Battlestar Galactica</i>, where it was spelled “frack” in 1978. “Smeg” is from <i>Red Dwarf</i>, “gorram” from <i>Firefly</i>, “frell” and “dren” from <i>Farscape</i>, and “fork”, “shirt” and “bench” from <i>The Good Place</i>. “Shazbot” is what Mork says in <i>Mork &amp; Mindy</i>. “Belgium” is the rudest word in the galaxy, according to <i>The Hitchhiker’s Guide to the Galaxy</i>. <a class="link" href="https://en.wikipedia.org/wiki/Profanity_in_science_fiction">More about those at Wikipedia</a>.</p></section>
+
+<section id="god"><h2>Some are politer than they are clean</h2>
+<p>Many old mild words are a holy name in disguise. That’s fine with most people. If it isn’t with you, here’s what’s underneath:</p>
+<div class="tablebox"><table><thead><tr><th>The word</th><th>Comes from</th></tr></thead><tbody>
+<tr><td><a class="link" href="https://en.wiktionary.org/wiki/gosh">gosh</a>, <a class="link" href="https://en.wiktionary.org/wiki/golly">golly</a></td><td>God</td></tr>
+<tr><td><a class="link" href="https://en.wiktionary.org/wiki/gee">gee</a>, <a class="link" href="https://en.wiktionary.org/wiki/jeepers">jeepers</a>, <a class="link" href="https://en.wiktionary.org/wiki/Jiminy_Cricket">Jiminy Cricket</a></td><td>Jesus</td></tr>
+<tr><td><a class="link" href="https://en.wiktionary.org/wiki/crikey">crikey</a></td><td>Christ</td></tr>
+<tr><td><a class="link" href="https://en.wiktionary.org/wiki/blimey">blimey</a></td><td>God blind me</td></tr>
+<tr><td><a class="link" href="https://en.wiktionary.org/wiki/drat">drat</a></td><td>God rot</td></tr>
+<tr><td><a class="link" href="https://en.wikipedia.org/wiki/Minced_oath">zounds, gadzooks</a></td><td>God’s wounds, God’s hooks (the nails of the cross)</td></tr>
+<tr><td><a class="link" href="https://en.wiktionary.org/wiki/heck">heck</a>, <a class="link" href="https://en.wiktionary.org/wiki/darn">darn</a></td><td>hell, damn</td></tr>
+</tbody></table></div>
+<p>Fudge, sugar, biscuits, rats, phooey, fiddlesticks and horsefeathers leave all of that out.</p></section>
+
+<section id="tv"><h2>Yes, television really did this</h2>
+<p>“Monkey-fighting snakes”, “Mr. Falcon”, “a stranger in the Alps”: those went out on real channels. <a class="link" href="/guides/funny-tv-edits-of-movies/">Here are the famous ones, and two that everybody quotes but no channel ever showed</a>.</p></section>
+
+<section id="gone"><h2>Or nobody says anything</h2>
+<p>If a movie is a file on your Mac, <a class="link" href="/">CleanCut for Mac</a> listens to it and mutes just the words on your list. No melon farmers, only a very short silence. The rest stays as it is, and so does your original.</p>
+<div class="card contact"><div><p class="addr">CleanCut for Mac</p><p>Hear a before and after, and try it on 3 videos, no card needed.</p></div><a class="btn btn-primary btn-lg" href="/#get">Try 3 videos free</a></div></section>
+
+<section id="qa"><h2>Questions</h2>
+<p><b>What can I say instead of swearing?</b><br>Something with the same first sound works best, because your mouth is already on its way: fudge, sugar, shoot, biscuit, darn, heck. Or go long and silly, like “son of a nutcracker”. By the end you’ve forgotten what you were mad about.</p><p><b>What are clean swear words called?</b><br>Minced oaths. You take a word you don’t want to say and change it until you can: “gosh” from God, “heck” from hell, “darn” from damn.</p><p><b>What are the symbols for swearing called?</b><br>Grawlix, also known as obscenicons. Cartoonist Mort Walker made the name popular in 1964, but comics had used signs like #@&! long before. The machine here makes them, too: pick “#@&!”.</p><p><b>Is what I type sent anywhere?</b><br>No. The swapping happens in your browser, and nobody gets to see it. “Hear it” uses the voice your own device or browser has.</p></section>
+<section id="others"><h2>More</h2><ul class="jump"><li><a href="/swear-jar/">The Movie Swear Jar: which movie owes more?</a></li><li><a href="/bleep/">Bleep a word out of a video</a></li><li><a href="/guides/funny-tv-edits-of-movies/">Yippee-ki-yay, Mr. Falcon: famous TV edits, checked</a></li><li><a href="/swear-word-counter/">Every swear word in a movie, and when it comes</a></li><li><a href="/guides/how-many-f-words-pg-13/">How many swear words can a PG-13 movie have?</a></li></ul></section>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut <small>by Built Useful</small></a>
+    <ul>
+      <li><a href="/guides/">Guides</a></li>
+      <li><a href="/support.html">Support</a></li>
+      <li><a href="/privacy.html">Privacy</a></li>
+      <li><a href="/terms.html">Terms</a></li>
+      <li><a href="/press.html">Press</a></li>
+      <li><a data-href="email" data-subject="CleanCut" href="mailto:support@builtuseful.com?subject=CleanCut">Email us</a></li>
+    </ul>
+    <p class="right">© 2027 Built Useful</p>
+  </div>
+</footer>
+</body>
+</html>
