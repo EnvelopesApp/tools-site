@@ -265,10 +265,12 @@
     }));
     draw();
   }
+  // Another page (the swear jar) only borrows the counting.
+  window.swearCounter = { read, without, zip, decode };
+  if (!pick) return;
   pick.addEventListener("change", () => { take(pick.files); pick.value = ""; });
   $("example").addEventListener("click", () => { files = [read("The Good Roof (made up).srt", example)]; draw(); });
   for (const name of ["dragenter", "dragover"]) document.addEventListener(name, (e) => { e.preventDefault(); drop.classList.add("over"); });
   document.addEventListener("dragleave", (e) => { if (!e.relatedTarget) drop.classList.remove("over"); });
   document.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("over"); take(e.dataTransfer.files); });
-  if (typeof window !== "undefined") window.swearCounter = { read, without, zip };
 })();

@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Movie Swear Jar: How Many F-Words Are in Each Movie?</title>
+  <meta name="description" content="A quarter for every F-word: The Wolf of Wall Street owes $142.25. Guess which movie owes more, look up 316 famous ones, or count your own.">
+  <link rel="canonical" href="https://builtuseful.com/swear-jar/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CleanCut for Mac">
+  <meta property="og:title" content="Movie Swear Jar: How Many F-Words Are in Each Movie?">
+  <meta property="og:description" content="A quarter for every F-word: The Wolf of Wall Street owes $142.25. Guess which movie owes more, look up 316 famous ones, or count your own.">
+  <meta property="og:url" content="https://builtuseful.com/swear-jar/">
+  <meta property="og:image" content="https://builtuseful.com/assets/share/swear-jar.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Movie Swear Jar: How Many F-Words Are in Each Movie?">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B0C0F" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F6F6F3" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("look");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/cleancut.css">
+  <script src="/site-config.js" defer></script>
+  <script src="/cleancut.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Movie Swear Jar", "url": "https://builtuseful.com/swear-jar/", "description": "A quarter for every F-word: The Wolf of Wall Street owes $142.25. Guess which movie owes more, look up 316 famous ones, or count your own.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any, in the browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many F-words are in The Wolf of Wall Street?", "acceptedAnswer": {"@type": "Answer", "text": "569, about one every 19 seconds. At a quarter each, that’s $142.25. That’s Vulture’s count. Slate came to 544, so take any of these numbers as “about”."}}, {"@type": "Question", "name": "How many F-words are in Good Will Hunting?", "acceptedAnswer": {"@type": "Answer", "text": "154, about one every 49 seconds. At a quarter each, that’s $38.50."}}, {"@type": "Question", "name": "How many F-words are in The Big Lebowski?", "acceptedAnswer": {"@type": "Answer", "text": "281, about one every 25 seconds. At a quarter each, that’s $70.25."}}, {"@type": "Question", "name": "How many F-words are in Pulp Fiction?", "acceptedAnswer": {"@type": "Answer", "text": "265, about one every 35 seconds. At a quarter each, that’s $66.25."}}, {"@type": "Question", "name": "How many F-words are in Scarface?", "acceptedAnswer": {"@type": "Answer", "text": "207, about one every 49 seconds. At a quarter each, that’s $51.75. That’s place 141 on this list."}}, {"@type": "Question", "name": "How many F-words are in Superbad?", "acceptedAnswer": {"@type": "Answer", "text": "200, about one every 35 seconds. At a quarter each, that’s $50.00."}}, {"@type": "Question", "name": "Where do the numbers come from?", "acceptedAnswer": {"@type": "Answer", "text": "From Wikipedia’s list of movies with at least 150 F-words, as it stood on January 1, 2027. Different people count differently, so take each number as “about”."}}, {"@type": "Question", "name": "Does my subtitle file get uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your browser counts on your own computer or phone, and nothing leaves it."}}]}]}</script>
+<style>
+.drop { display: grid; justify-items: center; gap: 12px; text-align: center; padding: 38px 22px; border: 2px dashed var(--control); border-radius: 18px; background: var(--surface); }
+.drop.over { border-color: var(--accent); background: var(--tint-accent); }
+.drop p { margin: 0; color: var(--secondary); }
+.drop .say { color: var(--text); font-size: 19px; font-weight: 650; }
+.drop .fine { margin: 0; }
+.drop:has(#pick:focus-visible) .btn { outline: 3px solid var(--accent); outline-offset: 3px; }
+.drop .plain { background: none; border: 0; padding: 4px 0; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+#result { margin-top: 26px; display: grid; gap: 18px; }
+#result .card { margin: 0; }
+.sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.sum .n { font-size: 64px; line-height: 1; font-weight: 750; letter-spacing: -.03em; color: var(--text); font-variant-numeric: tabular-nums; }
+.sum .what { font-size: 18px; color: var(--secondary); }
+.named { margin: 0 0 6px; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+.line { position: relative; height: 34px; margin-top: 20px; border-radius: 8px; background: var(--recessed); border: 1px solid var(--stroke); overflow: hidden; }
+.line i { position: absolute; top: 5px; bottom: 5px; width: 3px; margin-left: -1px; border-radius: 2px; background: var(--accent); }
+.ends { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.kinds { list-style: none; margin: 16px 0 0; padding: 0; }
+.page .kinds li { margin: 0; border-top: 1px solid var(--stroke); }
+.kinds label { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 11px 2px; cursor: pointer; }
+.kinds input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+.kinds b { font-size: 15.5px; display: block; }
+.kinds small { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.kinds .n { font-variant-numeric: tabular-nums; color: var(--text); font-weight: 650; }
+.kinds .off b, .kinds .off .n { color: var(--muted); font-weight: 500; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.row .btn { padding: 10px 16px; font-size: 14.5px; }
+.every { max-height: 420px; overflow: auto; margin: 12px 0 0; padding: 0; list-style: none; }
+.page .every li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 12px; padding: 9px 2px; border-top: 1px solid var(--stroke); margin: 0; font-size: 14.5px; color: var(--secondary); }
+.every .t { color: var(--muted); font-variant-numeric: tabular-nums; }
+.every mark { background: var(--tint-accent); color: var(--accent); border-radius: 4px; padding: 0 3px; font-weight: 650; }
+.eps { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.eps td { padding: 9px 2px; border-top: 1px solid var(--stroke); overflow-wrap: anywhere; color: var(--secondary); }
+.eps td:last-child { text-align: right; font-variant-numeric: tabular-nums; color: var(--text); font-weight: 650; }
+.wrong { color: var(--warn); }
+.keep { display: inline-flex; align-items: center; gap: 12px; margin-top: 16px; padding-left: 2px; cursor: pointer; color: var(--secondary); }
+.keep input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+summary { cursor: pointer; color: var(--text); font-weight: 650; }
+@media (max-width: 720px) { .sum .n { font-size: 52px; } .drop { padding: 28px 16px; } }
+.j-game { padding: 26px; border: 1px solid var(--stroke); border-radius: 20px; background: var(--surface); }
+.j-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; margin-bottom: 18px; }
+.page .j-top h2 { margin: 0; font-size: 24px; outline: none; }
+.j-dots { display: inline-flex; gap: 7px; }
+.j-dots i { width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--control); }
+.j-dots .now { border-color: var(--accent); } .j-dots .yes { background: var(--accent); border-color: var(--accent); } .j-dots .no { background: var(--warn); border-color: var(--warn); }
+.j-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.j-pick { display: grid; align-content: center; justify-items: center; gap: 6px; min-height: 172px; min-width: 0; padding: 20px 14px; text-align: center; color: var(--text); background: var(--recessed); border: 2px solid var(--stroke); border-radius: 16px; }
+button.j-pick { cursor: pointer; }
+button.j-pick:hover { border-color: var(--accent); background: var(--tint-accent); }
+.j-pick b { font-size: 21px; line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; overflow-wrap: anywhere; }
+.j-pick small { font-size: 14px; color: var(--muted); }
+.j-open > div { display: grid; gap: 3px; } .j-open b { font-size: 17px; }
+.j-more { border-color: var(--accent); background: var(--tint-accent); }
+.j-jar { width: 104px; height: 138px; }
+.j-sum { font-size: 30px; line-height: 1.1; font-weight: 780; letter-spacing: -.02em; color: var(--text); font-variant-numeric: tabular-nums; }
+.page .j-game .fine { margin: 14px 0 0; text-align: center; }
+.j-row { justify-content: center; }
+.page .j-says { margin: 0 0 4px; font-size: 18px; color: var(--secondary); text-align: center; }
+.j-look { position: relative; display: flex; flex-wrap: wrap; gap: 10px; }
+.j-look input { flex: 1 1 260px; min-width: 0; padding: 13px 16px; font-size: 17px; color: var(--text); background: var(--surface); border: 1px solid var(--control); border-radius: 12px; }
+.j-look input::placeholder { color: var(--muted); }
+.j-hints { display: grid; margin-top: 8px; }
+.j-hints button { display: flex; justify-content: space-between; gap: 14px; padding: 11px 14px; text-align: left; font-size: 16px; color: var(--text); background: none; border: 0; border-top: 1px solid var(--stroke); cursor: pointer; }
+.j-hints button:hover { background: var(--tint-accent); } .j-hints small { color: var(--muted); font-size: 14.5px; white-space: nowrap; }
+#show { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px 34px; margin-top: 20px; }
+.j-big { width: 188px; height: 250px; }
+#show .j-sum { display: block; font-size: 56px; } .page #show p.named { margin: 0; font-size: 18px; color: var(--secondary); }
+.page .j-fact { margin: 8px 0 0; }
+.j-price { display: inline-flex; margin-top: 14px; border: 1px solid var(--stroke); border-radius: 10px; overflow: hidden; }
+.j-price button { padding: 8px 15px; border: 0; background: var(--recessed); color: var(--secondary); cursor: pointer; } .j-price [aria-pressed="true"] { background: var(--tint-accent); color: var(--accent); font-weight: 700; }
+.j-own { margin-top: 22px; }
+.j-beat { margin: 0 0 16px; padding: 14px 18px; border: 1px solid var(--accent); border-radius: 14px; background: var(--tint-accent); color: var(--text); font-weight: 600; }
+.page .j-list td:first-child { min-width: 180px; } .j-list button { padding: 0; border: 0; background: none; color: var(--text); text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--control); text-underline-offset: 3px; }
+.j-list td:nth-child(n+3) { font-variant-numeric: tabular-nums; white-space: nowrap; } .j-list .y { color: var(--muted); }
+.j-list .tablebox { max-height: 620px; overflow: auto; } .j-list thead th { position: sticky; top: 0; background: var(--surface-high); z-index: 1; }
+@media (max-width: 640px) { .j-game { padding: 18px 14px; } .page .j-top h2 { font-size: 20px; } .j-pick { min-height: 150px; padding: 16px 8px; } .j-pick b { font-size: 18px; } .j-open b { font-size: 15.5px; } .j-sum { font-size: 24px; }
+  #show { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; } #show .row { justify-content: center; } #show .j-sum { font-size: 46px; } .page .j-list td:first-child { min-width: 130px; } }
+</style>
+  <script src="/swear-word-counter/counter.js" defer></script>
+  <script src="/swear-jar/jar.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/#features">Features</a>
+      <a href="/#qa">Q&amp;A</a>
+      <a href="/support.html">Support</a>
+      <button class="look" type="button" data-icons="/assets/icons.svg" hidden><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg><span>Light look</span></button>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="/#get">Get CleanCut</a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<div class="page guide">
+  <div class="wrap">
+    <h1>The Movie Swear Jar</h1>
+    <p class="lead">A quarter for every F-word. Which movie owes more?</p>
+    <div class="j-game" id="game"><noscript><p>The game needs JavaScript. The list further down works without it.</p></noscript></div>
+
+<section id="look"><h2>What does your movie owe?</h2>
+    <p class="j-beat" id="beat" hidden></p>
+    <div class="j-look"><label class="sr" for="find">A movie’s name</label><input id="find" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Pulp Fiction"><button class="btn btn-ghost btn-lg" id="any" type="button">Surprise me</button></div>
+    <div class="j-hints" id="hints"></div>
+    <div class="card" id="show" aria-live="polite" hidden></div>
+    <div class="drop j-own" id="drop">
+      <p class="say">Not on the list? Count your own</p>
+      <label class="btn btn-ghost btn-lg" for="own"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#cc"/></svg>Choose a subtitle file</label>
+      <input class="sr" id="own" type="file" accept=".srt,.vtt,.ass,.ssa,.sbv,.txt,text/plain,text/vtt,application/x-subrip">
+      <p class="fine" id="own-note" role="status"></p>
+      <p class="fine">The .srt next to your movie will do. All swear words count here, not only the F-word, and nothing is uploaded.</p>
+    </div></section>
+
+<section id="list" class="j-list"><h2>316 movies and their jars</h2>
+<p>Every movie here has at least 150. Tap one for its jar.</p>
+<div class="tablebox"><table id="films"><thead><tr><th>Movie</th><th>F-words</th><th>One every</th><th>Owes</th></tr></thead><tbody>
+<tr id="swearnet-the-movie" data-t="Swearnet: The Movie" data-y="2014" data-n="935" data-m="112" data-p="0"><td><button type="button">Swearnet: The Movie</button> <span class="y">2014</span></td><td>935</td><td>7 seconds</td><td class="owes">$233.75</td></tr>
+<tr id="the-wolf-of-wall-street" data-t="The Wolf of Wall Street" data-y="2013" data-n="569" data-m="180" data-p="1"><td><button type="button">The Wolf of Wall Street</button> <span class="y">2013</span></td><td>569</td><td>19 seconds</td><td class="owes">$142.25</td></tr>
+<tr id="uncut-gems" data-t="Uncut Gems" data-y="2019" data-n="560" data-m="135" data-p="1"><td><button type="button">Uncut Gems</button> <span class="y">2019</span></td><td>560</td><td>14 seconds</td><td class="owes">$140.00</td></tr>
+<tr id="anora" data-t="Anora" data-y="2024" data-n="479" data-m="139" data-p="1"><td><button type="button">Anora</button> <span class="y">2024</span></td><td>479</td><td>17 seconds</td><td class="owes">$119.75</td></tr>
+<tr id="the-outpost" data-t="The Outpost" data-y="2019" data-n="445" data-m="126" data-p="0"><td><button type="button">The Outpost</button> <span class="y">2019</span></td><td>445</td><td>17 seconds</td><td class="owes">$111.25</td></tr>
+<tr id="summer-of-sam" data-t="Summer of Sam" data-y="1999" data-n="435" data-m="142" data-p="0"><td><button type="button">Summer of Sam</button> <span class="y">1999</span></td><td>435</td><td>20 seconds</td><td class="owes">$108.75</td></tr>
+<tr id="nil-by-mouth" data-t="Nil by Mouth" data-y="1997" data-n="428" data-m="128" data-p="0"><td><button type="button">Nil by Mouth</button> <span class="y">1997</span></td><td>428</td><td>18 seconds</td><td class="owes">$107.00</td></tr>
+<tr id="casino" data-t="Casino" data-y="1995" data-n="422" data-m="178" data-p="1"><td><button type="button">Casino</button> <span class="y">1995</span></td><td>422</td><td>25 seconds</td><td class="owes">$105.50</td></tr>
+<tr id="trailer-park-boys-dont-legalize-it" data-t="Trailer Park Boys: Don&#x27;t Legalize It" data-y="2014" data-n="422" data-m="95" data-p="0"><td><button type="button">Trailer Park Boys: Don&#x27;t Legalize It</button> <span class="y">2014</span></td><td>422</td><td>14 seconds</td><td class="owes">$105.50</td></tr>
+<tr id="alpha-dog" data-t="Alpha Dog" data-y="2006" data-n="420" data-m="122" data-p="0"><td><button type="button">Alpha Dog</button> <span class="y">2006</span></td><td>420</td><td>17 seconds</td><td class="owes">$105.00</td></tr>
+<tr id="standing-on-the-shoulders-of-kitties" data-t="Standing on the Shoulders of Kitties" data-y="2024" data-n="412" data-m="111" data-p="0"><td><button type="button">Standing on the Shoulders of Kitties</button> <span class="y">2024</span></td><td>412</td><td>16 seconds</td><td class="owes">$103.00</td></tr>
+<tr id="small-engine-repair" data-t="Small Engine Repair" data-y="2021" data-n="406" data-m="103" data-p="0"><td><button type="button">Small Engine Repair</button> <span class="y">2021</span></td><td>406</td><td>15 seconds</td><td class="owes">$101.50</td></tr>
+<tr id="rise-of-the-footsoldier-the-pat-tate-story" data-t="Rise of the Footsoldier: The Pat Tate Story" data-y="2017" data-n="394" data-m="99" data-p="0"><td><button type="button">Rise of the Footsoldier: The Pat Tate Story</button> <span class="y">2017</span></td><td>394</td><td>15 seconds</td><td class="owes">$98.50</td></tr>
+<tr id="straight-outta-compton" data-t="Straight Outta Compton" data-y="2015" data-n="392" data-m="167" data-p="1"><td><button type="button">Straight Outta Compton</button> <span class="y">2015</span></td><td>392</td><td>26 seconds</td><td class="owes">$98.00</td></tr>
+<tr id="christmas-bloody-christmas" data-t="Christmas Bloody Christmas" data-y="2022" data-n="387" data-m="87" data-p="0"><td><button type="button">Christmas Bloody Christmas</button> <span class="y">2022</span></td><td>387</td><td>13 seconds</td><td class="owes">$96.75</td></tr>
+<tr id="rise-of-the-footsoldier-origins" data-t="Rise of the Footsoldier: Origins" data-y="2021" data-n="385" data-m="107" data-p="0"><td><button type="button">Rise of the Footsoldier: Origins</button> <span class="y">2021</span></td><td>385</td><td>17 seconds</td><td class="owes">$96.25</td></tr>
+<tr id="45" data-t=".45" data-y="2006" data-n="382" data-m="101" data-p="0"><td><button type="button">.45</button> <span class="y">2006</span></td><td>382</td><td>16 seconds</td><td class="owes">$95.50</td></tr>
+<tr id="the-acid-house" data-t="The Acid House" data-y="1998" data-n="382" data-m="111" data-p="0"><td><button type="button">The Acid House</button> <span class="y">1998</span></td><td>382</td><td>17 seconds</td><td class="owes">$95.50</td></tr>
+<tr id="end-of-watch" data-t="End of Watch" data-y="2012" data-n="374" data-m="109" data-p="1"><td><button type="button">End of Watch</button> <span class="y">2012</span></td><td>374</td><td>17 seconds</td><td class="owes">$93.50</td></tr>
+<tr id="rise-of-the-footsoldier-marbella" data-t="Rise of the Footsoldier: Marbella" data-y="2019" data-n="354" data-m="85" data-p="0"><td><button type="button">Rise of the Footsoldier: Marbella</button> <span class="y">2019</span></td><td>354</td><td>14 seconds</td><td class="owes">$88.50</td></tr>
+<tr id="ill-manors" data-t="Ill Manors" data-y="2012" data-n="353" data-m="121" data-p="0"><td><button type="button">Ill Manors</button> <span class="y">2012</span></td><td>353</td><td>21 seconds</td><td class="owes">$88.25</td></tr>
+<tr id="running-scared" data-t="Running Scared" data-y="2006" data-n="342" data-m="121" data-p="0"><td><button type="button">Running Scared</button> <span class="y">2006</span></td><td>342</td><td>21 seconds</td><td class="owes">$85.50</td></tr>
+<tr id="im-still-here" data-t="I&#x27;m Still Here" data-y="2010" data-n="340" data-m="107" data-p="0"><td><button type="button">I&#x27;m Still Here</button> <span class="y">2010</span></td><td>340</td><td>19 seconds</td><td class="owes">$85.00</td></tr>
+<tr id="starred-up" data-t="Starred Up" data-y="2013" data-n="337" data-m="106" data-p="0"><td><button type="button">Starred Up</button> <span class="y">2013</span></td><td>337</td><td>19 seconds</td><td class="owes">$84.25</td></tr>
+<tr id="this-is-the-end" data-t="This Is the End" data-y="2013" data-n="336" data-m="107" data-p="1"><td><button type="button">This Is the End</button> <span class="y">2013</span></td><td>336</td><td>19 seconds</td><td class="owes">$84.00</td></tr>
+<tr id="pride-and-glory" data-t="Pride and Glory" data-y="2008" data-n="332" data-m="130" data-p="0"><td><button type="button">Pride and Glory</button> <span class="y">2008</span></td><td>332</td><td>23 seconds</td><td class="owes">$83.00</td></tr>
+<tr id="free-fire" data-t="Free Fire" data-y="2016" data-n="323" data-m="90" data-p="0"><td><button type="button">Free Fire</button> <span class="y">2016</span></td><td>323</td><td>17 seconds</td><td class="owes">$80.75</td></tr>
+<tr id="state-property" data-t="State Property" data-y="2002" data-n="321" data-m="88" data-p="0"><td><button type="button">State Property</button> <span class="y">2002</span></td><td>321</td><td>16 seconds</td><td class="owes">$80.25</td></tr>
+<tr id="one-day-removals" data-t="One Day Removals" data-y="2008" data-n="320" data-m="85" data-p="0"><td><button type="button">One Day Removals</button> <span class="y">2008</span></td><td>320</td><td>16 seconds</td><td class="owes">$80.00</td></tr>
+<tr id="twin-town" data-t="Twin Town" data-y="1997" data-n="318" data-m="99" data-p="0"><td><button type="button">Twin Town</button> <span class="y">1997</span></td><td>318</td><td>19 seconds</td><td class="owes">$79.50</td></tr>
+<tr id="the-rip" data-t="The Rip" data-y="2026" data-n="317" data-m="113" data-p="1"><td><button type="button">The Rip</button> <span class="y">2026</span></td><td>317</td><td>21 seconds</td><td class="owes">$79.25</td></tr>
+<tr id="tiger-raid" data-t="Tiger Raid" data-y="2016" data-n="316" data-m="92" data-p="0"><td><button type="button">Tiger Raid</button> <span class="y">2016</span></td><td>316</td><td>17 seconds</td><td class="owes">$79.00</td></tr>
+<tr id="harsh-times" data-t="Harsh Times" data-y="2006" data-n="314" data-m="116" data-p="0"><td><button type="button">Harsh Times</button> <span class="y">2006</span></td><td>314</td><td>22 seconds</td><td class="owes">$78.50</td></tr>
+<tr id="goon-last-of-the-enforcers" data-t="Goon: Last of the Enforcers" data-y="2017" data-n="311" data-m="101" data-p="0"><td><button type="button">Goon: Last of the Enforcers</button> <span class="y">2017</span></td><td>311</td><td>19 seconds</td><td class="owes">$77.75</td></tr>
+<tr id="martin-lawrence-live-runteldat" data-t="Martin Lawrence Live: Runteldat" data-y="2002" data-n="311" data-m="113" data-p="0"><td><button type="button">Martin Lawrence Live: Runteldat</button> <span class="y">2002</span></td><td>311</td><td>22 seconds</td><td class="owes">$77.75</td></tr>
+<tr id="trailer-park-boys-countdown-to-liquor-day" data-t="Trailer Park Boys: Countdown to Liquor Day" data-y="2009" data-n="310" data-m="102" data-p="0"><td><button type="button">Trailer Park Boys: Countdown to Liquor Day</button> <span class="y">2009</span></td><td>310</td><td>20 seconds</td><td class="owes">$77.50</td></tr>
+<tr id="menace-ii-society" data-t="Menace II Society" data-y="1993" data-n="305" data-m="97" data-p="1"><td><button type="button">Menace II Society</button> <span class="y">1993</span></td><td>305</td><td>19 seconds</td><td class="owes">$76.25</td></tr>
+<tr id="whiteboyz" data-t="Whiteboyz" data-y="1999" data-n="305" data-m="92" data-p="0"><td><button type="button">Whiteboyz</button> <span class="y">1999</span></td><td>305</td><td>18 seconds</td><td class="owes">$76.25</td></tr>
+<tr id="goodfellas" data-t="Goodfellas" data-y="1990" data-n="300" data-m="145" data-p="1"><td><button type="button">Goodfellas</button> <span class="y">1990</span></td><td>300</td><td>29 seconds</td><td class="owes">$75.00</td></tr>
+<tr id="crown-vic" data-t="Crown Vic" data-y="2019" data-n="295" data-m="110" data-p="0"><td><button type="button">Crown Vic</button> <span class="y">2019</span></td><td>295</td><td>22 seconds</td><td class="owes">$73.75</td></tr>
+<tr id="supremacy" data-t="Supremacy" data-y="2014" data-n="293" data-m="110" data-p="0"><td><button type="button">Supremacy</button> <span class="y">2014</span></td><td>293</td><td>23 seconds</td><td class="owes">$73.25</td></tr>
+<tr id="another-day-in-paradise" data-t="Another Day in Paradise" data-y="1998" data-n="291" data-m="101" data-p="0"><td><button type="button">Another Day in Paradise</button> <span class="y">1998</span></td><td>291</td><td>21 seconds</td><td class="owes">$72.75</td></tr>
+<tr id="made" data-t="Made" data-y="2001" data-n="291" data-m="94" data-p="0"><td><button type="button">Made</button> <span class="y">2001</span></td><td>291</td><td>19 seconds</td><td class="owes">$72.75</td></tr>
+<tr id="looking-for-eric" data-t="Looking for Eric" data-y="2009" data-n="290" data-m="116" data-p="0"><td><button type="button">Looking for Eric</button> <span class="y">2009</span></td><td>290</td><td>24 seconds</td><td class="owes">$72.50</td></tr>
+<tr id="goat" data-t="Goat" data-y="2016" data-n="289" data-m="96" data-p="0"><td><button type="button">Goat</button> <span class="y">2016</span></td><td>289</td><td>20 seconds</td><td class="owes">$72.25</td></tr>
+<tr id="malcolm-and-marie" data-t="Malcolm &amp; Marie" data-y="2021" data-n="289" data-m="106" data-p="0"><td><button type="button">Malcolm &amp; Marie</button> <span class="y">2021</span></td><td>289</td><td>22 seconds</td><td class="owes">$72.25</td></tr>
+<tr id="the-long-walk" data-t="The Long Walk" data-y="2025" data-n="286" data-m="108" data-p="1"><td><button type="button">The Long Walk</button> <span class="y">2025</span></td><td>286</td><td>23 seconds</td><td class="owes">$71.50</td></tr>
+<tr id="brooklyns-finest" data-t="Brooklyn&#x27;s Finest" data-y="2009" data-n="283" data-m="132" data-p="0"><td><button type="button">Brooklyn&#x27;s Finest</button> <span class="y">2009</span></td><td>283</td><td>28 seconds</td><td class="owes">$70.75</td></tr>
+<tr id="rise-of-the-footsoldier" data-t="Rise of the Footsoldier" data-y="2007" data-n="283" data-m="119" data-p="0"><td><button type="button">Rise of the Footsoldier</button> <span class="y">2007</span></td><td>283</td><td>25 seconds</td><td class="owes">$70.75</td></tr>
+<tr id="the-big-lebowski" data-t="The Big Lebowski" data-y="1998" data-n="281" data-m="117" data-p="1"><td><button type="button">The Big Lebowski</button> <span class="y">1998</span></td><td>281</td><td>25 seconds</td><td class="owes">$70.25</td></tr>
+<tr id="dirty" data-t="Dirty" data-y="2005" data-n="280" data-m="97" data-p="0"><td><button type="button">Dirty</button> <span class="y">2005</span></td><td>280</td><td>21 seconds</td><td class="owes">$70.00</td></tr>
+<tr id="jarhead" data-t="Jarhead" data-y="2005" data-n="278" data-m="123" data-p="1"><td><button type="button">Jarhead</button> <span class="y">2005</span></td><td>278</td><td>27 seconds</td><td class="owes">$69.50</td></tr>
+<tr id="this-is-england" data-t="This Is England" data-y="2006" data-n="277" data-m="101" data-p="0"><td><button type="button">This Is England</button> <span class="y">2006</span></td><td>277</td><td>22 seconds</td><td class="owes">$69.25</td></tr>
+<tr id="cherry" data-t="Cherry" data-y="2021" data-n="276" data-m="140" data-p="0"><td><button type="button">Cherry</button> <span class="y">2021</span></td><td>276</td><td>30 seconds</td><td class="owes">$69.00</td></tr>
+<tr id="state-property-2" data-t="State Property 2" data-y="2005" data-n="271" data-m="94" data-p="0"><td><button type="button">State Property 2</button> <span class="y">2005</span></td><td>271</td><td>21 seconds</td><td class="owes">$67.75</td></tr>
+<tr id="reservoir-dogs" data-t="Reservoir Dogs" data-y="1992" data-n="269" data-m="99" data-p="1"><td><button type="button">Reservoir Dogs</button> <span class="y">1992</span></td><td>269</td><td>22 seconds</td><td class="owes">$67.25</td></tr>
+<tr id="criminal-activities" data-t="Criminal Activities" data-y="2015" data-n="268" data-m="94" data-p="0"><td><button type="button">Criminal Activities</button> <span class="y">2015</span></td><td>268</td><td>21 seconds</td><td class="owes">$67.00</td></tr>
+<tr id="narc" data-t="Narc" data-y="2002" data-n="266" data-m="102" data-p="0"><td><button type="button">Narc</button> <span class="y">2002</span></td><td>266</td><td>23 seconds</td><td class="owes">$66.50</td></tr>
+<tr id="pulp-fiction" data-t="Pulp Fiction" data-y="1994" data-n="265" data-m="154" data-p="1"><td><button type="button">Pulp Fiction</button> <span class="y">1994</span></td><td>265</td><td>35 seconds</td><td class="owes">$66.25</td></tr>
+<tr id="london" data-t="London" data-y="2005" data-n="264" data-m="92" data-p="0"><td><button type="button">London</button> <span class="y">2005</span></td><td>264</td><td>21 seconds</td><td class="owes">$66.00</td></tr>
+<tr id="mob-cops" data-t="Mob Cops" data-y="2025" data-n="263" data-m="87" data-p="0"><td><button type="button">Mob Cops</button> <span class="y">2025</span></td><td>263</td><td>20 seconds</td><td class="owes">$65.75</td></tr>
+<tr id="fubar" data-t="FUBAR" data-y="2002" data-n="262" data-m="89" data-p="0"><td><button type="button">FUBAR</button> <span class="y">2002</span></td><td>262</td><td>20 seconds</td><td class="owes">$65.50</td></tr>
+<tr id="heaven-knows-what" data-t="Heaven Knows What" data-y="2014" data-n="259" data-m="97" data-p="0"><td><button type="button">Heaven Knows What</button> <span class="y">2014</span></td><td>259</td><td>22 seconds</td><td class="owes">$64.75</td></tr>
+<tr id="the-departed" data-t="The Departed" data-y="2006" data-n="258" data-m="151" data-p="1"><td><button type="button">The Departed</button> <span class="y">2006</span></td><td>258</td><td>35 seconds</td><td class="owes">$64.50</td></tr>
+<tr id="all-eyez-on-me" data-t="All Eyez on Me" data-y="2017" data-n="253" data-m="140" data-p="0"><td><button type="button">All Eyez on Me</button> <span class="y">2017</span></td><td>253</td><td>33 seconds</td><td class="owes">$63.25</td></tr>
+<tr id="semper-fi" data-t="Semper Fi" data-y="2019" data-n="253" data-m="99" data-p="0"><td><button type="button">Semper Fi</button> <span class="y">2019</span></td><td>253</td><td>23 seconds</td><td class="owes">$63.25</td></tr>
+<tr id="a-guide-to-recognizing-your-saints" data-t="A Guide to Recognizing Your Saints" data-y="2006" data-n="252" data-m="98" data-p="0"><td><button type="button">A Guide to Recognizing Your Saints</button> <span class="y">2006</span></td><td>252</td><td>23 seconds</td><td class="owes">$63.00</td></tr>
+<tr id="stranglehold" data-t="Stranglehold" data-y="2026" data-n="252" data-m="105" data-p="0"><td><button type="button">Stranglehold</button> <span class="y">2026</span></td><td>252</td><td>25 seconds</td><td class="owes">$63.00</td></tr>
+<tr id="wheelman" data-t="Wheelman" data-y="2017" data-n="251" data-m="82" data-p="0"><td><button type="button">Wheelman</button> <span class="y">2017</span></td><td>251</td><td>20 seconds</td><td class="owes">$62.75</td></tr>
+<tr id="human-traffic" data-t="Human Traffic" data-y="1999" data-n="249" data-m="99" data-p="0"><td><button type="button">Human Traffic</button> <span class="y">1999</span></td><td>249</td><td>24 seconds</td><td class="owes">$62.25</td></tr>
+<tr id="tangerine" data-t="Tangerine" data-y="2015" data-n="249" data-m="88" data-p="0"><td><button type="button">Tangerine</button> <span class="y">2015</span></td><td>249</td><td>21 seconds</td><td class="owes">$62.25</td></tr>
+<tr id="bill-burr-paper-tiger" data-t="Bill Burr: Paper Tiger" data-y="2019" data-n="248" data-m="67" data-p="0"><td><button type="button">Bill Burr: Paper Tiger</button> <span class="y">2019</span></td><td>248</td><td>16 seconds</td><td class="owes">$62.00</td></tr>
+<tr id="oasis-supersonic" data-t="Oasis: Supersonic" data-y="2016" data-n="243" data-m="122" data-p="0"><td><button type="button">Oasis: Supersonic</button> <span class="y">2016</span></td><td>243</td><td>30 seconds</td><td class="owes">$60.75</td></tr>
+<tr id="do-the-right-thing" data-t="Do the Right Thing" data-y="1989" data-n="240" data-m="120" data-p="1"><td><button type="button">Do the Right Thing</button> <span class="y">1989</span></td><td>240</td><td>30 seconds</td><td class="owes">$60.00</td></tr>
+<tr id="junk" data-t="Junk" data-y="2024" data-n="239" data-m="99" data-p="0"><td><button type="button">Junk</button> <span class="y">2024</span></td><td>239</td><td>25 seconds</td><td class="owes">$59.75</td></tr>
+<tr id="the-boondock-saints" data-t="The Boondock Saints" data-y="1999" data-n="239" data-m="108" data-p="1"><td><button type="button">The Boondock Saints</button> <span class="y">1999</span></td><td>239</td><td>27 seconds</td><td class="owes">$59.75</td></tr>
+<tr id="infamous" data-t="Infamous" data-y="2020" data-n="238" data-m="100" data-p="0"><td><button type="button">Infamous</button> <span class="y">2020</span></td><td>238</td><td>25 seconds</td><td class="owes">$59.50</td></tr>
+<tr id="black-mass" data-t="Black Mass" data-y="2015" data-n="237" data-m="123" data-p="1"><td><button type="button">Black Mass</button> <span class="y">2015</span></td><td>237</td><td>31 seconds</td><td class="owes">$59.25</td></tr>
+<tr id="empire" data-t="Empire" data-y="2002" data-n="236" data-m="90" data-p="0"><td><button type="button">Empire</button> <span class="y">2002</span></td><td>236</td><td>23 seconds</td><td class="owes">$59.00</td></tr>
+<tr id="state-of-grace" data-t="State of Grace" data-y="1990" data-n="234" data-m="134" data-p="0"><td><button type="button">State of Grace</button> <span class="y">1990</span></td><td>234</td><td>34 seconds</td><td class="owes">$58.50</td></tr>
+<tr id="true-romance" data-t="True Romance" data-y="1993" data-n="234" data-m="118" data-p="1"><td><button type="button">True Romance</button> <span class="y">1993</span></td><td>234</td><td>30 seconds</td><td class="owes">$58.50</td></tr>
+<tr id="sumotherhood" data-t="Sumotherhood" data-y="2023" data-n="233" data-m="97" data-p="0"><td><button type="button">Sumotherhood</button> <span class="y">2023</span></td><td>233</td><td>25 seconds</td><td class="owes">$58.25</td></tr>
+<tr id="deadgirl" data-t="Deadgirl" data-y="2008" data-n="232" data-m="101" data-p="0"><td><button type="button">Deadgirl</button> <span class="y">2008</span></td><td>232</td><td>26 seconds</td><td class="owes">$58.00</td></tr>
+<tr id="goon" data-t="Goon" data-y="2011" data-n="231" data-m="92" data-p="0"><td><button type="button">Goon</button> <span class="y">2011</span></td><td>231</td><td>24 seconds</td><td class="owes">$57.75</td></tr>
+<tr id="resolution" data-t="Resolution" data-y="2012" data-n="231" data-m="93" data-p="0"><td><button type="button">Resolution</button> <span class="y">2012</span></td><td>231</td><td>24 seconds</td><td class="owes">$57.75</td></tr>
+<tr id="eddie-murphy-delirious" data-t="Eddie Murphy Delirious" data-y="1983" data-n="230" data-m="69" data-p="0"><td><button type="button">Eddie Murphy Delirious</button> <span class="y">1983</span></td><td>230</td><td>18 seconds</td><td class="owes">$57.50</td></tr>
+<tr id="my-name-is-joe" data-t="My Name Is Joe" data-y="1998" data-n="230" data-m="105" data-p="0"><td><button type="button">My Name Is Joe</button> <span class="y">1998</span></td><td>230</td><td>27 seconds</td><td class="owes">$57.50</td></tr>
+<tr id="redirected" data-t="Redirected" data-y="2014" data-n="229" data-m="99" data-p="0"><td><button type="button">Redirected</button> <span class="y">2014</span></td><td>229</td><td>26 seconds</td><td class="owes">$57.25</td></tr>
+<tr id="bill-burr-live-at-red-rocks" data-t="Bill Burr: Live at Red Rocks" data-y="2022" data-n="228" data-m="82" data-p="0"><td><button type="button">Bill Burr: Live at Red Rocks</button> <span class="y">2022</span></td><td>228</td><td>22 seconds</td><td class="owes">$57.00</td></tr>
+<tr id="red-rocket" data-t="Red Rocket" data-y="2021" data-n="228" data-m="130" data-p="0"><td><button type="button">Red Rocket</button> <span class="y">2021</span></td><td>228</td><td>34 seconds</td><td class="owes">$57.00</td></tr>
+<tr id="big-money-hustlas" data-t="Big Money Hustlas" data-y="2000" data-n="227" data-m="97" data-p="0"><td><button type="button">Big Money Hustlas</button> <span class="y">2000</span></td><td>227</td><td>26 seconds</td><td class="owes">$56.75</td></tr>
+<tr id="gridlockd" data-t="Gridlock&#x27;d" data-y="1997" data-n="227" data-m="91" data-p="0"><td><button type="button">Gridlock&#x27;d</button> <span class="y">1997</span></td><td>227</td><td>24 seconds</td><td class="owes">$56.75</td></tr>
+<tr id="kid-cannabis" data-t="Kid Cannabis" data-y="2014" data-n="226" data-m="109" data-p="0"><td><button type="button">Kid Cannabis</button> <span class="y">2014</span></td><td>226</td><td>29 seconds</td><td class="owes">$56.50</td></tr>
+<tr id="v-h-s" data-t="V/H/S" data-y="2012" data-n="225" data-m="116" data-p="0"><td><button type="button">V/H/S</button> <span class="y">2012</span></td><td>225</td><td>31 seconds</td><td class="owes">$56.25</td></tr>
+<tr id="abigail" data-t="Abigail" data-y="2024" data-n="224" data-m="109" data-p="0"><td><button type="button">Abigail</button> <span class="y">2024</span></td><td>224</td><td>29 seconds</td><td class="owes">$56.00</td></tr>
+<tr id="the-devils-rejects" data-t="The Devil&#x27;s Rejects" data-y="2005" data-n="224" data-m="109" data-p="0"><td><button type="button">The Devil&#x27;s Rejects</button> <span class="y">2005</span></td><td>224</td><td>29 seconds</td><td class="owes">$56.00</td></tr>
+<tr id="the-wall" data-t="The Wall" data-y="2017" data-n="224" data-m="88" data-p="0"><td><button type="button">The Wall</button> <span class="y">2017</span></td><td>224</td><td>24 seconds</td><td class="owes">$56.00</td></tr>
+<tr id="eddie-murphy-raw" data-t="Eddie Murphy Raw" data-y="1987" data-n="223" data-m="90" data-p="0"><td><button type="button">Eddie Murphy Raw</button> <span class="y">1987</span></td><td>223</td><td>24 seconds</td><td class="owes">$55.75</td></tr>
+<tr id="sabotage" data-t="Sabotage" data-y="2014" data-n="222" data-m="109" data-p="0"><td><button type="button">Sabotage</button> <span class="y">2014</span></td><td>222</td><td>29 seconds</td><td class="owes">$55.50</td></tr>
+<tr id="suicide-kings" data-t="Suicide Kings" data-y="1997" data-n="222" data-m="106" data-p="0"><td><button type="button">Suicide Kings</button> <span class="y">1997</span></td><td>222</td><td>29 seconds</td><td class="owes">$55.50</td></tr>
+<tr id="katt-williams-priceless-afterlife" data-t="Katt Williams: Priceless: Afterlife" data-y="2014" data-n="221" data-m="58" data-p="0"><td><button type="button">Katt Williams: Priceless: Afterlife</button> <span class="y">2014</span></td><td>221</td><td>16 seconds</td><td class="owes">$55.25</td></tr>
+<tr id="perriers-bounty" data-t="Perrier&#x27;s Bounty" data-y="2009" data-n="221" data-m="88" data-p="0"><td><button type="button">Perrier&#x27;s Bounty</button> <span class="y">2009</span></td><td>221</td><td>24 seconds</td><td class="owes">$55.25</td></tr>
+<tr id="richard-pryor-live-on-the-sunset-strip" data-t="Richard Pryor: Live on the Sunset Strip" data-y="1982" data-n="221" data-m="81" data-p="0"><td><button type="button">Richard Pryor: Live on the Sunset Strip</button> <span class="y">1982</span></td><td>221</td><td>22 seconds</td><td class="owes">$55.25</td></tr>
+<tr id="snack-shack" data-t="Snack Shack" data-y="2024" data-n="221" data-m="112" data-p="0"><td><button type="button">Snack Shack</button> <span class="y">2024</span></td><td>221</td><td>30 seconds</td><td class="owes">$55.25</td></tr>
+<tr id="the-football-factory" data-t="The Football Factory" data-y="2004" data-n="221" data-m="91" data-p="0"><td><button type="button">The Football Factory</button> <span class="y">2004</span></td><td>221</td><td>25 seconds</td><td class="owes">$55.25</td></tr>
+<tr id="22-jump-street" data-t="22 Jump Street" data-y="2014" data-n="220" data-m="112" data-p="1"><td><button type="button">22 Jump Street</button> <span class="y">2014</span></td><td>220</td><td>31 seconds</td><td class="owes">$55.00</td></tr>
+<tr id="adam-sandler-love-you" data-t="Adam Sandler: Love You" data-y="2024" data-n="220" data-m="74" data-p="0"><td><button type="button">Adam Sandler: Love You</button> <span class="y">2024</span></td><td>220</td><td>20 seconds</td><td class="owes">$55.00</td></tr>
+<tr id="on-the-count-of-three" data-t="On the Count of Three" data-y="2021" data-n="220" data-m="86" data-p="0"><td><button type="button">On the Count of Three</button> <span class="y">2021</span></td><td>220</td><td>23 seconds</td><td class="owes">$55.00</td></tr>
+<tr id="jay-and-silent-bob-strike-back" data-t="Jay and Silent Bob Strike Back" data-y="2001" data-n="219" data-m="104" data-p="1"><td><button type="button">Jay and Silent Bob Strike Back</button> <span class="y">2001</span></td><td>219</td><td>28 seconds</td><td class="owes">$54.75</td></tr>
+<tr id="zack-and-miri-make-a-porno" data-t="Zack and Miri Make a Porno" data-y="2008" data-n="219" data-m="102" data-p="0"><td><button type="button">Zack and Miri Make a Porno</button> <span class="y">2008</span></td><td>219</td><td>28 seconds</td><td class="owes">$54.75</td></tr>
+<tr id="30-minutes-or-less" data-t="30 Minutes or Less" data-y="2011" data-n="218" data-m="83" data-p="0"><td><button type="button">30 Minutes or Less</button> <span class="y">2011</span></td><td>218</td><td>23 seconds</td><td class="owes">$54.50</td></tr>
+<tr id="empire-state" data-t="Empire State" data-y="2013" data-n="218" data-m="94" data-p="0"><td><button type="button">Empire State</button> <span class="y">2013</span></td><td>218</td><td>26 seconds</td><td class="owes">$54.50</td></tr>
+<tr id="the-instigators" data-t="The Instigators" data-y="2024" data-n="218" data-m="101" data-p="0"><td><button type="button">The Instigators</button> <span class="y">2024</span></td><td>218</td><td>28 seconds</td><td class="owes">$54.50</td></tr>
+<tr id="katt-williams-american-hustle" data-t="Katt Williams: American Hustle" data-y="2007" data-n="217" data-m="89" data-p="0"><td><button type="button">Katt Williams: American Hustle</button> <span class="y">2007</span></td><td>217</td><td>25 seconds</td><td class="owes">$54.25</td></tr>
+<tr id="killerman" data-t="Killerman" data-y="2019" data-n="217" data-m="112" data-p="0"><td><button type="button">Killerman</button> <span class="y">2019</span></td><td>217</td><td>31 seconds</td><td class="owes">$54.25</td></tr>
+<tr id="21-and-over" data-t="21 &amp; Over" data-y="2013" data-n="216" data-m="93" data-p="0"><td><button type="button">21 &amp; Over</button> <span class="y">2013</span></td><td>216</td><td>26 seconds</td><td class="owes">$54.00</td></tr>
+<tr id="black-and-white" data-t="Black and White" data-y="1999" data-n="215" data-m="98" data-p="0"><td><button type="button">Black and White</button> <span class="y">1999</span></td><td>215</td><td>27 seconds</td><td class="owes">$53.75</td></tr>
+<tr id="dinner-in-america" data-t="Dinner in America" data-y="2020" data-n="215" data-m="106" data-p="0"><td><button type="button">Dinner in America</button> <span class="y">2020</span></td><td>215</td><td>30 seconds</td><td class="owes">$53.75</td></tr>
+<tr id="the-tax-collector" data-t="The Tax Collector" data-y="2020" data-n="215" data-m="95" data-p="0"><td><button type="button">The Tax Collector</button> <span class="y">2020</span></td><td>215</td><td>27 seconds</td><td class="owes">$53.75</td></tr>
+<tr id="american-history-x" data-t="American History X" data-y="1998" data-n="214" data-m="119" data-p="1"><td><button type="button">American History X</button> <span class="y">1998</span></td><td>214</td><td>33 seconds</td><td class="owes">$53.50</td></tr>
+<tr id="katt-williams-the-pimp-chronicles-pt-1" data-t="Katt Williams: The Pimp Chronicles Pt.1" data-y="2006" data-n="214" data-m="45" data-p="0"><td><button type="button">Katt Williams: The Pimp Chronicles Pt.1</button> <span class="y">2006</span></td><td>214</td><td>13 seconds</td><td class="owes">$53.50</td></tr>
+<tr id="primitive-war" data-t="Primitive War" data-y="2025" data-n="214" data-m="133" data-p="0"><td><button type="button">Primitive War</button> <span class="y">2025</span></td><td>214</td><td>37 seconds</td><td class="owes">$53.50</td></tr>
+<tr id="the-dirt" data-t="The Dirt" data-y="2019" data-n="214" data-m="107" data-p="0"><td><button type="button">The Dirt</button> <span class="y">2019</span></td><td>214</td><td>30 seconds</td><td class="owes">$53.50</td></tr>
+<tr id="god-is-a-bullet" data-t="God Is a Bullet" data-y="2023" data-n="213" data-m="156" data-p="0"><td><button type="button">God Is a Bullet</button> <span class="y">2023</span></td><td>213</td><td>44 seconds</td><td class="owes">$53.25</td></tr>
+<tr id="richard-pryor-here-and-now" data-t="Richard Pryor: Here and Now" data-y="1983" data-n="213" data-m="95" data-p="0"><td><button type="button">Richard Pryor: Here and Now</button> <span class="y">1983</span></td><td>213</td><td>27 seconds</td><td class="owes">$53.25</td></tr>
+<tr id="the-original-kings-of-comedy" data-t="The Original Kings of Comedy" data-y="2000" data-n="213" data-m="115" data-p="0"><td><button type="button">The Original Kings of Comedy</button> <span class="y">2000</span></td><td>213</td><td>32 seconds</td><td class="owes">$53.25</td></tr>
+<tr id="hot-tub-time-machine" data-t="Hot Tub Time Machine" data-y="2010" data-n="212" data-m="99" data-p="1"><td><button type="button">Hot Tub Time Machine</button> <span class="y">2010</span></td><td>212</td><td>28 seconds</td><td class="owes">$53.00</td></tr>
+<tr id="soft-and-quiet" data-t="Soft &amp; Quiet" data-y="2022" data-n="212" data-m="92" data-p="0"><td><button type="button">Soft &amp; Quiet</button> <span class="y">2022</span></td><td>212</td><td>26 seconds</td><td class="owes">$53.00</td></tr>
+<tr id="avengement" data-t="Avengement" data-y="2019" data-n="211" data-m="88" data-p="0"><td><button type="button">Avengement</button> <span class="y">2019</span></td><td>211</td><td>25 seconds</td><td class="owes">$52.75</td></tr>
+<tr id="green-street" data-t="Green Street" data-y="2005" data-n="211" data-m="109" data-p="0"><td><button type="button">Green Street</button> <span class="y">2005</span></td><td>211</td><td>31 seconds</td><td class="owes">$52.75</td></tr>
+<tr id="killing-them-softly" data-t="Killing Them Softly" data-y="2012" data-n="211" data-m="97" data-p="0"><td><button type="button">Killing Them Softly</button> <span class="y">2012</span></td><td>211</td><td>28 seconds</td><td class="owes">$52.75</td></tr>
+<tr id="fair-play" data-t="Fair Play" data-y="2023" data-n="210" data-m="113" data-p="0"><td><button type="button">Fair Play</button> <span class="y">2023</span></td><td>210</td><td>32 seconds</td><td class="owes">$52.50</td></tr>
+<tr id="layer-cake" data-t="Layer Cake" data-y="2004" data-n="210" data-m="105" data-p="0"><td><button type="button">Layer Cake</button> <span class="y">2004</span></td><td>210</td><td>30 seconds</td><td class="owes">$52.50</td></tr>
+<tr id="monument-ave" data-t="Monument Ave." data-y="1998" data-n="210" data-m="93" data-p="0"><td><button type="button">Monument Ave.</button> <span class="y">1998</span></td><td>210</td><td>27 seconds</td><td class="owes">$52.50</td></tr>
+<tr id="snipes" data-t="Snipes" data-y="2001" data-n="210" data-m="113" data-p="0"><td><button type="button">Snipes</button> <span class="y">2001</span></td><td>210</td><td>32 seconds</td><td class="owes">$52.50</td></tr>
+<tr id="cass" data-t="Cass" data-y="2008" data-n="209" data-m="108" data-p="0"><td><button type="button">Cass</button> <span class="y">2008</span></td><td>209</td><td>31 seconds</td><td class="owes">$52.25</td></tr>
+<tr id="neds" data-t="Neds" data-y="2010" data-n="209" data-m="124" data-p="0"><td><button type="button">Neds</button> <span class="y">2010</span></td><td>209</td><td>36 seconds</td><td class="owes">$52.25</td></tr>
+<tr id="brotherhood" data-t="Brotherhood" data-y="2010" data-n="208" data-m="80" data-p="0"><td><button type="button">Brotherhood</button> <span class="y">2010</span></td><td>208</td><td>23 seconds</td><td class="owes">$52.00</td></tr>
+<tr id="project-x" data-t="Project X" data-y="2012" data-n="208" data-m="88" data-p="1"><td><button type="button">Project X</button> <span class="y">2012</span></td><td>208</td><td>25 seconds</td><td class="owes">$52.00</td></tr>
+<tr id="american-heist" data-t="American Heist" data-y="2014" data-n="207" data-m="94" data-p="0"><td><button type="button">American Heist</button> <span class="y">2014</span></td><td>207</td><td>27 seconds</td><td class="owes">$51.75</td></tr>
+<tr id="scarface" data-t="Scarface" data-y="1983" data-n="207" data-m="170" data-p="1"><td><button type="button">Scarface</button> <span class="y">1983</span></td><td>207</td><td>49 seconds</td><td class="owes">$51.75</td></tr>
+<tr id="everybody-wants-some" data-t="Everybody Wants Some!!" data-y="2016" data-n="206" data-m="116" data-p="0"><td><button type="button">Everybody Wants Some!!</button> <span class="y">2016</span></td><td>206</td><td>34 seconds</td><td class="owes">$51.50</td></tr>
+<tr id="wildcat" data-t="Wildcat" data-y="2025" data-n="206" data-m="99" data-p="0"><td><button type="button">Wildcat</button> <span class="y">2025</span></td><td>206</td><td>29 seconds</td><td class="owes">$51.50</td></tr>
+<tr id="sid-and-nancy" data-t="Sid and Nancy" data-y="1986" data-n="205" data-m="112" data-p="0"><td><button type="button">Sid and Nancy</button> <span class="y">1986</span></td><td>205</td><td>33 seconds</td><td class="owes">$51.25</td></tr>
+<tr id="72-hours" data-t="72 Hours" data-y="2026" data-n="204" data-m="105" data-p="0"><td><button type="button">72 Hours</button> <span class="y">2026</span></td><td>204</td><td>31 seconds</td><td class="owes">$51.00</td></tr>
+<tr id="bullet" data-t="Bullet" data-y="1996" data-n="204" data-m="96" data-p="0"><td><button type="button">Bullet</button> <span class="y">1996</span></td><td>204</td><td>28 seconds</td><td class="owes">$51.00</td></tr>
+<tr id="american-honey" data-t="American Honey" data-y="2016" data-n="203" data-m="164" data-p="0"><td><button type="button">American Honey</button> <span class="y">2016</span></td><td>203</td><td>48 seconds</td><td class="owes">$50.75</td></tr>
+<tr id="rise-of-the-footsoldier-part-ii" data-t="Rise of the Footsoldier: Part II" data-y="2015" data-n="203" data-m="111" data-p="0"><td><button type="button">Rise of the Footsoldier: Part II</button> <span class="y">2015</span></td><td>203</td><td>33 seconds</td><td class="owes">$50.75</td></tr>
+<tr id="spun" data-t="Spun" data-y="2002" data-n="203" data-m="101" data-p="0"><td><button type="button">Spun</button> <span class="y">2002</span></td><td>203</td><td>30 seconds</td><td class="owes">$50.75</td></tr>
+<tr id="who-killed-cooper-dunn" data-t="Who Killed Cooper Dunn?" data-y="2022" data-n="202" data-m="90" data-p="0"><td><button type="button">Who Killed Cooper Dunn?</button> <span class="y">2022</span></td><td>202</td><td>27 seconds</td><td class="owes">$50.50</td></tr>
+<tr id="babylon" data-t="Babylon" data-y="2022" data-n="201" data-m="189" data-p="1"><td><button type="button">Babylon</button> <span class="y">2022</span></td><td>201</td><td>56 seconds</td><td class="owes">$50.25</td></tr>
+<tr id="8-mile" data-t="8 Mile" data-y="2002" data-n="200" data-m="110" data-p="1"><td><button type="button">8 Mile</button> <span class="y">2002</span></td><td>200</td><td>33 seconds</td><td class="owes">$50.00</td></tr>
+<tr id="dysfunktional-family" data-t="Dysfunktional Family" data-y="2003" data-n="200" data-m="89" data-p="0"><td><button type="button">Dysfunktional Family</button> <span class="y">2003</span></td><td>200</td><td>27 seconds</td><td class="owes">$50.00</td></tr>
+<tr id="foolish" data-t="Foolish" data-y="1999" data-n="200" data-m="97" data-p="0"><td><button type="button">Foolish</button> <span class="y">1999</span></td><td>200</td><td>29 seconds</td><td class="owes">$50.00</td></tr>
+<tr id="skin" data-t="Skin" data-y="2019" data-n="200" data-m="110" data-p="0"><td><button type="button">Skin</button> <span class="y">2019</span></td><td>200</td><td>33 seconds</td><td class="owes">$50.00</td></tr>
+<tr id="superbad" data-t="Superbad" data-y="2007" data-n="200" data-m="118" data-p="1"><td><button type="button">Superbad</button> <span class="y">2007</span></td><td>200</td><td>35 seconds</td><td class="owes">$50.00</td></tr>
+<tr id="the-underdoggs" data-t="The Underdoggs" data-y="2024" data-n="198" data-m="96" data-p="0"><td><button type="button">The Underdoggs</button> <span class="y">2024</span></td><td>198</td><td>29 seconds</td><td class="owes">$49.50</td></tr>
+<tr id="i-got-the-hook-up" data-t="I Got the Hook-Up" data-y="1998" data-n="197" data-m="93" data-p="0"><td><button type="button">I Got the Hook-Up</button> <span class="y">1998</span></td><td>197</td><td>28 seconds</td><td class="owes">$49.25</td></tr>
+<tr id="jackass-number-two" data-t="Jackass Number Two" data-y="2006" data-n="197" data-m="92" data-p="1"><td><button type="button">Jackass Number Two</button> <span class="y">2006</span></td><td>197</td><td>28 seconds</td><td class="owes">$49.25</td></tr>
+<tr id="the-business" data-t="The Business" data-y="2005" data-n="197" data-m="97" data-p="0"><td><button type="button">The Business</button> <span class="y">2005</span></td><td>197</td><td>30 seconds</td><td class="owes">$49.25</td></tr>
+<tr id="born-on-the-fourth-of-july" data-t="Born on the Fourth of July" data-y="1989" data-n="196" data-m="145" data-p="1"><td><button type="button">Born on the Fourth of July</button> <span class="y">1989</span></td><td>196</td><td>44 seconds</td><td class="owes">$49.00</td></tr>
+<tr id="hood-of-the-living-dead" data-t="Hood of the Living Dead" data-y="2005" data-n="196" data-m="90" data-p="0"><td><button type="button">Hood of the Living Dead</button> <span class="y">2005</span></td><td>196</td><td>28 seconds</td><td class="owes">$49.00</td></tr>
+<tr id="good-time" data-t="Good Time" data-y="2017" data-n="195" data-m="101" data-p="0"><td><button type="button">Good Time</button> <span class="y">2017</span></td><td>195</td><td>31 seconds</td><td class="owes">$48.75</td></tr>
+<tr id="its-whats-inside" data-t="It&#x27;s What&#x27;s Inside" data-y="2024" data-n="195" data-m="105" data-p="0"><td><button type="button">It&#x27;s What&#x27;s Inside</button> <span class="y">2024</span></td><td>195</td><td>32 seconds</td><td class="owes">$48.75</td></tr>
+<tr id="guns-akimbo" data-t="Guns Akimbo" data-y="2019" data-n="194" data-m="98" data-p="0"><td><button type="button">Guns Akimbo</button> <span class="y">2019</span></td><td>194</td><td>30 seconds</td><td class="owes">$48.50</td></tr>
+<tr id="lone-survivor" data-t="Lone Survivor" data-y="2013" data-n="193" data-m="121" data-p="1"><td><button type="button">Lone Survivor</button> <span class="y">2013</span></td><td>193</td><td>38 seconds</td><td class="owes">$48.25</td></tr>
+<tr id="next-day-air" data-t="Next Day Air" data-y="2009" data-n="193" data-m="84" data-p="0"><td><button type="button">Next Day Air</button> <span class="y">2009</span></td><td>193</td><td>26 seconds</td><td class="owes">$48.25</td></tr>
+<tr id="bully" data-t="Bully" data-y="2001" data-n="192" data-m="112" data-p="0"><td><button type="button">Bully</button> <span class="y">2001</span></td><td>192</td><td>35 seconds</td><td class="owes">$48.00</td></tr>
+<tr id="rob-the-mob" data-t="Rob the Mob" data-y="2014" data-n="192" data-m="104" data-p="0"><td><button type="button">Rob the Mob</button> <span class="y">2014</span></td><td>192</td><td>32 seconds</td><td class="owes">$48.00</td></tr>
+<tr id="overnight" data-t="Overnight" data-y="2003" data-n="191" data-m="82" data-p="0"><td><button type="button">Overnight</button> <span class="y">2003</span></td><td>191</td><td>26 seconds</td><td class="owes">$47.75</td></tr>
+<tr id="magnolia" data-t="Magnolia" data-y="1999" data-n="190" data-m="188" data-p="1"><td><button type="button">Magnolia</button> <span class="y">1999</span></td><td>190</td><td>59 seconds</td><td class="owes">$47.50</td></tr>
+<tr id="smoking-guns" data-t="Smoking Guns" data-y="2016" data-n="190" data-m="93" data-p="0"><td><button type="button">Smoking Guns</button> <span class="y">2016</span></td><td>190</td><td>29 seconds</td><td class="owes">$47.50</td></tr>
+<tr id="ten-benny" data-t="Ten Benny" data-y="1996" data-n="190" data-m="108" data-p="0"><td><button type="button">Ten Benny</button> <span class="y">1996</span></td><td>190</td><td>34 seconds</td><td class="owes">$47.50</td></tr>
+<tr id="the-boondock-saints-ii-all-saints-day" data-t="The Boondock Saints II: All Saints Day" data-y="2009" data-n="190" data-m="118" data-p="0"><td><button type="button">The Boondock Saints II: All Saints Day</button> <span class="y">2009</span></td><td>190</td><td>37 seconds</td><td class="owes">$47.50</td></tr>
+<tr id="bad-man" data-t="Bad Man" data-y="2025" data-n="189" data-m="98" data-p="0"><td><button type="button">Bad Man</button> <span class="y">2025</span></td><td>189</td><td>31 seconds</td><td class="owes">$47.25</td></tr>
+<tr id="road-house" data-t="Road House" data-y="2024" data-n="189" data-m="123" data-p="1"><td><button type="button">Road House</button> <span class="y">2024</span></td><td>189</td><td>39 seconds</td><td class="owes">$47.25</td></tr>
+<tr id="thanksgiving" data-t="Thanksgiving" data-y="2023" data-n="189" data-m="106" data-p="0"><td><button type="button">Thanksgiving</button> <span class="y">2023</span></td><td>189</td><td>34 seconds</td><td class="owes">$47.25</td></tr>
+<tr id="wasteman" data-t="Wasteman" data-y="2025" data-n="189" data-m="90" data-p="0"><td><button type="button">Wasteman</button> <span class="y">2025</span></td><td>189</td><td>29 seconds</td><td class="owes">$47.25</td></tr>
+<tr id="monster" data-t="Monster" data-y="2003" data-n="187" data-m="109" data-p="0"><td><button type="button">Monster</button> <span class="y">2003</span></td><td>187</td><td>35 seconds</td><td class="owes">$46.75</td></tr>
+<tr id="belly" data-t="Belly" data-y="1998" data-n="186" data-m="92" data-p="0"><td><button type="button">Belly</button> <span class="y">1998</span></td><td>186</td><td>30 seconds</td><td class="owes">$46.50</td></tr>
+<tr id="smile-2" data-t="Smile 2" data-y="2024" data-n="186" data-m="127" data-p="1"><td><button type="button">Smile 2</button> <span class="y">2024</span></td><td>186</td><td>41 seconds</td><td class="owes">$46.50</td></tr>
+<tr id="the-grey" data-t="The Grey" data-y="2012" data-n="186" data-m="117" data-p="1"><td><button type="button">The Grey</button> <span class="y">2012</span></td><td>186</td><td>38 seconds</td><td class="owes">$46.50</td></tr>
+<tr id="clockers" data-t="Clockers" data-y="1995" data-n="185" data-m="128" data-p="0"><td><button type="button">Clockers</button> <span class="y">1995</span></td><td>185</td><td>42 seconds</td><td class="owes">$46.25</td></tr>
+<tr id="get-rich-or-die-tryin" data-t="Get Rich or Die Tryin&#x27;" data-y="2005" data-n="185" data-m="117" data-p="0"><td><button type="button">Get Rich or Die Tryin&#x27;</button> <span class="y">2005</span></td><td>185</td><td>38 seconds</td><td class="owes">$46.25</td></tr>
+<tr id="inside-man" data-t="Inside Man" data-y="2023" data-n="185" data-m="91" data-p="0"><td><button type="button">Inside Man</button> <span class="y">2023</span></td><td>185</td><td>30 seconds</td><td class="owes">$46.25</td></tr>
+<tr id="s-f-w" data-t="S.F.W." data-y="1994" data-n="185" data-m="96" data-p="0"><td><button type="button">S.F.W.</button> <span class="y">1994</span></td><td>185</td><td>31 seconds</td><td class="owes">$46.25</td></tr>
+<tr id="3-from-hell" data-t="3 from Hell" data-y="2019" data-n="184" data-m="115" data-p="0"><td><button type="button">3 from Hell</button> <span class="y">2019</span></td><td>184</td><td>38 seconds</td><td class="owes">$46.00</td></tr>
+<tr id="bodies-bodies-bodies" data-t="Bodies Bodies Bodies" data-y="2022" data-n="183" data-m="94" data-p="0"><td><button type="button">Bodies Bodies Bodies</button> <span class="y">2022</span></td><td>183</td><td>31 seconds</td><td class="owes">$45.75</td></tr>
+<tr id="patriots-day" data-t="Patriots&#x27; Day" data-y="2016" data-n="182" data-m="133" data-p="0"><td><button type="button">Patriots&#x27; Day</button> <span class="y">2016</span></td><td>182</td><td>44 seconds</td><td class="owes">$45.50</td></tr>
+<tr id="the-angels-share" data-t="The Angels&#x27; Share" data-y="2012" data-n="182" data-m="101" data-p="0"><td><button type="button">The Angels&#x27; Share</button> <span class="y">2012</span></td><td>182</td><td>33 seconds</td><td class="owes">$45.50</td></tr>
+<tr id="paranormal-activity-the-marked-ones" data-t="Paranormal Activity: The Marked Ones" data-y="2014" data-n="181" data-m="84" data-p="0"><td><button type="button">Paranormal Activity: The Marked Ones</button> <span class="y">2014</span></td><td>181</td><td>28 seconds</td><td class="owes">$45.25</td></tr>
+<tr id="bad-santa-2" data-t="Bad Santa 2" data-y="2016" data-n="180" data-m="92" data-p="0"><td><button type="button">Bad Santa 2</button> <span class="y">2016</span></td><td>180</td><td>31 seconds</td><td class="owes">$45.00</td></tr>
+<tr id="strays" data-t="Strays" data-y="2023" data-n="180" data-m="93" data-p="0"><td><button type="button">Strays</button> <span class="y">2023</span></td><td>180</td><td>31 seconds</td><td class="owes">$45.00</td></tr>
+<tr id="american-animals" data-t="American Animals" data-y="2018" data-n="179" data-m="116" data-p="0"><td><button type="button">American Animals</button> <span class="y">2018</span></td><td>179</td><td>39 seconds</td><td class="owes">$44.75</td></tr>
+<tr id="bodied" data-t="Bodied" data-y="2017" data-n="179" data-m="121" data-p="0"><td><button type="button">Bodied</button> <span class="y">2017</span></td><td>179</td><td>41 seconds</td><td class="owes">$44.75</td></tr>
+<tr id="emergency" data-t="Emergency" data-y="2022" data-n="179" data-m="105" data-p="0"><td><button type="button">Emergency</button> <span class="y">2022</span></td><td>179</td><td>35 seconds</td><td class="owes">$44.75</td></tr>
+<tr id="gangster-no-1" data-t="Gangster No. 1" data-y="2000" data-n="179" data-m="103" data-p="0"><td><button type="button">Gangster No. 1</button> <span class="y">2000</span></td><td>179</td><td>35 seconds</td><td class="owes">$44.75</td></tr>
+<tr id="adulthood" data-t="Adulthood" data-y="2008" data-n="178" data-m="95" data-p="0"><td><button type="button">Adulthood</button> <span class="y">2008</span></td><td>178</td><td>32 seconds</td><td class="owes">$44.50</td></tr>
+<tr id="caught-stealing" data-t="Caught Stealing" data-y="2025" data-n="178" data-m="107" data-p="0"><td><button type="button">Caught Stealing</button> <span class="y">2025</span></td><td>178</td><td>36 seconds</td><td class="owes">$44.50</td></tr>
+<tr id="jay-and-silent-bob-reboot" data-t="Jay and Silent Bob Reboot" data-y="2019" data-n="178" data-m="105" data-p="0"><td><button type="button">Jay and Silent Bob Reboot</button> <span class="y">2019</span></td><td>178</td><td>35 seconds</td><td class="owes">$44.50</td></tr>
+<tr id="sorry-to-bother-you" data-t="Sorry to Bother You" data-y="2018" data-n="178" data-m="112" data-p="0"><td><button type="button">Sorry to Bother You</button> <span class="y">2018</span></td><td>178</td><td>38 seconds</td><td class="owes">$44.50</td></tr>
+<tr id="bill-burr-walk-your-way-out" data-t="Bill Burr: Walk Your Way Out" data-y="2017" data-n="177" data-m="77" data-p="0"><td><button type="button">Bill Burr: Walk Your Way Out</button> <span class="y">2017</span></td><td>177</td><td>26 seconds</td><td class="owes">$44.25</td></tr>
+<tr id="good-mourning" data-t="Good Mourning" data-y="2022" data-n="177" data-m="93" data-p="0"><td><button type="button">Good Mourning</button> <span class="y">2022</span></td><td>177</td><td>32 seconds</td><td class="owes">$44.25</td></tr>
+<tr id="over-your-dead-body" data-t="Over Your Dead Body" data-y="2026" data-n="177" data-m="107" data-p="0"><td><button type="button">Over Your Dead Body</button> <span class="y">2026</span></td><td>177</td><td>36 seconds</td><td class="owes">$44.25</td></tr>
+<tr id="silk-road" data-t="Silk Road" data-y="2021" data-n="177" data-m="112" data-p="0"><td><button type="button">Silk Road</button> <span class="y">2021</span></td><td>177</td><td>38 seconds</td><td class="owes">$44.25</td></tr>
+<tr id="all-about-the-benjamins" data-t="All About the Benjamins" data-y="2002" data-n="176" data-m="98" data-p="0"><td><button type="button">All About the Benjamins</button> <span class="y">2002</span></td><td>176</td><td>33 seconds</td><td class="owes">$44.00</td></tr>
+<tr id="slam" data-t="Slam" data-y="1998" data-n="176" data-m="100" data-p="0"><td><button type="button">Slam</button> <span class="y">1998</span></td><td>176</td><td>34 seconds</td><td class="owes">$44.00</td></tr>
+<tr id="the-51st-state" data-t="The 51st State" data-y="2001" data-n="176" data-m="92" data-p="0"><td><button type="button">The 51st State</button> <span class="y">2001</span></td><td>176</td><td>31 seconds</td><td class="owes">$44.00</td></tr>
+<tr id="bring-him-to-me" data-t="Bring Him to Me" data-y="2023" data-n="175" data-m="96" data-p="0"><td><button type="button">Bring Him to Me</button> <span class="y">2023</span></td><td>175</td><td>33 seconds</td><td class="owes">$43.75</td></tr>
+<tr id="play-dirty" data-t="Play Dirty" data-y="2025" data-n="175" data-m="125" data-p="0"><td><button type="button">Play Dirty</button> <span class="y">2025</span></td><td>175</td><td>43 seconds</td><td class="owes">$43.75</td></tr>
+<tr id="poetic-justice" data-t="Poetic Justice" data-y="1993" data-n="175" data-m="109" data-p="0"><td><button type="button">Poetic Justice</button> <span class="y">1993</span></td><td>175</td><td>37 seconds</td><td class="owes">$43.75</td></tr>
+<tr id="thats-my-boy" data-t="That&#x27;s My Boy" data-y="2012" data-n="175" data-m="114" data-p="0"><td><button type="button">That&#x27;s My Boy</button> <span class="y">2012</span></td><td>175</td><td>39 seconds</td><td class="owes">$43.75</td></tr>
+<tr id="assassination-nation" data-t="Assassination Nation" data-y="2018" data-n="174" data-m="108" data-p="0"><td><button type="button">Assassination Nation</button> <span class="y">2018</span></td><td>174</td><td>37 seconds</td><td class="owes">$43.50</td></tr>
+<tr id="the-town" data-t="The Town" data-y="2010" data-n="174" data-m="124" data-p="1"><td><button type="button">The Town</button> <span class="y">2010</span></td><td>174</td><td>43 seconds</td><td class="owes">$43.50</td></tr>
+<tr id="31" data-t="31" data-y="2016" data-n="173" data-m="102" data-p="0"><td><button type="button">31</button> <span class="y">2016</span></td><td>173</td><td>35 seconds</td><td class="owes">$43.25</td></tr>
+<tr id="bad-santa" data-t="Bad Santa" data-y="2003" data-n="173" data-m="91" data-p="1"><td><button type="button">Bad Santa</button> <span class="y">2003</span></td><td>173</td><td>32 seconds</td><td class="owes">$43.25</td></tr>
+<tr id="neighbors" data-t="Neighbors" data-y="2014" data-n="173" data-m="97" data-p="1"><td><button type="button">Neighbors</button> <span class="y">2014</span></td><td>173</td><td>34 seconds</td><td class="owes">$43.25</td></tr>
+<tr id="old-dads" data-t="Old Dads" data-y="2023" data-n="173" data-m="104" data-p="0"><td><button type="button">Old Dads</button> <span class="y">2023</span></td><td>173</td><td>36 seconds</td><td class="owes">$43.25</td></tr>
+<tr id="sausage-party" data-t="Sausage Party" data-y="2016" data-n="173" data-m="89" data-p="1"><td><button type="button">Sausage Party</button> <span class="y">2016</span></td><td>173</td><td>31 seconds</td><td class="owes">$43.25</td></tr>
+<tr id="tigerland" data-t="Tigerland" data-y="2000" data-n="173" data-m="101" data-p="0"><td><button type="button">Tigerland</button> <span class="y">2000</span></td><td>173</td><td>35 seconds</td><td class="owes">$43.25</td></tr>
+<tr id="donnie-brasco" data-t="Donnie Brasco" data-y="1997" data-n="172" data-m="127" data-p="1"><td><button type="button">Donnie Brasco</button> <span class="y">1997</span></td><td>172</td><td>44 seconds</td><td class="owes">$43.00</td></tr>
+<tr id="coffee-and-kareem" data-t="Coffee &amp; Kareem" data-y="2020" data-n="171" data-m="88" data-p="0"><td><button type="button">Coffee &amp; Kareem</button> <span class="y">2020</span></td><td>171</td><td>31 seconds</td><td class="owes">$42.75</td></tr>
+<tr id="honey-boy" data-t="Honey Boy" data-y="2019" data-n="171" data-m="95" data-p="0"><td><button type="button">Honey Boy</button> <span class="y">2019</span></td><td>171</td><td>33 seconds</td><td class="owes">$42.75</td></tr>
+<tr id="legend" data-t="Legend" data-y="2015" data-n="171" data-m="131" data-p="0"><td><button type="button">Legend</button> <span class="y">2015</span></td><td>171</td><td>46 seconds</td><td class="owes">$42.75</td></tr>
+<tr id="mid90s" data-t="Mid90s" data-y="2018" data-n="171" data-m="85" data-p="0"><td><button type="button">Mid90s</button> <span class="y">2018</span></td><td>171</td><td>30 seconds</td><td class="owes">$42.75</td></tr>
+<tr id="backstage" data-t="Backstage" data-y="2000" data-n="170" data-m="86" data-p="0"><td><button type="button">Backstage</button> <span class="y">2000</span></td><td>170</td><td>30 seconds</td><td class="owes">$42.50</td></tr>
+<tr id="paid-in-full" data-t="Paid in Full" data-y="2002" data-n="170" data-m="97" data-p="0"><td><button type="button">Paid in Full</button> <span class="y">2002</span></td><td>170</td><td>34 seconds</td><td class="owes">$42.50</td></tr>
+<tr id="dolemite-is-my-name" data-t="Dolemite Is My Name" data-y="2019" data-n="169" data-m="118" data-p="0"><td><button type="button">Dolemite Is My Name</button> <span class="y">2019</span></td><td>169</td><td>42 seconds</td><td class="owes">$42.25</td></tr>
+<tr id="grindhouse" data-t="Grindhouse" data-y="2007" data-n="169" data-m="191" data-p="0"><td><button type="button">Grindhouse</button> <span class="y">2007</span></td><td>169</td><td>68 seconds</td><td class="owes">$42.25</td></tr>
+<tr id="odyssey" data-t="Odyssey" data-y="2025" data-n="169" data-m="111" data-p="0"><td><button type="button">Odyssey</button> <span class="y">2025</span></td><td>169</td><td>39 seconds</td><td class="owes">$42.25</td></tr>
+<tr id="the-commitments" data-t="The Commitments" data-y="1991" data-n="169" data-m="118" data-p="0"><td><button type="button">The Commitments</button> <span class="y">1991</span></td><td>169</td><td>42 seconds</td><td class="owes">$42.25</td></tr>
+<tr id="they-cloned-tyrone" data-t="They Cloned Tyrone" data-y="2023" data-n="169" data-m="122" data-p="0"><td><button type="button">They Cloned Tyrone</button> <span class="y">2023</span></td><td>169</td><td>43 seconds</td><td class="owes">$42.25</td></tr>
+<tr id="war-pony" data-t="War Pony" data-y="2022" data-n="169" data-m="115" data-p="0"><td><button type="button">War Pony</button> <span class="y">2022</span></td><td>169</td><td>41 seconds</td><td class="owes">$42.25</td></tr>
+<tr id="copshop" data-t="Copshop" data-y="2021" data-n="168" data-m="107" data-p="0"><td><button type="button">Copshop</button> <span class="y">2021</span></td><td>168</td><td>38 seconds</td><td class="owes">$42.00</td></tr>
+<tr id="duchess" data-t="Duchess" data-y="2024" data-n="168" data-m="114" data-p="0"><td><button type="button">Duchess</button> <span class="y">2024</span></td><td>168</td><td>41 seconds</td><td class="owes">$42.00</td></tr>
+<tr id="four-rooms" data-t="Four Rooms" data-y="1995" data-n="168" data-m="98" data-p="0"><td><button type="button">Four Rooms</button> <span class="y">1995</span></td><td>168</td><td>35 seconds</td><td class="owes">$42.00</td></tr>
+<tr id="fury" data-t="Fury" data-y="2014" data-n="168" data-m="134" data-p="1"><td><button type="button">Fury</button> <span class="y">2014</span></td><td>168</td><td>48 seconds</td><td class="owes">$42.00</td></tr>
+<tr id="kevin-hart-let-me-explain" data-t="Kevin Hart: Let Me Explain" data-y="2013" data-n="168" data-m="75" data-p="0"><td><button type="button">Kevin Hart: Let Me Explain</button> <span class="y">2013</span></td><td>168</td><td>27 seconds</td><td class="owes">$42.00</td></tr>
+<tr id="naked" data-t="Naked" data-y="1993" data-n="168" data-m="131" data-p="0"><td><button type="button">Naked</button> <span class="y">1993</span></td><td>168</td><td>47 seconds</td><td class="owes">$42.00</td></tr>
+<tr id="44-inch-chest" data-t="44 Inch Chest" data-y="2009" data-n="167" data-m="95" data-p="0"><td><button type="button">44 Inch Chest</button> <span class="y">2009</span></td><td>167</td><td>34 seconds</td><td class="owes">$41.75</td></tr>
+<tr id="contraband" data-t="Contraband" data-y="2012" data-n="167" data-m="111" data-p="0"><td><button type="button">Contraband</button> <span class="y">2012</span></td><td>167</td><td>40 seconds</td><td class="owes">$41.75</td></tr>
+<tr id="death-of-a-dynasty" data-t="Death of a Dynasty" data-y="2003" data-n="167" data-m="92" data-p="0"><td><button type="button">Death of a Dynasty</button> <span class="y">2003</span></td><td>167</td><td>33 seconds</td><td class="owes">$41.75</td></tr>
+<tr id="la-cocina" data-t="La cocina" data-y="2024" data-n="167" data-m="139" data-p="0"><td><button type="button">La cocina</button> <span class="y">2024</span></td><td>167</td><td>50 seconds</td><td class="owes">$41.75</td></tr>
+<tr id="studio-666" data-t="Studio 666" data-y="2022" data-n="166" data-m="106" data-p="0"><td><button type="button">Studio 666</button> <span class="y">2022</span></td><td>166</td><td>38 seconds</td><td class="owes">$41.50</td></tr>
+<tr id="the-further-mis-adventures-of-cliff-booth" data-t="The Further Mis-Adventures of Cliff Booth" data-y="2026" data-n="166" data-m="143" data-p="0"><td><button type="button">The Further Mis-Adventures of Cliff Booth</button> <span class="y">2026</span></td><td>166</td><td>52 seconds</td><td class="owes">$41.50</td></tr>
+<tr id="war-dogs" data-t="War Dogs" data-y="2016" data-n="166" data-m="114" data-p="0"><td><button type="button">War Dogs</button> <span class="y">2016</span></td><td>166</td><td>41 seconds</td><td class="owes">$41.50</td></tr>
+<tr id="crank-high-voltage" data-t="Crank: High Voltage" data-y="2009" data-n="165" data-m="96" data-p="0"><td><button type="button">Crank: High Voltage</button> <span class="y">2009</span></td><td>165</td><td>35 seconds</td><td class="owes">$41.25</td></tr>
+<tr id="district-9" data-t="District 9" data-y="2009" data-n="165" data-m="112" data-p="1"><td><button type="button">District 9</button> <span class="y">2009</span></td><td>165</td><td>41 seconds</td><td class="owes">$41.25</td></tr>
+<tr id="eenie-meanie" data-t="Eenie Meanie" data-y="2025" data-n="165" data-m="110" data-p="0"><td><button type="button">Eenie Meanie</button> <span class="y">2025</span></td><td>165</td><td>40 seconds</td><td class="owes">$41.25</td></tr>
+<tr id="gang-related" data-t="Gang Related" data-y="1997" data-n="165" data-m="110" data-p="0"><td><button type="button">Gang Related</button> <span class="y">1997</span></td><td>165</td><td>40 seconds</td><td class="owes">$41.25</td></tr>
+<tr id="hot-tub-time-machine-2" data-t="Hot Tub Time Machine 2" data-y="2015" data-n="165" data-m="93" data-p="0"><td><button type="button">Hot Tub Time Machine 2</button> <span class="y">2015</span></td><td>165</td><td>34 seconds</td><td class="owes">$41.25</td></tr>
+<tr id="notorious" data-t="Notorious" data-y="2009" data-n="165" data-m="123" data-p="0"><td><button type="button">Notorious</button> <span class="y">2009</span></td><td>165</td><td>45 seconds</td><td class="owes">$41.25</td></tr>
+<tr id="son-of-a-gun" data-t="Son of a Gun" data-y="2014" data-n="165" data-m="108" data-p="0"><td><button type="button">Son of a Gun</button> <span class="y">2014</span></td><td>165</td><td>39 seconds</td><td class="owes">$41.25</td></tr>
+<tr id="wrath-of-man" data-t="Wrath of Man" data-y="2021" data-n="165" data-m="119" data-p="0"><td><button type="button">Wrath of Man</button> <span class="y">2021</span></td><td>165</td><td>43 seconds</td><td class="owes">$41.25</td></tr>
+<tr id="boogie-nights" data-t="Boogie Nights" data-y="1997" data-n="164" data-m="155" data-p="1"><td><button type="button">Boogie Nights</button> <span class="y">1997</span></td><td>164</td><td>57 seconds</td><td class="owes">$41.00</td></tr>
+<tr id="calm-with-horses" data-t="Calm with Horses" data-y="2019" data-n="164" data-m="100" data-p="0"><td><button type="button">Calm with Horses</button> <span class="y">2019</span></td><td>164</td><td>37 seconds</td><td class="owes">$41.00</td></tr>
+<tr id="in-the-loop" data-t="In the Loop" data-y="2009" data-n="164" data-m="106" data-p="0"><td><button type="button">In the Loop</button> <span class="y">2009</span></td><td>164</td><td>39 seconds</td><td class="owes">$41.00</td></tr>
+<tr id="magic-mike" data-t="Magic Mike" data-y="2012" data-n="164" data-m="110" data-p="1"><td><button type="button">Magic Mike</button> <span class="y">2012</span></td><td>164</td><td>40 seconds</td><td class="owes">$41.00</td></tr>
+<tr id="muck" data-t="Muck" data-y="2015" data-n="164" data-m="90" data-p="0"><td><button type="button">Muck</button> <span class="y">2015</span></td><td>164</td><td>33 seconds</td><td class="owes">$41.00</td></tr>
+<tr id="pitfall" data-t="Pitfall" data-y="2025" data-n="164" data-m="108" data-p="0"><td><button type="button">Pitfall</button> <span class="y">2025</span></td><td>164</td><td>40 seconds</td><td class="owes">$41.00</td></tr>
+<tr id="blood-in-blood-out" data-t="Blood In Blood Out" data-y="1993" data-n="163" data-m="190" data-p="0"><td><button type="button">Blood In Blood Out</button> <span class="y">1993</span></td><td>163</td><td>70 seconds</td><td class="owes">$40.75</td></tr>
+<tr id="hostel-part-iii" data-t="Hostel: Part III" data-y="2011" data-n="162" data-m="88" data-p="0"><td><button type="button">Hostel: Part III</button> <span class="y">2011</span></td><td>162</td><td>33 seconds</td><td class="owes">$40.50</td></tr>
+<tr id="lockdown" data-t="Lockdown" data-y="2000" data-n="162" data-m="105" data-p="0"><td><button type="button">Lockdown</button> <span class="y">2000</span></td><td>162</td><td>39 seconds</td><td class="owes">$40.50</td></tr>
+<tr id="5lbs-of-pressure" data-t="5lbs of Pressure" data-y="2024" data-n="161" data-m="111" data-p="0"><td><button type="button">5lbs of Pressure</button> <span class="y">2024</span></td><td>161</td><td>41 seconds</td><td class="owes">$40.25</td></tr>
+<tr id="blindspotting" data-t="Blindspotting" data-y="2018" data-n="161" data-m="95" data-p="0"><td><button type="button">Blindspotting</button> <span class="y">2018</span></td><td>161</td><td>35 seconds</td><td class="owes">$40.25</td></tr>
+<tr id="bosco" data-t="Bosco" data-y="2024" data-n="161" data-m="99" data-p="0"><td><button type="button">Bosco</button> <span class="y">2024</span></td><td>161</td><td>37 seconds</td><td class="owes">$40.25</td></tr>
+<tr id="dirty-grandpa" data-t="Dirty Grandpa" data-y="2016" data-n="161" data-m="102" data-p="0"><td><button type="button">Dirty Grandpa</button> <span class="y">2016</span></td><td>161</td><td>38 seconds</td><td class="owes">$40.25</td></tr>
+<tr id="pineapple-express" data-t="Pineapple Express" data-y="2008" data-n="161" data-m="112" data-p="1"><td><button type="button">Pineapple Express</button> <span class="y">2008</span></td><td>161</td><td>42 seconds</td><td class="owes">$40.25</td></tr>
+<tr id="trailer-park-boys-the-movie" data-t="Trailer Park Boys: The Movie" data-y="2006" data-n="161" data-m="95" data-p="0"><td><button type="button">Trailer Park Boys: The Movie</button> <span class="y">2006</span></td><td>161</td><td>35 seconds</td><td class="owes">$40.25</td></tr>
+<tr id="true-history-of-the-kelly-gang" data-t="True History of the Kelly Gang" data-y="2019" data-n="161" data-m="125" data-p="0"><td><button type="button">True History of the Kelly Gang</button> <span class="y">2019</span></td><td>161</td><td>47 seconds</td><td class="owes">$40.25</td></tr>
+<tr id="asphalt-city" data-t="Asphalt City" data-y="2024" data-n="160" data-m="125" data-p="0"><td><button type="button">Asphalt City</button> <span class="y">2024</span></td><td>160</td><td>47 seconds</td><td class="owes">$40.00</td></tr>
+<tr id="el-chicano" data-t="El Chicano" data-y="2018" data-n="160" data-m="108" data-p="0"><td><button type="button">El Chicano</button> <span class="y">2018</span></td><td>160</td><td>40 seconds</td><td class="owes">$40.00</td></tr>
+<tr id="oasis-dont-look-back-in-anger" data-t="Oasis: Don&#x27;t Look Back in Anger" data-y="2026" data-n="160" data-m="123" data-p="0"><td><button type="button">Oasis: Don&#x27;t Look Back in Anger</button> <span class="y">2026</span></td><td>160</td><td>46 seconds</td><td class="owes">$40.00</td></tr>
+<tr id="urban-justice" data-t="Urban Justice" data-y="2007" data-n="160" data-m="96" data-p="0"><td><button type="button">Urban Justice</button> <span class="y">2007</span></td><td>160</td><td>36 seconds</td><td class="owes">$40.00</td></tr>
+<tr id="platoon" data-t="Platoon" data-y="1986" data-n="159" data-m="120" data-p="1"><td><button type="button">Platoon</button> <span class="y">1986</span></td><td>159</td><td>45 seconds</td><td class="owes">$39.75</td></tr>
+<tr id="the-place-beyond-the-pines" data-t="The Place Beyond the Pines" data-y="2012" data-n="159" data-m="140" data-p="0"><td><button type="button">The Place Beyond the Pines</button> <span class="y">2012</span></td><td>159</td><td>53 seconds</td><td class="owes">$39.75</td></tr>
+<tr id="blue-collar" data-t="Blue Collar" data-y="1978" data-n="158" data-m="114" data-p="0"><td><button type="button">Blue Collar</button> <span class="y">1978</span></td><td>158</td><td>43 seconds</td><td class="owes">$39.50</td></tr>
+<tr id="spike-island" data-t="Spike Island" data-y="2012" data-n="158" data-m="105" data-p="0"><td><button type="button">Spike Island</button> <span class="y">2012</span></td><td>158</td><td>40 seconds</td><td class="owes">$39.50</td></tr>
+<tr id="the-wrecking-crew" data-t="The Wrecking Crew" data-y="2026" data-n="158" data-m="124" data-p="0"><td><button type="button">The Wrecking Crew</button> <span class="y">2026</span></td><td>158</td><td>47 seconds</td><td class="owes">$39.50</td></tr>
+<tr id="trespass-against-us" data-t="Trespass Against Us" data-y="2016" data-n="158" data-m="99" data-p="0"><td><button type="button">Trespass Against Us</button> <span class="y">2016</span></td><td>158</td><td>38 seconds</td><td class="owes">$39.50</td></tr>
+<tr id="colors" data-t="Colors" data-y="1988" data-n="157" data-m="120" data-p="0"><td><button type="button">Colors</button> <span class="y">1988</span></td><td>157</td><td>46 seconds</td><td class="owes">$39.25</td></tr>
+<tr id="dead-presidents" data-t="Dead Presidents" data-y="1995" data-n="157" data-m="119" data-p="0"><td><button type="button">Dead Presidents</button> <span class="y">1995</span></td><td>157</td><td>45 seconds</td><td class="owes">$39.25</td></tr>
+<tr id="london-boulevard" data-t="London Boulevard" data-y="2010" data-n="157" data-m="103" data-p="0"><td><button type="button">London Boulevard</button> <span class="y">2010</span></td><td>157</td><td>39 seconds</td><td class="owes">$39.25</td></tr>
+<tr id="the-night-before" data-t="The Night Before" data-y="2015" data-n="157" data-m="101" data-p="0"><td><button type="button">The Night Before</button> <span class="y">2015</span></td><td>157</td><td>39 seconds</td><td class="owes">$39.25</td></tr>
+<tr id="blue-iguana" data-t="Blue Iguana" data-y="2018" data-n="156" data-m="100" data-p="0"><td><button type="button">Blue Iguana</button> <span class="y">2018</span></td><td>156</td><td>38 seconds</td><td class="owes">$39.00</td></tr>
+<tr id="kidulthood" data-t="Kidulthood" data-y="2006" data-n="156" data-m="92" data-p="0"><td><button type="button">Kidulthood</button> <span class="y">2006</span></td><td>156</td><td>35 seconds</td><td class="owes">$39.00</td></tr>
+<tr id="fist-fight" data-t="Fist Fight" data-y="2017" data-n="155" data-m="91" data-p="0"><td><button type="button">Fist Fight</button> <span class="y">2017</span></td><td>155</td><td>35 seconds</td><td class="owes">$38.75</td></tr>
+<tr id="supercon" data-t="Supercon" data-y="2018" data-n="155" data-m="100" data-p="0"><td><button type="button">Supercon</button> <span class="y">2018</span></td><td>155</td><td>39 seconds</td><td class="owes">$38.75</td></tr>
+<tr id="good-will-hunting" data-t="Good Will Hunting" data-y="1997" data-n="154" data-m="126" data-p="1"><td><button type="button">Good Will Hunting</button> <span class="y">1997</span></td><td>154</td><td>49 seconds</td><td class="owes">$38.50</td></tr>
+<tr id="the-blair-witch-project" data-t="The Blair Witch Project" data-y="1999" data-n="154" data-m="81" data-p="1"><td><button type="button">The Blair Witch Project</button> <span class="y">1999</span></td><td>154</td><td>32 seconds</td><td class="owes">$38.50</td></tr>
+<tr id="vanish" data-t="Vanish" data-y="2015" data-n="154" data-m="80" data-p="0"><td><button type="button">Vanish</button> <span class="y">2015</span></td><td>154</td><td>31 seconds</td><td class="owes">$38.50</td></tr>
+<tr id="bad-boys-ii" data-t="Bad Boys II" data-y="2003" data-n="153" data-m="147" data-p="1"><td><button type="button">Bad Boys II</button> <span class="y">2003</span></td><td>153</td><td>58 seconds</td><td class="owes">$38.25</td></tr>
+<tr id="dead-fish" data-t="Dead Fish" data-y="2005" data-n="153" data-m="98" data-p="0"><td><button type="button">Dead Fish</button> <span class="y">2005</span></td><td>153</td><td>38 seconds</td><td class="owes">$38.25</td></tr>
+<tr id="pain-and-gain" data-t="Pain &amp; Gain" data-y="2013" data-n="153" data-m="129" data-p="0"><td><button type="button">Pain &amp; Gain</button> <span class="y">2013</span></td><td>153</td><td>51 seconds</td><td class="owes">$38.25</td></tr>
+<tr id="streets-of-blood" data-t="Streets of Blood" data-y="2009" data-n="153" data-m="95" data-p="0"><td><button type="button">Streets of Blood</button> <span class="y">2009</span></td><td>153</td><td>37 seconds</td><td class="owes">$38.25</td></tr>
+<tr id="the-fighter" data-t="The Fighter" data-y="2010" data-n="153" data-m="116" data-p="1"><td><button type="button">The Fighter</button> <span class="y">2010</span></td><td>153</td><td>45 seconds</td><td class="owes">$38.25</td></tr>
+<tr id="the-price-we-pay" data-t="The Price We Pay" data-y="2022" data-n="153" data-m="85" data-p="0"><td><button type="button">The Price We Pay</button> <span class="y">2022</span></td><td>153</td><td>33 seconds</td><td class="owes">$38.25</td></tr>
+<tr id="war-on-everyone" data-t="War on Everyone" data-y="2016" data-n="153" data-m="98" data-p="0"><td><button type="button">War on Everyone</button> <span class="y">2016</span></td><td>153</td><td>38 seconds</td><td class="owes">$38.25</td></tr>
+<tr id="game-over-man" data-t="Game Over, Man!" data-y="2018" data-n="152" data-m="101" data-p="0"><td><button type="button">Game Over, Man!</button> <span class="y">2018</span></td><td>152</td><td>40 seconds</td><td class="owes">$38.00</td></tr>
+<tr id="heist" data-t="Heist" data-y="2015" data-n="152" data-m="93" data-p="0"><td><button type="button">Heist</button> <span class="y">2015</span></td><td>152</td><td>37 seconds</td><td class="owes">$38.00</td></tr>
+<tr id="resident-evil" data-t="Resident Evil" data-y="2026" data-n="152" data-m="94" data-p="0"><td><button type="button">Resident Evil</button> <span class="y">2026</span></td><td>152</td><td>37 seconds</td><td class="owes">$38.00</td></tr>
+<tr id="ash-wednesday" data-t="Ash Wednesday" data-y="2002" data-n="151" data-m="99" data-p="0"><td><button type="button">Ash Wednesday</button> <span class="y">2002</span></td><td>151</td><td>39 seconds</td><td class="owes">$37.75</td></tr>
+<tr id="filth" data-t="Filth" data-y="2013" data-n="151" data-m="97" data-p="0"><td><button type="button">Filth</button> <span class="y">2013</span></td><td>151</td><td>39 seconds</td><td class="owes">$37.75</td></tr>
+<tr id="funny-people" data-t="Funny People" data-y="2009" data-n="151" data-m="146" data-p="1"><td><button type="button">Funny People</button> <span class="y">2009</span></td><td>151</td><td>58 seconds</td><td class="owes">$37.75</td></tr>
+<tr id="intermission" data-t="Intermission" data-y="2003" data-n="151" data-m="102" data-p="0"><td><button type="button">Intermission</button> <span class="y">2003</span></td><td>151</td><td>41 seconds</td><td class="owes">$37.75</td></tr>
+<tr id="lights-out" data-t="Lights Out" data-y="2024" data-n="151" data-m="90" data-p="0"><td><button type="button">Lights Out</button> <span class="y">2024</span></td><td>151</td><td>36 seconds</td><td class="owes">$37.75</td></tr>
+<tr id="smokin-stogies" data-t="Smokin&#x27; Stogies" data-y="2001" data-n="151" data-m="98" data-p="0"><td><button type="button">Smokin&#x27; Stogies</button> <span class="y">2001</span></td><td>151</td><td>39 seconds</td><td class="owes">$37.75</td></tr>
+<tr id="soul-men" data-t="Soul Men" data-y="2008" data-n="151" data-m="100" data-p="0"><td><button type="button">Soul Men</button> <span class="y">2008</span></td><td>151</td><td>40 seconds</td><td class="owes">$37.75</td></tr>
+<tr id="tony" data-t="Tony" data-y="2026" data-n="151" data-m="106" data-p="0"><td><button type="button">Tony</button> <span class="y">2026</span></td><td>151</td><td>42 seconds</td><td class="owes">$37.75</td></tr>
+<tr id="all-day-and-a-night" data-t="All Day and a Night" data-y="2020" data-n="150" data-m="121" data-p="0"><td><button type="button">All Day and a Night</button> <span class="y">2020</span></td><td>150</td><td>48 seconds</td><td class="owes">$37.50</td></tr>
+<tr id="catch-44" data-t="Catch .44" data-y="2011" data-n="150" data-m="94" data-p="0"><td><button type="button">Catch .44</button> <span class="y">2011</span></td><td>150</td><td>38 seconds</td><td class="owes">$37.50</td></tr>
+<tr id="chopper" data-t="Chopper" data-y="2000" data-n="150" data-m="94" data-p="0"><td><button type="button">Chopper</button> <span class="y">2000</span></td><td>150</td><td>38 seconds</td><td class="owes">$37.50</td></tr>
+<tr id="clerks-iii" data-t="Clerks III" data-y="2022" data-n="150" data-m="115" data-p="0"><td><button type="button">Clerks III</button> <span class="y">2022</span></td><td>150</td><td>46 seconds</td><td class="owes">$37.50</td></tr>
+<tr id="green-street-2-stand-your-ground" data-t="Green Street 2: Stand Your Ground" data-y="2009" data-n="150" data-m="94" data-p="0"><td><button type="button">Green Street 2: Stand Your Ground</button> <span class="y">2009</span></td><td>150</td><td>38 seconds</td><td class="owes">$37.50</td></tr>
+<tr id="mike-and-nick-and-nick-and-alice" data-t="Mike &amp; Nick &amp; Nick &amp; Alice" data-y="2026" data-n="150" data-m="107" data-p="0"><td><button type="button">Mike &amp; Nick &amp; Nick &amp; Alice</button> <span class="y">2026</span></td><td>150</td><td>43 seconds</td><td class="owes">$37.50</td></tr>
+<tr id="vacation-friends-2" data-t="Vacation Friends 2" data-y="2023" data-n="150" data-m="106" data-p="0"><td><button type="button">Vacation Friends 2</button> <span class="y">2023</span></td><td>150</td><td>42 seconds</td><td class="owes">$37.50</td></tr>
+</tbody></table></div>
+<p class="fine">The counts and lengths are from <a class="link" href="https://en.wikipedia.org/wiki/List_of_films_that_most_frequently_use_the_word_fuck">Wikipedia’s list</a> (<a class="link" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), January 1, 2027. The dollars are ours.</p></section>
+
+<section id="pg"><h2>And the other end?</h2>
+<p>A PG-13 movie usually gets one F-word. With two or more it’s normally rated R, unless the board votes for an exception. <a class="link" href="/guides/how-many-f-words-pg-13/">How that rule works</a>.</p></section>
+
+<section id="gone"><h2>Good movie, expensive jar?</h2>
+<p>If you own the movie and it’s a file on your Mac, <a class="link" href="/">CleanCut for Mac</a> listens to it and mutes just the words on your list. The rest of the movie stays, and so does your original. <a class="link" href="/guides/mute-swearing-in-movies-mac/">The free ways are here, too</a>.</p>
+<div class="card contact"><div><p class="addr">CleanCut for Mac</p><p>Hear a before and after, and try it on 3 videos, no card needed.</p></div><a class="btn btn-primary btn-lg" href="/#get">Try 3 videos free</a></div></section>
+
+<section id="qa"><h2>Questions</h2>
+<p><b>How many F-words are in The Wolf of Wall Street?</b><br>569, about one every 19 seconds. At a quarter each, that’s $142.25. That’s Vulture’s count. Slate came to 544, so take any of these numbers as “about”.</p><p><b>How many F-words are in Good Will Hunting?</b><br>154, about one every 49 seconds. At a quarter each, that’s $38.50.</p><p><b>How many F-words are in The Big Lebowski?</b><br>281, about one every 25 seconds. At a quarter each, that’s $70.25.</p><p><b>How many F-words are in Pulp Fiction?</b><br>265, about one every 35 seconds. At a quarter each, that’s $66.25.</p><p><b>How many F-words are in Scarface?</b><br>207, about one every 49 seconds. At a quarter each, that’s $51.75. That’s place 141 on this list.</p><p><b>How many F-words are in Superbad?</b><br>200, about one every 35 seconds. At a quarter each, that’s $50.00.</p><p><b>Where do the numbers come from?</b><br>From Wikipedia’s list of movies with at least 150 F-words, as it stood on January 1, 2027. Different people count differently, so take each number as “about”.</p><p><b>Does my subtitle file get uploaded?</b><br>No. Your browser counts on your own computer or phone, and nothing leaves it.</p></section>
+<section id="others"><h2>More</h2><ul class="jump"><li><a href="/swear-word-counter/">Every swear word in a movie, and when it comes</a></li><li><a href="/guides/how-many-f-words-pg-13/">How many swear words can a PG-13 movie have?</a></li><li><a href="/guides/frankenstein-1931-line-under-thunder/">The line they hid under thunder</a></li><li><a href="/guides/vidangel-clearplay-movies-you-own/">Do VidAngel or ClearPlay work with movies you own?</a></li></ul></section>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut <small>by Built Useful</small></a>
+    <ul>
+      <li><a href="/guides/">Guides</a></li>
+      <li><a href="/support.html">Support</a></li>
+      <li><a href="/privacy.html">Privacy</a></li>
+      <li><a href="/terms.html">Terms</a></li>
+      <li><a href="/press.html">Press</a></li>
+      <li><a data-href="email" data-subject="CleanCut" href="mailto:support@builtuseful.com?subject=CleanCut">Email us</a></li>
+    </ul>
+    <p class="right">© 2027 Built Useful</p>
+  </div>
+</footer>
+</body>
+</html>
