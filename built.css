@@ -1,0 +1,86 @@
+/* What the front page and the Notes pages add to cleancut.css. The look is the
+   same; only the accent changes: the maker's own on the front page, the Notes
+   app's green on its pages (from the app's src/styles.css). */
+:root[data-of="built"] { --accent: #F3F5F7; --accent-end: #D9DEE5; --on-accent: #0B0C0F; --tint-accent: #1B1E25; --glow: rgba(91, 140, 255, .15); --glow2: rgba(69, 212, 157, .10); }
+:root[data-of="notes"] { --accent: #5EEAD4; --accent-end: #3FCDB7; --on-accent: #062B28; --tint-accent: #10302D; --glow: rgba(94, 234, 212, .15); --glow2: rgba(138, 180, 248, .09); }
+@media (prefers-color-scheme: light) {
+  :root[data-of="built"]:not([data-theme="dark"]) { --accent: #121417; --accent-end: #23262B; --on-accent: #FFFFFF; --tint-accent: #EFEFEA; --glow: rgba(91, 140, 255, .12); --glow2: rgba(69, 212, 157, .10); }
+  :root[data-of="notes"]:not([data-theme="dark"]) { --accent: #115E59; --accent-end: #0D4C48; --on-accent: #FFFFFF; --tint-accent: #DDEFEC; --glow: rgba(17, 94, 89, .12); --glow2: rgba(25, 103, 210, .06); }
+}
+:root[data-of="built"][data-theme="light"] { --accent: #121417; --accent-end: #23262B; --on-accent: #FFFFFF; --tint-accent: #EFEFEA; --glow: rgba(91, 140, 255, .12); --glow2: rgba(69, 212, 157, .10); }
+:root[data-of="notes"][data-theme="light"] { --accent: #115E59; --accent-end: #0D4C48; --on-accent: #FFFFFF; --tint-accent: #DDEFEC; --glow: rgba(17, 94, 89, .12); --glow2: rgba(25, 103, 210, .06); }
+
+.mark img { display: block; width: 28px; height: 28px; border-radius: 8px; }
+.mark.pic { background: none; }
+
+/* The front page */
+.front { position: relative; padding: 84px 0 24px; text-align: center; }
+.front::before { content: ""; position: absolute; inset: -160px 12% auto; height: 640px; pointer-events: none; background: radial-gradient(closest-side, var(--glow), transparent 70%), radial-gradient(closest-side at 72% 64%, var(--glow2), transparent 70%); }
+.front .wrap { position: relative; }
+.front h1 { max-width: 17ch; margin-inline: auto; }
+.front .sub { max-width: 54ch; margin: 0 auto; }
+.apps { padding: 44px 0 0; }
+.apps .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.appcard { display: flex; flex-direction: column; border: 1px solid var(--stroke); border-radius: 24px; background: var(--surface); box-shadow: var(--shadow); overflow: hidden; min-width: 0; }
+.appcard .pic { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--stroke); background: var(--band); }
+.appcard .pic img, .appcard .pic video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.appcard .in { display: flex; flex-direction: column; flex: 1; padding: 28px 30px 30px; }
+.appcard .who { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+.appcard .who .mark { width: 40px; height: 40px; border-radius: 11px; }
+.appcard .who .mark .i { width: 22px; height: 22px; }
+.appcard .who .mark img { width: 40px; height: 40px; border-radius: 11px; }
+.appcard .who b { display: block; color: var(--text); font-size: 17px; letter-spacing: -.01em; }
+.appcard h2 { font-size: 30px; margin-bottom: 12px; }
+.appcard .in > p:not(.who) { margin: 0 0 18px; color: var(--secondary); font-size: 16.5px; line-height: 1.55; }
+.appcard .points { margin-bottom: 26px; }
+.appcard .ctas { margin: auto 0 14px; }
+.appcard .in > .fine { margin: 0; font-size: 14px; color: var(--muted); }
+/* The smaller one below the two. */
+.also { grid-column: 1 / -1; display: flex; align-items: center; gap: 18px; padding: 20px 24px; border: 1px solid var(--stroke); border-radius: 20px; background: var(--surface); color: var(--secondary); font-size: 16px; }
+.also:hover { border-color: var(--control); }
+.also img { width: 56px; height: 56px; border-radius: 14px; flex: none; }
+.also b { display: block; color: var(--text); font-size: 17px; }
+.also .link { margin-left: auto; white-space: nowrap; }
+@media (max-width: 640px) { .also { flex-wrap: wrap; } .also span:not(.link) { flex: 1 1 200px; } .also .link { margin-left: 74px; } }
+/* CleanCut's card keeps CleanCut's color. */
+.appcard.cc { --accent: #C6F35E; --accent-end: #A9E640; --on-accent: #0B0C0F; --tint-accent: #1B2211; }
+.appcard.nt { --accent: #5EEAD4; --accent-end: #3FCDB7; --on-accent: #062B28; --tint-accent: #10302D; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .appcard.cc { --accent: #0B7259; --accent-end: #09634D; --on-accent: #FFFFFF; --tint-accent: #E5F2EE; }
+  :root:not([data-theme="dark"]) .appcard.nt { --accent: #115E59; --accent-end: #0D4C48; --on-accent: #FFFFFF; --tint-accent: #DDEFEC; }
+}
+:root[data-theme="light"] .appcard.cc { --accent: #0B7259; --accent-end: #09634D; --on-accent: #FFFFFF; --tint-accent: #E5F2EE; }
+:root[data-theme="light"] .appcard.nt { --accent: #115E59; --accent-end: #0D4C48; --on-accent: #FFFFFF; --tint-accent: #DDEFEC; }
+.free { padding: 104px 0 0; }
+.free .tile h3 { font-size: 16px; }
+@media (min-width: 1000px) { .free .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.maker { padding: 104px 0 112px; text-align: center; }
+.maker h2 { font-size: 32px; }
+.maker p { max-width: 60ch; margin: 0 auto 14px; color: var(--secondary); font-size: 18px; line-height: 1.6; }
+
+/* The Notes page */
+.phones { display: flex; justify-content: center; gap: 22px; }
+.phone { flex: 0 1 270px; margin: 0; min-width: 0; }
+.phone figcaption { text-align: center; margin: 0 0 10px; font-size: 14px; font-weight: 650; color: var(--secondary); }
+.phone .glass { border: 7px solid #05070A; outline: 1px solid var(--stroke); border-radius: 38px; overflow: hidden; background: #202124; box-shadow: var(--shadow); }
+.phone img, .phone video { display: block; width: 100%; height: auto; }
+.film { border: 1px solid var(--stroke); border-radius: 18px; overflow: hidden; background: #0B0C0F; box-shadow: var(--shadow); }
+.film video { display: block; width: 100%; height: auto; }
+.reads { max-width: 980px; margin: 0 auto; }
+.honest { padding: 112px 0 0; }
+.honest .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 980px; margin: 0 auto; }
+.honest .card { box-shadow: none; }
+.honest .points .no .i { color: var(--muted); }
+.ask3 { list-style: none; counter-reset: s; margin: 0 auto 30px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; text-align: left; }
+.ask3 li { counter-increment: s; font-size: 14.5px; color: var(--secondary); }
+.ask3 li::before { content: counter(s); display: grid; place-items: center; width: 28px; height: 28px; margin-bottom: 8px; border-radius: 9px; background: var(--tint-accent); color: var(--accent); font-weight: 700; }
+.ask3 b { display: block; color: var(--text); font-size: 15.5px; }
+@media (max-width: 900px) { .apps .wrap, .honest .two { grid-template-columns: minmax(0, 1fr); } .front { padding-top: 56px; } }
+@media (max-width: 640px) { .appcard .in { padding: 22px 20px 24px; } .appcard h2 { font-size: 26px; } .phones { gap: 12px; } .phone .glass { border-width: 5px; border-radius: 26px; } .ask3 { grid-template-columns: minmax(0, 1fr); } .free, .maker, .honest { padding-top: 76px; } }
+/* On a phone the top bar holds the name, one button and the menu. */
+@media (max-width: 640px) { .top .brand small { display: none; } }
+[data-of="built"] .top .menu { margin-left: auto; }
+.offer .ask3 { margin-top: 34px; }
+.card.go { display: grid; gap: 4px; color: var(--secondary); }
+.card.go b { color: var(--text); font-size: 17px; }
+.card.go:hover { border-color: var(--control); }

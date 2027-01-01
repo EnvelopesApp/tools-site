@@ -11,7 +11,9 @@ how it goes live: `docs/CLEANCUT_SITE.md`.
 
 ## Pages
 
-- `index.html`: the CleanCut home page
+- `index.html`: the front page of Built Useful, with all apps (since 2027-01-01)
+- `cleancut/index.html`: CleanCut's home page (it was `index.html` until then)
+- `notes/`: Notes by Built Useful, with its guides
 - `support.html`, `privacy.html`, `terms.html`: help, privacy, license and refunds
 - `thanks.html`: after buying
 - `404.html`: any address that isn't there

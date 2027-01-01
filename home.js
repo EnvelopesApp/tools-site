@@ -2,7 +2,7 @@
    nothing is missing without this. */
 (() => {
   const $ = (id) => document.getElementById(id);
-  const icon = (name) => `<svg class="i" aria-hidden="true"><use href="assets/icons.svg#${name}"/></svg>`;
+  const icon = (name) => `<svg class="i" aria-hidden="true"><use href="/assets/icons.svg#${name}"/></svg>`;
 
   // Mute the swearing: fourteen seconds of a movie, cleaned by CleanCut
   // four ways (both words muted, either one, neither), and a list like the app's.
@@ -31,7 +31,7 @@
     const muted = { 1: true, 2: true };
     const files = { "true,true": "muted-both", "true,false": "muted-first", "false,true": "muted-second", "false,false": "original" };
     let until = 0; // hearing one moment: where it ends, and what to go back to
-    const file = () => `assets/demo/${files[[muted[1], muted[2]]]}.mp4`;
+    const file = () => `/assets/demo/${files[[muted[1], muted[2]]]}.mp4`;
     const caption = () => {
       const now = video.currentTime;
       const line = lines.find((l) => now >= l.from && now < l.to) || (video.currentTime < 0.1 ? lines[0] : null);
@@ -99,7 +99,7 @@
       } else if (b.dataset.hear) {
         const n = Number(b.dataset.hear);
         until = lines.find((l) => l.word === n).to + 0.2;
-        load("assets/demo/original.mp4", before(n), true);
+        load("/assets/demo/original.mp4", before(n), true);
       }
     });
     show();

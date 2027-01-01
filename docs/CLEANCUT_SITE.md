@@ -7,7 +7,9 @@ How builtuseful.com is put together since it became CleanCut's own site
 
 | Page | What it is |
 | --- | --- |
-| `index.html` | The home page: each feature with a small demo, Try a mix, Q&A, Get CleanCut |
+| `index.html` | Since 2027-01-01 the front page of Built Useful, with CleanCut, Notes and Envelopes. Its first script sends the old links to a part of CleanCut's page (`/#get`, `/#qa`, `/?sent`) on to `/cleancut/` |
+| `cleancut/index.html` | CleanCut's home page, word for word what `index.html` was: each feature with a small demo, Try a mix, Q&A, Get CleanCut. New links to CleanCut go to `/cleancut/`, and to buying it `/cleancut/#get` |
+| `notes/` | Notes by Built Useful: its page, and one folder for each guide. `built.css` has what these pages and the front page add to `cleancut.css`. The films and pictures (`assets/notes/`) come from `marketing/video/` in the Note and Calendar Build folder: the real app, with made-up people |
 | `support.html` | Install, key, moving a license, refunds, a word that slipped through, folders and drives, update, uninstall, older versions |
 | `privacy.html` | What the app sends, what stays on the Mac, what the site counts |
 | `terms.html` | License, refunds, no warranty, the FFmpeg notice (`#ffmpeg`), who runs it |
@@ -15,7 +17,7 @@ How builtuseful.com is put together since it became CleanCut's own site
 | `press.html` | Facts, pictures and the demo video, for whoever writes about it. Its files are in `assets/press/` (the video is made by `marketing/video/make.sh` in Auto Download) |
 | `thanks.html` | After buying. Not in the sitemap, marked noindex |
 | `404.html` | Its links start with `/`, because it is shown at any address |
-| `cleancut.html` | The old address. Forwards to `/`, keeping what follows `?` and `#` |
+| `cleancut.html` | The old address. Forwards to `/cleancut/`, keeping what follows `?` and `#` |
 | `envelopes.html` | The Envelopes page, at its old address. Off the menus |
 | `polishkey.html`, `snaptask.html`, `about.html`, `apps.html` | Still at their addresses. Off the menus and out of the sitemap |
 

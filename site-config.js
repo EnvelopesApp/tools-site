@@ -24,7 +24,7 @@ window.CLEANCUT = {
   olderWindows: "https://github.com/EnvelopesApp/cleancut-updates/releases/download/windows-v1.0.44/CleanCut-Windows-Setup-1.0.44.exe",
 
   email: "support@builtuseful.com",
-  site: "https://builtuseful.com/",
+  site: "https://builtuseful.com/cleancut/",
 
   /* The visit counter: which page, from which site, phone or computer.
      No cookie and no ID. It only counts on these addresses, so previews and

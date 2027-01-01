@@ -66,7 +66,7 @@
   all("[data-send]").forEach((el) => el.addEventListener("click", (e) => {
     if (!navigator.share) return;
     e.preventDefault();
-    navigator.share({ title: el.dataset.title || "CleanCut for Mac", url: `${el.dataset.send || cfg.site || "https://builtuseful.com/"}?sent` }).catch(() => {});
+    navigator.share({ title: el.dataset.title || "CleanCut for Mac", url: `${el.dataset.send || cfg.site || "https://builtuseful.com/cleancut/"}?sent` }).catch(() => {});
   }));
 
   // A Copy button above each command, where copying works.
