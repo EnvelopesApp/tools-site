@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bleep a Word Out of a Video, Free (Censor Beep Maker)</title>
+  <meta name="description" content="Hold a button while the word is said, and a beep covers it. Save the video without a watermark. Free, in your browser, nothing is uploaded. Or save only the beep.">
+  <link rel="canonical" href="https://builtuseful.com/bleep/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CleanCut for Mac">
+  <meta property="og:title" content="Bleep a Word Out of a Video, Free (Censor Beep Maker)">
+  <meta property="og:description" content="Hold a button while the word is said, and a beep covers it. Save the video without a watermark. Free, in your browser, nothing is uploaded. Or save only the beep.">
+  <meta property="og:url" content="https://builtuseful.com/bleep/">
+  <meta property="og:image" content="https://builtuseful.com/assets/share/bleep.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bleep a Word Out of a Video, Free (Censor Beep Maker)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B0C0F" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F6F6F3" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("look");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/cleancut.css">
+  <script src="/site-config.js" defer></script>
+  <script src="/cleancut.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Bleep a word out of a video", "url": "https://builtuseful.com/bleep/", "description": "Hold a button while the word is said, and a beep covers it. Save the video without a watermark. Free, in your browser, nothing is uploaded. Or save only the beep.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any, in the browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I bleep a word out of a video for free?", "acceptedAnswer": {"@type": "Answer", "text": "Open the video on this page, press Play, and hold the big button while the word is said. Then save. You get a new video with a beep over the word, and your own file isn’t touched."}}, {"@type": "Question", "name": "Is my video uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your browser does all of it on your own computer or phone. There’s no account and no watermark."}}, {"@type": "Question", "name": "Does the picture get worse?", "acceptedAnswer": {"@type": "Answer", "text": "No. The picture is copied as it is, and only the sound is written anew."}}, {"@type": "Question", "name": "What is the censor beep sound?", "acceptedAnswer": {"@type": "Answer", "text": "A plain 1,000 Hz tone, the same pitch TV stations use as a test tone. You can make one of any length on this page and save it as a WAV file."}}, {"@type": "Question", "name": "Which videos work?", "acceptedAnswer": {"@type": "Answer", "text": "MP4, MOV, WebM and MKV up to 1.5 GB, and sound files like MP3, M4A and WAV. It needs a current Chrome, Edge or Safari. Sound in DTS or AC3, as in many movie files, usually can’t be read by a browser."}}, {"@type": "Question", "name": "Can I use the beep in my own videos?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, anywhere, also in videos you earn money with. The sounds are made by this page from nothing, and you don’t have to name us."}}]}]}</script>
+<style>
+.drop { display: grid; justify-items: center; gap: 12px; text-align: center; padding: 38px 22px; border: 2px dashed var(--control); border-radius: 18px; background: var(--surface); }
+.drop.over { border-color: var(--accent); background: var(--tint-accent); }
+.drop p { margin: 0; color: var(--secondary); }
+.drop .say { color: var(--text); font-size: 19px; font-weight: 650; }
+.drop .fine { margin: 0; }
+.drop:has(#pick:focus-visible) .btn { outline: 3px solid var(--accent); outline-offset: 3px; }
+.drop .plain { background: none; border: 0; padding: 4px 0; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+#result { margin-top: 26px; display: grid; gap: 18px; }
+#result .card { margin: 0; }
+.sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.sum .n { font-size: 64px; line-height: 1; font-weight: 750; letter-spacing: -.03em; color: var(--text); font-variant-numeric: tabular-nums; }
+.sum .what { font-size: 18px; color: var(--secondary); }
+.named { margin: 0 0 6px; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+.line { position: relative; height: 34px; margin-top: 20px; border-radius: 8px; background: var(--recessed); border: 1px solid var(--stroke); overflow: hidden; }
+.line i { position: absolute; top: 5px; bottom: 5px; width: 3px; margin-left: -1px; border-radius: 2px; background: var(--accent); }
+.ends { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.kinds { list-style: none; margin: 16px 0 0; padding: 0; }
+.page .kinds li { margin: 0; border-top: 1px solid var(--stroke); }
+.kinds label { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 11px 2px; cursor: pointer; }
+.kinds input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+.kinds b { font-size: 15.5px; display: block; }
+.kinds small { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.kinds .n { font-variant-numeric: tabular-nums; color: var(--text); font-weight: 650; }
+.kinds .off b, .kinds .off .n { color: var(--muted); font-weight: 500; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.row .btn { padding: 10px 16px; font-size: 14.5px; }
+.every { max-height: 420px; overflow: auto; margin: 12px 0 0; padding: 0; list-style: none; }
+.page .every li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 12px; padding: 9px 2px; border-top: 1px solid var(--stroke); margin: 0; font-size: 14.5px; color: var(--secondary); }
+.every .t { color: var(--muted); font-variant-numeric: tabular-nums; }
+.every mark { background: var(--tint-accent); color: var(--accent); border-radius: 4px; padding: 0 3px; font-weight: 650; }
+.eps { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.eps td { padding: 9px 2px; border-top: 1px solid var(--stroke); overflow-wrap: anywhere; color: var(--secondary); }
+.eps td:last-child { text-align: right; font-variant-numeric: tabular-nums; color: var(--text); font-weight: 650; }
+.wrong { color: var(--warn); }
+.keep { display: inline-flex; align-items: center; gap: 12px; margin-top: 16px; padding-left: 2px; cursor: pointer; color: var(--secondary); }
+.keep input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+summary { cursor: pointer; color: var(--text); font-weight: 650; }
+@media (max-width: 720px) { .sum .n { font-size: 52px; } .drop { padding: 28px 16px; } }
+.b-small { padding: 14px 18px; } .b-small .say, .b-small .fine, .b-small #example, .b-small #early:empty { display: none; } .b-small .btn { padding: 10px 18px; font-size: 15px; background: none; border: 1px solid var(--control); color: var(--text); box-shadow: none; }
+.b-work { margin-top: 22px; display: grid; gap: 14px; scroll-margin-top: 84px; }
+.b-work video { display: block; width: 100%; max-height: 42vh; border-radius: 16px; background: #000; } .b-work video.b-none { display: none; }
+.b-tape { display: block; width: 100%; height: 104px; border: 1px solid var(--stroke); border-radius: 12px; background: var(--recessed); touch-action: pan-y; cursor: grab; }
+.b-whole { display: block; width: 100%; height: 28px; touch-action: none; cursor: pointer; }
+.b-keys { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; } .b-keys .b-clock { margin-left: auto; color: var(--secondary); font-variant-numeric: tabular-nums; }
+.b-keys .btn:not(.btn-lg) { padding: 9px 16px; }
+.b-kinds { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--stroke); border-radius: 10px; overflow: hidden; }
+.b-kinds button { padding: 9px 15px; border: 0; background: var(--recessed); color: var(--secondary); cursor: pointer; } .b-kinds [aria-pressed="true"] { background: var(--tint-accent); color: var(--accent); font-weight: 700; }
+.b-hold { width: 100%; min-height: 92px; border: 0; border-radius: 18px; background: var(--accent); color: var(--on-accent, #10130a); font-size: 24px; font-weight: 780; letter-spacing: -.01em; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.b-hold small { display: block; margin-top: 3px; font-size: 14.5px; font-weight: 550; opacity: .8; letter-spacing: 0; }
+.b-hold.on { transform: scale(.985); filter: brightness(.86); } .b-hold:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.b-list { list-style: none; margin: 0; padding: 0; } .page .b-list li { display: flex; align-items: center; gap: 12px; margin: 0; padding: 10px 2px; border-top: 1px solid var(--stroke); }
+.b-list small { color: var(--muted); } .b-list button { padding: 4px 0; border: 0; background: none; color: var(--text); font-variant-numeric: tabular-nums; cursor: pointer; text-decoration: underline; text-decoration-color: var(--control); text-underline-offset: 3px; } .b-list .b-off { margin-left: auto; color: var(--secondary); }
+.b-work progress { width: 100%; accent-color: var(--accent); } .page .b-work p { margin: 0; } .b-work .wrong { color: var(--warn); }
+.b-work .named { margin: 0; } .b-lone { max-width: 340px; min-height: 76px; }
+@media (max-width: 640px) { .b-work video { max-height: 40vh; } .b-keys .b-clock { order: -1; flex: 1 0 100%; } }
+@media (hover: none), (max-width: 640px) { .b-hold .b-hint { display: none; } }
+</style>
+  <script src="/bleep/bleep.js" type="module" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/#features">Features</a>
+      <a href="/#qa">Q&amp;A</a>
+      <a href="/support.html">Support</a>
+      <button class="look" type="button" data-icons="/assets/icons.svg" hidden><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg><span>Light look</span></button>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="/#get">Get CleanCut</a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<div class="page guide">
+  <div class="wrap">
+    <h1>Bleep a word out of a video</h1>
+    <p class="lead">Hold the button while it’s said. Let go when it’s over. Free, and your video never leaves your device.</p>
+    <div class="drop" id="drop">
+      <p class="say">Drop a video here</p>
+      <label class="btn btn-primary btn-lg" for="pick"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#film"/></svg>Choose a video</label>
+      <input class="sr" id="pick" type="file" accept="video/*,audio/*,.mkv,.mov,.mp4,.m4a,.webm">
+      <button class="plain" id="example" type="button">Try it with our clip</button>
+      <p id="early" role="status"></p>
+      <p class="fine">Nothing is uploaded. No account, no watermark.</p>
+      <noscript><p>This tool needs JavaScript.</p></noscript>
+    </div>
+
+    <div class="b-work" id="work" hidden>
+      <p class="named" id="name"></p>
+      <video id="video" playsinline preload="auto"></video>
+      <canvas class="b-tape" id="tape" aria-hidden="true"></canvas>
+      <canvas class="b-whole" id="whole" aria-hidden="true"></canvas>
+      <div class="b-keys"><button class="btn btn-ghost" id="play" type="button">Play</button><button class="btn btn-ghost" id="slow" type="button" aria-pressed="false">Slower</button>
+        <span class="b-kinds" id="kinds" role="group" aria-label="What is heard instead"><button type="button" data-kind="bleep" aria-pressed="true">Beep</button><button type="button" data-kind="mute" aria-pressed="false">Silence</button><button type="button" data-kind="duck" aria-pressed="false">Duck</button><button type="button" data-kind="horn" aria-pressed="false">Horn</button></span>
+        <span class="b-clock" id="clock">0:00</span></div>
+      <button class="b-hold" id="hold" type="button">Hold to bleep<small class="b-hint">or hold the B key</small></button>
+      <p class="fine" id="none">Press Play, then hold the button when the word comes.</p>
+      <ol class="b-list" id="bleeps" aria-label="Your bleeps"></ol>
+      <p class="fine">Not quite on the word? Pull the edges of a bleep in the picture of the sound.</p>
+      <div class="b-keys"><button class="btn btn-primary btn-lg" id="save" type="button" disabled><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#download"/></svg>Save the video</button><button class="btn btn-ghost" id="sound-only" type="button" hidden>Save only the sound</button></div>
+      <progress id="bar" max="1" value="0" hidden aria-label="Saving"></progress>
+      <p id="note" role="status"></p>
+      <div class="card" id="after" hidden><p><b>Know somebody who edits videos?</b> Send them this page: builtuseful.com/bleep</p></div>
+      <p class="fine">Our clip is from <a class="link" href="https://studio.blender.org/projects/sprite-fright/">Sprite Fright</a> by Blender Studio, <a class="link" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, shortened.</p>
+    </div>
+
+<section id="sound"><h2>Only need the beep?</h2>
+<p>Hold it as long as your word is, then save. You get a WAV file of exactly that length for any video editor.</p>
+<button class="b-hold b-lone" id="lone" type="button">Beep</button>
+<p><a class="link" id="lone-save" hidden>Save</a></p>
+<p class="fine">Use it anywhere, no credit needed. Pick Duck or Horn above first if you’d rather have that one.</p></section>
+
+<section id="how"><h2>How to do it well</h2>
+<ul>
+<li><b>Cover the vowel.</b> Leave the first sound of the word and everyone still knows it. Cover it all if kids are listening.</li>
+<li><b>A name or an address?</b> Use Silence or the beep over the whole thing, and check the picture for it, too.</li>
+<li><b>Fast talker?</b> Press Slower first.</li>
+<li><b>Subtitles?</b> A beep doesn’t change them. <a class="link" href="/clean-subtitles/">This page stars the words out</a> of an .srt file.</li>
+</ul></section>
+
+<section id="whole-movie"><h2>A whole movie?</h2>
+<p>Two hours of holding a button is no fun. If you own the movie and it’s a file on your Mac, <a class="link" href="/">CleanCut for Mac</a> listens to all of it and mutes just the words on your list, by itself. Your original stays.</p>
+<div class="card contact"><div><p class="addr">CleanCut for Mac</p><p>Hear a before and after, and try it on 3 videos, no card needed.</p></div><a class="btn btn-primary btn-lg" href="/#get">Try 3 videos free</a></div></section>
+
+<section id="qa"><h2>Questions</h2>
+<p><b>How do I bleep a word out of a video for free?</b><br>Open the video on this page, press Play, and hold the big button while the word is said. Then save. You get a new video with a beep over the word, and your own file isn’t touched.</p><p><b>Is my video uploaded?</b><br>No. Your browser does all of it on your own computer or phone. There’s no account and no watermark.</p><p><b>Does the picture get worse?</b><br>No. The picture is copied as it is, and only the sound is written anew.</p><p><b>What is the censor beep sound?</b><br>A plain 1,000 Hz tone, the same pitch TV stations use as a test tone. You can make one of any length on this page and save it as a WAV file.</p><p><b>Which videos work?</b><br>MP4, MOV, WebM and MKV up to 1.5 GB, and sound files like MP3, M4A and WAV. It needs a current Chrome, Edge or Safari. Sound in DTS or AC3, as in many movie files, usually can’t be read by a browser.</p><p><b>Can I use the beep in my own videos?</b><br>Yes, anywhere, also in videos you earn money with. The sounds are made by this page from nothing, and you don’t have to name us.</p></section>
+<p class="fine">Reading and writing the files: <a class="link" href="https://github.com/Vanilagy/mediabunny">Mediabunny</a> (<a class="link" href="/bleep/LICENSE.txt">MPL 2.0</a>), thank you.</p>
+<section id="others"><h2>More</h2><ul class="jump"><li><a href="/guides/mute-swearing-in-movies-mac/">How to mute the swearing in a whole movie</a></li><li><a href="/clean-subtitles/">Take the swear words out of a subtitle file</a></li><li><a href="/swear-jar/">The Movie Swear Jar: which movie owes more?</a></li><li><a href="/swear-word-counter/">Every swear word in a movie, and when it comes</a></li><li><a href="/movie-file-check/">Will this movie play on my TV?</a></li></ul></section>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut <small>by Built Useful</small></a>
+    <ul>
+      <li><a href="/guides/">Guides</a></li>
+      <li><a href="/support.html">Support</a></li>
+      <li><a href="/privacy.html">Privacy</a></li>
+      <li><a href="/terms.html">Terms</a></li>
+      <li><a href="/press.html">Press</a></li>
+      <li><a data-href="email" data-subject="CleanCut" href="mailto:support@builtuseful.com?subject=CleanCut">Email us</a></li>
+    </ul>
+    <p class="right">© 2027 Built Useful</p>
+  </div>
+</footer>
+</body>
+</html>
