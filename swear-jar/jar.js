@@ -116,6 +116,9 @@
   const game = $("game"), ROUNDS = 5;
   const pool = movies.filter((m) => m.play);
   const today = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+  // January 1, 2027 was number 1.
+  const number = () => { const d = new Date(); return Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(2026, 11, 31)) / 864e5); };
+  const kept = () => { try { return JSON.parse(localStorage.getItem("jar")) || {}; } catch { return {}; } };
   const random = (seed) => () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   /* Five pairs, no movie twice, never too close to call and never too easy. */
   function pairs(seed) {
@@ -138,7 +141,7 @@
     got = [];
     round();
   }
-  const dots = () => el("span", { class: "j-dots", role: "img", "aria-label": `Round ${Math.min(at + 1, ROUNDS)} of ${ROUNDS}, ${got.filter(Boolean).length} right so far` },
+  const dots = () => el("span", { class: "j-dots", role: "img", "aria-label": got.length === set.length ? `${got.filter(Boolean).length} of ${set.length} right` : `Round ${Math.min(at + 1, ROUNDS)} of ${ROUNDS}, ${got.filter(Boolean).length} right so far` },
     ...set.map((_, i) => el("i", { class: i < got.length ? (got[i] ? "yes" : "no") : i === at ? "now" : "" })));
   function round(moved) {
     const [a, b] = set[at];
@@ -164,19 +167,22 @@
     next.focus({ preventScroll: true });
   }
   const says = ["Somebody watches nice movies.", "A very clean record.", "Could go either way.", "Not bad.", "You’ve heard a few things.", "You should be paying into the jar."];
-  function finish() {
-    const good = got.filter(Boolean).length;
-    try { if (daily) localStorage.setItem("jar", JSON.stringify({ day: today(), got })); } catch {}
-    const day = new Date().toLocaleDateString("en-US", { month: "long", day: "numeric" });
-    const text = `Movie Swear Jar${daily ? `, ${day}` : ""}: ${good} of ${set.length}\n${got.map((g) => (g ? "🪙" : "🤬")).join("")}\nWhich movie owes more?`;
+  function finish(again) {
+    const good = got.filter(Boolean).length, n = number();
+    if (daily && !again) {
+      const was = kept();
+      try { localStorage.setItem("jar", JSON.stringify({ n, got, row: was.n === n - 1 ? (was.row || 1) + 1 : 1 })); } catch {}
+    }
+    const row = daily ? kept().row || 1 : 1;
+    const text = `Movie Swear Jar${daily ? ` #${n}` : ""}: ${good}/${set.length}\n${got.map((g) => (g ? "🪙" : "🤬")).join("")}`;
     game.replaceChildren(
       el("div", { class: "j-top" }, el("h2", { id: "ask", tabindex: "-1", text: `${good} of ${set.length} right` }), dots()),
       el("p", { class: "j-says", text: says[Math.round((good / set.length) * 5)] }),
       el("div", { class: "row j-row" }, sender("Send it to a friend", "btn-primary btn-lg", () => ({ text, url: "https://builtuseful.com/swear-jar/" })),
         el("button", { class: "btn btn-ghost btn-lg", type: "button", text: "Five more", onclick: () => start(false) })),
-      el("p", { class: "fine", text: daily ? "Everyone gets the same five today. New ones tomorrow." : "Five new ones every day for everyone, and as many more as you like." }),
+      el("p", { class: "fine", text: daily ? `${row > 1 ? `${row} days in a row. ` : ""}That was number ${n}, the same five for everyone. New ones tomorrow.` : "Five new ones every day for everyone, and as many more as you like." }),
     );
-    $("ask").focus({ preventScroll: true });
+    if (!again) $("ask").focus({ preventScroll: true });
   }
   /* The phone's own share sheet, or the clipboard. */
   function sender(name, kind, what) {
@@ -275,7 +281,12 @@
   addEventListener("hashchange", fromLink);
   new MutationObserver(() => { if (now) open(now, true); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
-  if (pool.length > 10) start(true);
+  if (pool.length > 10) {
+    // Played today already: the result, not the same five again.
+    const was = kept();
+    if (was.n === number() && was.got?.length === ROUNDS) { daily = true; set = pairs(today()); got = was.got; at = ROUNDS; finish(true); }
+    else start(true);
+  }
   fromLink();
   window.swearJar = { pairs, movies, picture, stack, every };
 })();
