@@ -436,7 +436,7 @@
     const left = !it.left ? "" : it.pictures === it.left ? " The subtitles that are pictures stay out: an MP4 can’t hold those." : " Some subtitles stay out: an MP4 can’t hold them.";
     return el("div", { class: "m-fix on-mac" }, el("h3", { text: found.level ? "Fix it, free" : "Want it as an MP4?" }),
       el("p", { text: `${makes} ${takes}${sound}${left} Your file stays as it is, and the new one lands next to it.` }), copyBox(it.line), typed("the movie’s folder", "the line"),
-      mac ? el("p", { class: "fine" }, "Rather not type? ", el("a", { class: "link", href: "/#plays", text: "CleanCut for Mac" }), ", ours, does it, for one movie or a whole folder.") : null);
+      mac ? el("p", { class: "fine" }, "Rather not type? ", el("a", { class: "link", href: "/cleancut/#plays", text: "CleanCut for Mac" }), ", ours, does it, for one movie or a whole folder.") : null);
   }
   /* A whole folder: a line for each one whose picture can stay, and that has no MP4 next to it yet. */
   function fixAll(found) {
@@ -458,7 +458,7 @@
         quick.some((x) => x.made.length) ? " Sound that many TVs can’t play turns into Dolby Digital 5.1 or AAC." : ""}${quick.some((x) => x.left) ? " Subtitles that are pictures stay out." : ""}${
         had ? some(had, "already has an MP4 next to it.", "already have an MP4 next to them.") : ""}${slow.length ? some(slow.length, "more needs a new picture, which takes long. Click on its name for that line.", "more need a new picture, which takes long. Click on a name for its line.") : ""}` }),
       copyBox(`${quick.map((x) => x.line).join("\n")}\n`), typed(found.dropped ? "the same folder" : "the folder they’re in", "the lines"),
-      mac ? el("p", { class: "fine" }, "Rather not type? ", el("a", { class: "link", href: "/#plays", text: "CleanCut for Mac" }), ", ours, looks after a whole folder and does each new movie, too.") : null);
+      mac ? el("p", { class: "fine" }, "Rather not type? ", el("a", { class: "link", href: "/cleancut/#plays", text: "CleanCut for Mac" }), ", ours, looks after a whole folder and does each new movie, too.") : null);
   }
   const asText = (m, found) => [m.name, about(m), ...found.list.map((x) => `${x.part}: ${x.what}`)].join("\n");
   function draw(all) {
