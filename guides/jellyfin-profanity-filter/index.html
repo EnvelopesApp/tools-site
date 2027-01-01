@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Jellyfin Profanity Filter (and Emby): What Works Today</title>
+  <meta name="description" content="Jellyfin and Emby can’t mute swearing by themselves. Free plugins that can, what each one needs, and the way that works in every player: a cleaned file.">
+  <link rel="canonical" href="https://builtuseful.com/guides/jellyfin-profanity-filter/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CleanCut for Mac">
+  <meta property="og:title" content="Jellyfin Profanity Filter (and Emby): What Works Today">
+  <meta property="og:description" content="Jellyfin and Emby can’t mute swearing by themselves. Free plugins that can, what each one needs, and the way that works in every player: a cleaned file.">
+  <meta property="og:url" content="https://builtuseful.com/guides/jellyfin-profanity-filter/">
+  <meta property="og:image" content="https://builtuseful.com/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CleanCut for Mac. Your whole library, cleaned up and looked after.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B0C0F" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F6F6F3" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("look");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/cleancut.css">
+  <script src="/site-config.js" defer></script>
+  <script src="/cleancut.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Jellyfin Profanity Filter (and Emby): What Works Today", "description": "Jellyfin and Emby can’t mute swearing by themselves. Free plugins that can, what each one needs, and the way that works in every player: a cleaned file.", "url": "https://builtuseful.com/guides/jellyfin-profanity-filter/", "image": "https://builtuseful.com/assets/share.png", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "author": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}, "publisher": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CleanCut for Mac", "item": "https://builtuseful.com/cleancut/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://builtuseful.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Jellyfin Profanity Filter (and Emby): What Works Today"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does VidAngel or ClearPlay work with Jellyfin?", "acceptedAnswer": {"@type": "Answer", "text": "No. VidAngel’s team answered that on their own blog in 2023: not with Plex, not with Jellyfin. ClearPlay works on streaming sites in Chrome."}}, {"@type": "Question", "name": "And in Kodi?", "acceptedAnswer": {"@type": "Answer", "text": "Kodi can mute by itself, if a small list of times lies next to the movie. This free page writes that list from the subtitles."}}, {"@type": "Question", "name": "Can I only star the words in the subtitles?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, here, in your browser, one file or a whole season. You still hear them, of course."}}, {"@type": "Question", "name": "Which way misses the least?", "acceptedAnswer": {"@type": "Answer", "text": "The ones that listen. Subtitles leave words out: in our own test with 379 movies and episodes, about 7 in 100 swear words were said but never written down. Listening isn’t perfect either, and a mumbled word can slip through."}}]}, {"@type": "VideoObject", "name": "Two swear words muted by CleanCut for Mac", "description": "Fourteen seconds of Sprite Fright (Blender Studio, CC BY 4.0), with two swear words muted.", "thumbnailUrl": "https://builtuseful.com/assets/demo/poster.jpg", "uploadDate": "2026-12-25T00:00:00-05:00", "contentUrl": "https://builtuseful.com/assets/demo/muted-both.mp4", "duration": "PT14S"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/cleancut/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/cleancut/#features">Features</a>
+      <a href="/cleancut/#qa">Q&amp;A</a>
+      <a href="/support.html">Support</a>
+      <button class="look" type="button" data-icons="/assets/icons.svg" hidden><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg><span>Light look</span></button>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="/cleancut/#get">Get CleanCut</a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<div class="page guide">
+  <div class="wrap">
+    <p class="eyebrow"><a href="/guides/">Guides</a></p>
+    <h1>Jellyfin and Emby have no profanity filter. Here’s what works.</h1>
+    <p class="lead">People have asked Jellyfin for one <a class="link" href="https://features.jellyfin.org/posts/833/enable-profanity-filter">for years</a>. It isn’t there, and Emby doesn’t have one either. But with movies that are your own files, you have a few good ways.</p>
+    <p class="fine">By the maker of CleanCut for Mac. We read each project’s own page on January 1, 2027. We’re not connected to Jellyfin, Emby or any of them.</p>
+<section id="ways"><h2>The ways, side by side</h2>
+<div class="tablebox"><table>
+<thead><tr><th></th><th>A clean track beside the original</th><th>Muting while you watch</th><th>Cleaning the file</th></tr></thead>
+<tbody>
+<tr><th scope="row">For Jellyfin</th><td><a class="link" href="https://github.com/electrovir/jellyfin-whisper">Whisper plugin</a>, or <a class="link" href="https://github.com/leestow/Censorarr">Censorarr</a> next to it</td><td><a class="link" href="https://github.com/scroftster/jellyfin-profanity-filter">Profanity Filter plugin</a></td><td><a class="link" href="/cleancut/">CleanCut for Mac</a>, ours</td></tr>
+<tr><th scope="row">For Emby</th><td>Censorarr, or <a class="link" href="https://github.com/wpbryant/profanity">a Python script</a> from an Emby user</td><td><a class="link" href="https://emby.media/community/topic/110266-plugin-potty-mouth-mute-recordings-audio-for-selected-word-list">Potty Mouth</a>, a plugin</td><td>The same</td></tr>
+<tr><th scope="row">Costs</th><td>Free</td><td>Free</td><td>3 videos free, then <span data-cfg="price">$5</span> a month</td></tr>
+<tr><th scope="row">Needs subtitles</th><td>No, they listen</td><td>Yes, a text file</td><td>No, it listens</td></tr>
+<tr><th scope="row">What goes quiet</th><td>The word</td><td>The whole line</td><td>The word</td></tr>
+<tr><th scope="row">How you hear it</th><td>Pick the clean track in the player</td><td>The server tells your player to mute, so the app has to play along</td><td>It’s in the file, on any device</td></tr>
+</tbody></table></div>
+<p>Comfortable with a server? Then try one that adds a clean track. It’s free, it listens instead of trusting subtitles, and your normal sound stays. If you’d rather drag an app to Applications, and the movies are on a Mac, that’s what ours is for.</p></section>
+
+<section id="jellyfin"><h2>Jellyfin, one by one</h2>
+<ul>
+<li><b>The Whisper plugin</b> listens to every movie and episode, and puts a track called “filtered” into your MKV files. It becomes the one that plays, and you can switch back to the original in the player. You install two free programs for it yourself, whisper.cpp and ffmpeg, and a speech model of about 1.5 GB. Files that aren’t MKV don’t get a track.</li>
+<li><b>Censorarr</b> isn’t a plugin. It runs next to the server, on Windows 11, Linux or Docker, and adds a track called “CLEAN”. Jellyfin shows it like any other sound track.</li>
+<li><b>The Profanity Filter plugin</b> is for Jellyfin 10.11 and 12. Everybody picks for themselves: go quiet, skip, or pause until the line is over. It goes by a subtitle file next to the movie, and does nothing without one.</li>
+<li><b>Scenes, not words?</b> <a class="link" href="https://github.com/cybersader/cleanyfin">Cleanyfin</a> jumps over scenes you’ve marked yourself. It’s early, and its maker says not to count on it for kids yet.</li>
+</ul>
+<p>Most of these are young, and made by one person. Try yours on a copy of two or three movies before you let it at the whole library.</p></section>
+
+<section id="emby"><h2>Emby</h2>
+<p><a class="link" href="https://emby.media/community/topic/110266-plugin-potty-mouth-mute-recordings-audio-for-selected-word-list">Potty Mouth</a> has been around since 2022 and got its last update in January 2026. A small program that comes with it reads your subtitle files and writes a list of times, and the plugin mutes your player at those. One person wrote that the muting didn’t work on their Apple TV, so test it on the TV you’ll use.</p>
+<p>Anything that puts a clean track into the file, or cleans the file itself, works in Emby as well. It doesn’t care where the sound came from.</p></section>
+
+<section id="file"><h2>A cleaned file plays clean everywhere</h2>
+<p>Live muting depends on the app on your TV. A file that’s already clean doesn’t. Jellyfin today, Plex tomorrow, a tablet in the car: it’s the same movie, with the words gone.</p>
+<ol class="steps">
+<li><div><b>Start with a copy</b>Put two or three movies in a folder of their own. The first 3 are free.</div></li>
+<li><div><b>Add the folder</b>In CleanCut for Mac, press Add a folder, pick it and tick “Mute swearing”. You choose the words.</div></li>
+<li><div><b>Let it work</b>It listens to each movie and mutes only the word. The cleaned video takes the old one’s place under the same name, though an MKV can come out as an MP4. New ones in the folder get done by themselves.</div></li>
+<li><div><b>Look at what it muted</b>Every mute is in a list with its time. Hear it, switch it off, or add one it missed.</div></li>
+<li><div><b>Scan the library</b>in Jellyfin or Emby, if it hasn’t noticed yet.</div></li>
+</ol>
+<p>The old video goes to the Trash, and its original sound is always kept beside your videos. The Mac only needs to have the files. Your server can run somewhere else.</p>
+<div class="card clip"><div class="two"><div><p class="label">Before</p><video controls playsinline preload="none" width="960" height="540" poster="/assets/demo/poster.jpg" src="/assets/demo/original.mp4" aria-label="Fourteen seconds of the animated movie Sprite Fright, with two swear words"></video></div><div><p class="label">After</p><video controls playsinline preload="none" width="960" height="540" poster="/assets/demo/poster.jpg" src="/assets/demo/muted-both.mp4" aria-label="The same fourteen seconds, with the two words muted"></video></div></div><p class="note"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info"/></svg><span>Really cleaned by CleanCut for Mac, with “hell” added to its word list. The first one has the two swear words in it. <span class="credit">Clip: <a class="link" href="https://studio.blender.org/projects/sprite-fright/">Sprite Fright</a> by Blender Studio, <a class="link" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, shortened, two words muted in the second one.</span></span></p></div></section>
+
+<section id="kids"><h2>For the kids, do this first</h2>
+<p>Jellyfin does have parental controls. In the Dashboard, open Users, pick the child, then <a class="link" href="https://jellyfin.org/docs/general/server/users/adding-managing-users">Parental Control</a>. You can set the highest rating they may see, hide everything without a rating, block single titles by a tag, and choose the hours. A rating doesn’t mute anything, though. <a class="link" href="/guides/how-many-f-words-pg-13/">Here’s how much a <span class="nb">PG-13</span> movie can have</a>.</p></section>
+
+<section id="questions"><h2>What people ask</h2>
+<p><b>Does VidAngel or ClearPlay work with Jellyfin?</b><br>No. VidAngel’s team answered that <a class="link" href="https://blog.vidangel.com/faq-what-streaming-services-work-with-vidangel/">on their own blog</a> in 2023: not with Plex, not with Jellyfin. ClearPlay works on <a class="link" href="https://help.clearplay.com/docs/what-is-clearplay-1">streaming sites in Chrome</a>.</p>
+<p><b>And in Kodi?</b><br>Kodi can mute by itself, if a small list of times lies next to the movie. <a class="link" href="/kodi-profanity-filter/">This free page writes that list</a> from the subtitles.</p>
+<p><b>Can I only star the words in the subtitles?</b><br>Yes, <a class="link" href="/clean-subtitles/">here, in your browser</a>, one file or a whole season. You still hear them, of course.</p>
+<p><b>Which way misses the least?</b><br>The ones that listen. Subtitles leave words out: in our own test with 379 movies and episodes, about 7 in 100 swear words were said but never written down. Listening isn’t perfect either, and a mumbled word can slip through.</p></section>
+<section><div class="card contact"><div><p class="addr">Are the movies on your Mac?</p><p>Hear how it does on 3 of them, free. No card needed.</p></div><a class="btn btn-primary btn-lg" href="/cleancut/#get">Try 3 videos free</a></div></section>
+<section id="more"><h2>More guides</h2><ul class="jump"><li><a href="/guides/plex-profanity-filter/">Plex has no profanity filter. Here’s what works.</a></li><li><a href="/guides/vidangel-clearplay-movies-you-own/">What do VidAngel and ClearPlay work with?</a></li><li><a href="/guides/plex-for-kids/">Plex parental controls: set up a kids profile, and know what gets through</a></li></ul></section>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="/cleancut/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut <small>by Built Useful</small></a>
+    <ul>
+      <li><a href="/guides/">Guides</a></li>
+      <li><a href="/support.html">Support</a></li>
+      <li><a href="/privacy.html">Privacy</a></li>
+      <li><a href="/terms.html">Terms</a></li>
+      <li><a href="/press.html">Press</a></li>
+      <li><a data-href="email" data-subject="CleanCut" href="mailto:support@builtuseful.com?subject=CleanCut">Email us</a></li>
+    </ul>
+    <p class="right">© 2027 Built Useful</p>
+  </div>
+</footer>
+</body>
+</html>

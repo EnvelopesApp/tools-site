@@ -10,6 +10,9 @@
   let files = [], shown = false, left = new Set(), open = false, first = true;
   // The page that takes them out shows the same card, with its button first.
   const cleaner = drop.dataset?.for === "clean";
+  // And the one that writes Kodi's list of mutes: whole lines, or only around the word; named after the movies dropped in with them.
+  const kodi = drop.dataset?.for === "kodi";
+  let whole = true, movies = [];
 
   // ── reading ──
   function decode(bytes) {
@@ -92,7 +95,7 @@
   function read(name, text) {
     const all = cues(text);
     const hits = [];
-    for (const c of all) for (const h of find(c.text)) hits.push({ ...h, at: c.from, text: c.text, spots: c.at.slice(h.from, h.to) });
+    for (const c of all) for (const h of find(c.text)) hits.push({ ...h, at: c.from, till: c.to, text: c.text, spots: c.at.slice(h.from, h.to) });
     return { name, raw: text, hits, cues: all.length, length: all.reduce((a, c) => Math.max(a, c.to || 0), 0) };
   }
 
@@ -162,6 +165,50 @@
     else save("Clean subtitles.zip", zip(made), "application/zip");
   }
 
+  // ── Kodi's list of mutes ──
+  /* When to be quiet for [hits], in seconds: the line each one stands in, or about where in it the word is said (tried against
+     4,853 heard ones, see edl_try.py). Kodi throws out a time that touches another one, so near ones are made into one. */
+  function mutes(hits, whole) {
+    const out = [];
+    for (const h of hits) {
+      if (h.at === null) continue;
+      const till = h.till > h.at ? h.till : h.at + 2, n = Math.max(h.text.length, 1), said = Math.min(till - h.at, n / 13 + 0.6);
+      // (A line that stands there for half a minute isn't spoken for half a minute.)
+      out.push(whole && till - h.at <= 12 ? [h.at - 0.25, till + 0.25] : [Math.max(h.at - 0.3, h.at + (said * h.from) / n - 0.5), Math.min(till + 0.3, h.at + (said * h.to) / n + 0.6)]);
+    }
+    const all = [];
+    for (const [from, to] of out.sort((a, b) => a[0] - b[0])) {
+      const last = all.at(-1);
+      if (last && from <= last[1] + 0.25) last[1] = Math.max(last[1], to);
+      else all.push([Math.max(from, 0), to]);
+    }
+    return all;
+  }
+  const edl = (times) => "## Mutes for Kodi, from builtuseful.com/kodi-profanity-filter\n" + times.map(([a, b]) => `${a.toFixed(2)}\t${b.toFixed(2)}\t1\n`).join("");
+  const VIDEO = /\.(mkv|mp4|m4v|avi|mov|ts|m2ts|webm|wmv|mpe?g|flv|divx|ogm|vob|iso|strm)$/i;
+  const episode = (name) => { const m = /s(\d{1,2})[ ._-]*e(\d{1,3})|(?:^|\D)(\d{1,2})x(\d{2,3})(?!\d)/i.exec(name); return m ? `${+(m[1] ?? m[3])}x${+(m[2] ?? m[4])}` : null; };
+  /* The name the list must have: the movie's own. Of a subtitle file, that's what stands before its language. */
+  function named(name, films, alone) {
+    const own = name.replace(/\.[^.]*$/, "");
+    const base = own.replace(/(?:[. _-](?:en|eng|english|en-(?:us|gb)|sdh|cc|hi|forced|default|subtitles?|\d))+$/i, "") || own;
+    const plain = (x) => x.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    const stem = (f) => f.replace(/\.[^.]*$/, "");
+    const hit = films.find((f) => plain(stem(f)) === plain(base)) ?? films.find((f) => episode(f) && episode(f) === episode(own)) ?? (alone && films.length === 1 ? films[0] : null);
+    return { name: (hit ? stem(hit) : base) + ".edl", sure: !!hit };
+  }
+  function saveLists(good) {
+    const text = new TextEncoder(), names = new Set();
+    const made = good.map((f) => {
+      const { name: wanted } = named(f.name, movies, good.length === 1);
+      let name = wanted;
+      for (let n = 2; names.has(name.toLowerCase()); n++) name = wanted.replace(/\.edl$/, ` (${n}).edl`);
+      names.add(name.toLowerCase());
+      return { name, bytes: text.encode(edl(mutes(counted(f), whole))) };
+    });
+    if (made.length === 1) save(made[0].name, [made[0].bytes], "application/octet-stream");
+    else save("Mute lists for Kodi.zip", zip(made), "application/zip");
+  }
+
   // ── showing ──
   const el = (tag, set = {}, ...kids) => {
     const e = document.createElement(tag);
@@ -178,6 +225,23 @@
     if (!n || length < 60) return "";
     const minutes = length / 60 / n;
     return minutes >= 1.5 ? `about one every ${Math.round(minutes)} minutes` : minutes >= 0.75 ? "about one a minute" : `about ${Math.round(1 / minutes)} a minute`;
+  }
+  /* For Kodi: how wide to mute, the button, and what comes out of it. */
+  function muteChoice(good, all) {
+    const choice = (id, on, title, says) => el("label", {}, el("input", { type: "radio", name: "wide", id, checked: whole === on, onchange: () => { whole = on; draw(id); } }), el("span", {}, el("b", { text: title }), el("small", { text: says })));
+    const timed = all.filter((h) => h.at !== null);
+    if (!timed.length) return [el("p", { class: "wrong", text: "There are no times in this file, so there’s nothing to tell Kodi." })];
+    const times = good.map((f) => mutes(counted(f), whole)), quiet = times.flat().reduce((a, [from, to]) => a + to - from, 0), n = times.reduce((a, t) => a + t.length, 0);
+    const names = good.map((f) => named(f.name, movies, good.length === 1)), sure = names.every((x) => x.sure);
+    return [
+      el("fieldset", { class: "k-wide" }, el("legend", { text: "How much to mute" }),
+        choice("wide-line", true, "The whole line", "Catches the most. About two and a half seconds each time."),
+        choice("wide-word", false, "Only around the word", "Half as long, but it guesses where the word is and misses more.")),
+      el("div", { class: "row" }, el("button", { class: "btn btn-primary btn-lg", type: "button", id: "save", text: good.length > 1 ? "Save the mute lists" : "Save the mute list", onclick: () => saveLists(good) })),
+      el("p", { class: "fine k-name" }, `${many(n, "mute")}, ${quiet < 90 ? many(Math.round(quiet), "second") : many(Math.round(quiet / 60), "minute")} of quiet. `,
+        ...(good.length > 1 ? [`One file for each, in a .zip. ${sure ? "They have the names of your videos." : "Each must have its video’s own name."}`]
+          : ["It’s saved as ", el("b", { text: names[0].name }), sure ? ", your movie’s own name." : ". It must have the movie’s own name, so rename it if they differ."])),
+    ];
   }
   function draw(moved) {
     result.replaceChildren();
@@ -218,12 +282,13 @@
     if (all.length) {
       const keep = el("input", { type: "checkbox", id: "first", checked: first, onchange: (e) => { first = e.target.checked; draw("first"); } });
       const button = el("button", { class: `btn ${cleaner ? "btn-primary" : "btn-ghost"}`, type: "button", id: "save", text: cleaner ? (good.length > 1 ? "Save the clean files" : "Save the clean file") : good.length > 1 ? "Save them all without these" : "Save the subtitles without these", onclick: () => saveAll(good) });
-      if (cleaner) card.append(el("label", { class: "keep" }, keep, el("span", { text: "Keep the first letter, like s***" })), el("div", { class: "row" }, button));
+      if (kodi) card.append(...muteChoice(good, all));
+      else if (cleaner) card.append(el("label", { class: "keep" }, keep, el("span", { text: "Keep the first letter, like s***" })), el("div", { class: "row" }, button));
       else extra = button;
     }
     card.append(el("div", { class: "row" },
       extra, list.children.length ? el("button", { class: "btn btn-ghost", type: "button", id: "show", "aria-pressed": String(shown), text: shown ? "Hide the words" : "Show the words", onclick: () => { shown = !shown; draw("show"); } }) : null,
-      cleaner ? null : copy));
+      cleaner || kodi ? null : copy));
     result.append(card);
 
     if (good.length > 1) {
@@ -254,8 +319,21 @@
   }
 
   // ── taking files ──
-  async function take(list) {
-    const names = [...list].filter((f) => f.size < 20e6).sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+  async function take(given) {
+    const list = [...given];
+    if (kodi) {
+      // Of a video only the name is wanted; it isn't even opened.
+      const films = list.filter((f) => VIDEO.test(f.name)).map((f) => f.name), texts = list.filter((f) => !VIDEO.test(f.name));
+      if (films.length) movies = films;
+      else movies = [];
+      if (!texts.length) {
+        if (films.length && files.length) draw();
+        else if (films.length) { result.hidden = false; result.replaceChildren(el("p", { class: "wrong", text: "That’s the movie. Now drop its subtitle file in, the .srt." })); }
+        return;
+      }
+      list.splice(0, list.length, ...texts);
+    }
+    const names = list.filter((f) => f.size < 20e6).sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
     if (!names.length) return;
     files = await Promise.all(names.map(async (f) => {
       const bytes = new Uint8Array(await f.arrayBuffer());
@@ -266,10 +344,10 @@
     draw();
   }
   // Another page (the swear jar) only borrows the counting.
-  window.swearCounter = { read, without, zip, decode };
+  window.swearCounter = { read, without, zip, decode, mutes, edl, named };
   if (!pick) return;
   pick.addEventListener("change", () => { take(pick.files); pick.value = ""; });
-  $("example").addEventListener("click", () => { files = [read("The Good Roof (made up).srt", example)]; draw(); });
+  $("example").addEventListener("click", () => { movies = []; files = [read("The Good Roof (made up).srt", example)]; draw(); });
   for (const name of ["dragenter", "dragover"]) document.addEventListener(name, (e) => { e.preventDefault(); drop.classList.add("over"); });
   document.addEventListener("dragleave", (e) => { if (!e.relatedTarget) drop.classList.remove("over"); });
   document.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("over"); take(e.dataTransfer.files); });
