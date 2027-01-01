@@ -132,7 +132,7 @@ async function go() {
     $("bar").hidden = true;
     if (!found || found.sure < 6) { say("I couldn’t line them up", "Most often, it’s the subtitle file of another movie or episode. If you know it’s the right one, do it by hand, below."); return; }
     fix = { ...found, nudge: 0 }; window.subtitleSync.last = fix;
-    show(words(fix, spoken(cues).length ? spoken(cues) : cues), found.sure < 11);
+    show(words(fix, spoken(cues).length ? spoken(cues) : cues), found.sure < (length < 1800 ? 7.5 : 11)); // (Wrong files got up to 4 in short videos, up to 9 in long ones.)
   } catch (e) {
     if (mine !== run) return;
     $("bar").hidden = true; say(e.say || "That didn’t work", e.more || "The movie couldn’t be read to the end. You can still do it by hand, below."); if (!e.say) console.warn(e);
