@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Plex Subtitles Not Showing, Always On or Out of Sync: The Fixes</title>
+  <meta name="description" content="Why Plex doesn’t find your .srt, how to turn subtitles on or off by default, what the numbers in the search mean, and why Auto-Sync is grayed out. With the exact settings.">
+  <link rel="canonical" href="https://builtuseful.com/guides/plex-subtitles-not-showing/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CleanCut for Mac">
+  <meta property="og:title" content="Plex Subtitles Not Showing, Always On or Out of Sync: The Fixes">
+  <meta property="og:description" content="Why Plex doesn’t find your .srt, how to turn subtitles on or off by default, what the numbers in the search mean, and why Auto-Sync is grayed out. With the exact settings.">
+  <meta property="og:url" content="https://builtuseful.com/guides/plex-subtitles-not-showing/">
+  <meta property="og:image" content="https://builtuseful.com/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CleanCut for Mac. Your whole library, cleaned up and looked after.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B0C0F" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F6F6F3" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("look");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/cleancut.css">
+  <script src="/site-config.js" defer></script>
+  <script src="/cleancut.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Plex Subtitles Not Showing, Always On or Out of Sync: The Fixes", "description": "Why Plex doesn’t find your .srt, how to turn subtitles on or off by default, what the numbers in the search mean, and why Auto-Sync is grayed out. With the exact settings.", "url": "https://builtuseful.com/guides/plex-subtitles-not-showing/", "image": "https://builtuseful.com/assets/share.png", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "author": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}, "publisher": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CleanCut for Mac", "item": "https://builtuseful.com/cleancut/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://builtuseful.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Plex Subtitles Not Showing, Always On or Out of Sync: The Fixes"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why are English subtitles off when the movie is in English?", "acceptedAnswer": {"@type": "Answer", "text": "Because of the mode “Shown with foreign audio”. Choose “Always enabled” in your account’s Audio & Subtitle Settings."}}, {"@type": "Question", "name": "Which subtitle files does Plex take?", "acceptedAnswer": {"@type": "Answer", "text": ".srt is the safe one. It also reads .ass, .ssa, .smi and .vtt. Not every TV shows their colors and places."}}, {"@type": "Question", "name": "Why does a movie start to transcode when I turn subtitles on?", "acceptedAnswer": {"@type": "Answer", "text": "The TV or the app can’t show that kind by itself, so the server paints it in. An .srt often ends that."}}, {"@type": "Question", "name": "Do subtitles inside an MP4 or MKV work in Plex?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Plex lists them like the ones beside it."}}]}, {"@type": "VideoObject", "name": "Two swear words muted by CleanCut for Mac", "description": "Fourteen seconds of Sprite Fright (Blender Studio, CC BY 4.0), with two swear words muted.", "thumbnailUrl": "https://builtuseful.com/assets/demo/poster.jpg", "uploadDate": "2026-12-25T00:00:00-05:00", "contentUrl": "https://builtuseful.com/assets/demo/muted-both.mp4", "duration": "PT14S"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/cleancut/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/cleancut/#features">Features</a>
+      <a href="/cleancut/#qa">Q&amp;A</a>
+      <a href="/support.html">Support</a>
+      <button class="look" type="button" data-icons="/assets/icons.svg" hidden><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg><span>Light look</span></button>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="/cleancut/#get">Get CleanCut</a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<div class="page guide">
+  <div class="wrap">
+    <p class="eyebrow"><a href="/guides/">Guides</a></p>
+    <h1>Plex subtitles: not there, always on, or out of sync</h1>
+    <p class="lead">Most subtitle trouble in Plex comes from one of five things: the file’s name, one setting in your account, a missing language, the kind of subtitle, or timing. Find yours in the table.</p>
+    <p class="fine">The names of the settings are from Plex Media Server 1.43.6 and the web app that comes with it, looked up on January 1, 2027.</p>
+<section id="short"><h2>Find yours</h2>
+<div class="tablebox"><table>
+<thead><tr><th>What you see</th><th>What it usually is</th></tr></thead>
+<tbody>
+<tr><td>The .srt is beside the movie, and Plex doesn’t list it</td><td><a class="link" href="#name">Its name</a></td></tr>
+<tr><td>It’s listed, but doesn’t come on by itself</td><td><a class="link" href="#default">The subtitle mode in your account</a></td></tr>
+<tr><td>Subtitles are always on</td><td><a class="link" href="#default">The same setting</a></td></tr>
+<tr><td>You only want them for the foreign parts</td><td><a class="link" href="#forced">Forced subtitles</a></td></tr>
+<tr><td>They’re too early or too late</td><td><a class="link" href="#sync">Offset, Auto-Sync, or a better file</a></td></tr>
+<tr><td>“Failed to download”</td><td><a class="link" href="#search">Not your server, most likely</a></td></tr>
+<tr><td>The movie stutters as soon as they’re on</td><td><a class="link" href="#burn">Picture subtitles</a></td></tr>
+</tbody></table></div></section>
+
+<section id="name"><h2>1. Plex doesn’t find the .srt</h2>
+<p>The file goes into the same folder as the movie, with exactly the same name, and then the language:</p>
+<pre class="code"><code>The Long Field (2009).mp4
+The Long Field (2009).en.srt</code></pre>
+<ul>
+<li><b>Exactly means all of it.</b> If the movie is called <span class="path">The Long Field (2009) 1080p.mp4</span>, the subtitles need the <span class="path">1080p</span> as well.</li>
+<li><b>Don’t leave out the language.</b> Without the <span class="path">.en</span>, Plex may list the file but <a class="link" href="https://forums.plex.tv/t/movie-local-subtitles-not-showing/813066">not turn it on by itself</a>, because it can’t tell which language it is.</li>
+<li><b>Two versions of one movie?</b> Each needs <a class="link" href="https://forums.plex.tv/t/local-srt-subtitles-only-applying-to-1-version-of-the-movie/866723">its own copy of the .srt</a>, named after that version.</li>
+<li><b>Then tell Plex to look again.</b> Open the movie, press the three dots, and choose Refresh Metadata.</li>
+</ul>
+<p>Not sure about the movie’s own name? <a class="link" href="/plex-name-check/">Check it here</a>, before you rename anything. Plex has <a class="link" href="https://support.plex.tv/articles/200471133-adding-local-subtitles-to-your-media/">a page on local subtitles</a> with all the endings it knows.</p></section>
+
+<section id="default"><h2>2. On by default, or off for good</h2>
+<p>It’s one setting, and it belongs to your account, not to the server. In the Plex web app, open the menu at the top right, then Account Settings, and scroll to <b>Audio &amp; Subtitle Settings</b>. Tick “Automatically select audio and subtitle tracks”, pick your two languages, and then choose the mode:</p>
+<div class="tablebox"><table>
+<thead><tr><th>Auto-select subtitle mode</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Manually selected</td><td>Off, until you turn them on for a movie.</td></tr>
+<tr><td>Shown with foreign audio</td><td>On only when the movie isn’t in your language. This is why English subtitles stay off in an English movie.</td></tr>
+<tr><td>Always enabled</td><td>On for everything that has subtitles in your language.</td></tr>
+</tbody></table></div>
+<p>Everybody in your Plex Home has their own. If it works for you and not for the kids, their account still says something else.</p>
+<p><b>Still always on?</b> Look whether a preferred audio language is set. Without one, people found that <a class="link" href="https://forums.plex.tv/t/changes-in-pms-settings-subtitles-are-always-on-even-for-english-audio/599744">Plex can’t tell what’s foreign to you, and shows them everywhere</a>. And turn them off once in the movie itself: Plex remembers what you picked there.</p></section>
+
+<section id="forced"><h2>3. Only when somebody speaks Elvish</h2>
+<p>That’s what forced subtitles are for: a short file with just the lines you wouldn’t understand. Plex knows one by its name:</p>
+<pre class="code"><code>The Long Field (2009).en.forced.srt</code></pre>
+<p>When you search for subtitles in Plex, the same settings page has “Forced Subtitle Searches”, where you can prefer those, or see only those. For the hard of hearing there’s the same with <span class="path">.en.sdh.srt</span>.</p></section>
+
+<section id="sync"><h2>4. Too early, too late</h2>
+<p><b>For tonight:</b> while it plays, open the playback settings and change Subtitles Offset until it fits. That’s fine if they’re off by the same amount all the way through.</p>
+<p><b>Auto-Sync Subtitles</b> does it for you, and it’s grayed out for most people. There are two reasons. It needs <a class="link" href="https://support.plex.tv/articles/auto-sync-subtitles/">a Plex Pass</a>. And Plex has to have listened to the movie first, which it doesn’t do on its own: on the server, Settings › Library › <b>Generate voice activity data</b> starts out at “never”. Set it to run as a scheduled task, and give it a night or two.</p>
+<p><b>For good, without a Plex Pass:</b> <a class="link" href="/subtitle-sync/">our free page</a> listens to the movie and moves the lines in the .srt itself. It also fixes the kind that starts out fine and gets worse every minute, which an offset can’t. Nothing is uploaded.</p></section>
+
+<section id="search"><h2>5. Searching and downloading</h2>
+<p>Plex can search for subtitles on the movie’s page. The results come from OpenSubtitles, and two things in that list aren’t explained anywhere near it:</p>
+<ul>
+<li><b>The number</b> is how often that file has been downloaded. It used to be a score, and <a class="link" href="https://forums.plex.tv/t/subtitle-search-update-opensubtitles/862746">Plex changed it in December 2023</a>.</li>
+<li><b>The star</b> means <a class="link" href="https://support.plex.tv/articles/subtitle-search/">the file’s fingerprint matches yours</a>. Take that one. It was made for the same copy of the movie, so the timing should fit.</li>
+</ul>
+<p><b>“Failed to download”?</b> The download runs through Plex’s own servers, and <a class="link" href="https://forums.plex.tv/t/failed-to-download-subtitle/852947?page=7">for some it started to work again without changing a thing</a>. So wait a few hours before you take your server apart. Or get the .srt yourself and put it beside the movie, as in number 1.</p>
+<p><b>Uploading your own?</b> The web app takes files up to 1 MB. A normal .srt has about a tenth of that.</p></section>
+
+<section id="burn"><h2>6. The TV stutters, or shows nothing</h2>
+<p>There are two kinds of subtitles. An .srt is text, and nearly every app can show it. The ones from a Blu-ray or DVD (PGS, VobSub) are little pictures. Many TVs can’t show those, so your server has to paint them into the movie while it plays. That’s heavy work, and on a small server it stutters.</p>
+<ul>
+<li><b>The simple way out:</b> use an .srt instead. Put one beside the movie and pick it.</li>
+<li><b>Does it stutter with an .srt too?</b> Some TVs can’t take it as a separate file. <a class="link" href="/add-subtitles-to-mp4/">Put it into the MP4</a>, free, in a few seconds.</li>
+<li><b>A long movie on a PS5 that freezes</b> as soon as subtitles are on is <a class="link" href="/guides/plex-ps5-long-movie-freezes/">a trouble of its own</a>. We had it in 20 movies.</li>
+</ul></section>
+
+<section id="none"><h2>7. There aren’t any</h2>
+<p>A Mac can write them, by listening to the movie. Here are <a class="link" href="/guides/make-movie-subtitles-mac/">the free ways, and ours</a>. Ours is <a class="link" href="/cleancut/">CleanCut for Mac</a>: you give it the folder your Plex library reads, and it puts an .en.srt with the right name beside each movie that has none. If you like, it mutes the swearing too, and stars those words out in the subtitles:</p>
+<div class="card clip"><div class="two"><div><p class="label">Before</p><video controls playsinline preload="none" width="960" height="540" poster="/assets/demo/poster.jpg" src="/assets/demo/original.mp4" aria-label="Fourteen seconds of the animated movie Sprite Fright, with two swear words"></video></div><div><p class="label">After</p><video controls playsinline preload="none" width="960" height="540" poster="/assets/demo/poster.jpg" src="/assets/demo/muted-both.mp4" aria-label="The same fourteen seconds, with the two words muted"></video></div></div><p class="note"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info"/></svg><span>Really cleaned by CleanCut for Mac, with “hell” added to its word list. The first one has the two swear words in it. <span class="credit">Clip: <a class="link" href="https://studio.blender.org/projects/sprite-fright/">Sprite Fright</a> by Blender Studio, <a class="link" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, shortened, two words muted in the second one.</span></span></p></div></section>
+
+<section id="qa"><h2>Questions</h2>
+<p><b>Why are English subtitles off when the movie is in English?</b><br>Because of the mode “Shown with foreign audio”. Choose “Always enabled” in your account’s Audio &amp; Subtitle Settings.</p>
+<p><b>Which subtitle files does Plex take?</b><br>.srt is the safe one. It also reads .ass, .ssa, .smi and .vtt. Not every TV shows their colors and places.</p>
+<p><b>Why does a movie start to transcode when I turn subtitles on?</b><br>The TV or the app can’t show that kind by itself, so the server paints it in. An .srt often ends that.</p>
+<p><b>Do subtitles inside an MP4 or MKV work in Plex?</b><br>Yes. Plex lists them like the ones beside it.</p></section>
+<section><div class="card contact"><div><p class="addr">Movies without subtitles in your library?</p><p>CleanCut for Mac writes them, with the name Plex looks for. Try it on 3 videos, free. No card needed.</p></div><a class="btn btn-primary btn-lg" href="/cleancut/#get">Try 3 videos free</a></div></section>
+<section id="more"><h2>More guides</h2><ul class="jump"><li><a href="/guides/make-movie-subtitles-mac/">How to make subtitles for a movie on a Mac</a></li><li><a href="/guides/plex-ps5-long-movie-freezes/">Plex on PS5: why a long movie keeps freezing</a></li><li><a href="/guides/plex-profanity-filter/">Plex has no profanity filter. Here’s what works.</a></li></ul></section>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="/cleancut/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut <small>by Built Useful</small></a>
+    <ul>
+      <li><a href="/guides/">Guides</a></li>
+      <li><a href="/support.html">Support</a></li>
+      <li><a href="/privacy.html">Privacy</a></li>
+      <li><a href="/terms.html">Terms</a></li>
+      <li><a href="/press.html">Press</a></li>
+      <li><a data-href="email" data-subject="CleanCut" href="mailto:support@builtuseful.com?subject=CleanCut">Email us</a></li>
+    </ul>
+    <p class="right">© 2027 Built Useful</p>
+  </div>
+</footer>
+</body>
+</html>
