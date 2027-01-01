@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sync Subtitles to a Movie Automatically, Free (Fix SRT Timing)</title>
+  <meta name="description" content="Subtitles too early, too late, or drifting apart? Drop in the movie and the .srt. This page listens and fixes the timing. Free, in your browser, nothing is uploaded.">
+  <link rel="canonical" href="https://builtuseful.com/subtitle-sync/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CleanCut for Mac">
+  <meta property="og:title" content="Sync Subtitles to a Movie Automatically, Free (Fix SRT Timing)">
+  <meta property="og:description" content="Subtitles too early, too late, or drifting apart? Drop in the movie and the .srt. This page listens and fixes the timing. Free, in your browser, nothing is uploaded.">
+  <meta property="og:url" content="https://builtuseful.com/subtitle-sync/">
+  <meta property="og:image" content="https://builtuseful.com/assets/share/subtitle-sync.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sync Subtitles to a Movie Automatically, Free (Fix SRT Timing)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B0C0F" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F6F6F3" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("look");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/cleancut.css">
+  <script src="/site-config.js" defer></script>
+  <script src="/cleancut.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Subtitle sync", "url": "https://builtuseful.com/subtitle-sync/", "description": "Subtitles too early, too late, or drifting apart? Drop in the movie and the .srt. This page listens and fixes the timing. Free, in your browser, nothing is uploaded.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any, in the browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does my movie get uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your browser reads both files on your own computer and listens there. Nothing leaves it."}}, {"@type": "Question", "name": "How can it know where the subtitles go?", "acceptedAnswer": {"@type": "Answer", "text": "It listens for talking. Where somebody talks, there should be a subtitle. So it slides one over the other until they match, for the usual film speeds and for movies with a scene more or less."}}, {"@type": "Question", "name": "Does it work in other languages?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It goes by when people talk, not by what they say. English subtitles for a French movie work, too."}}, {"@type": "Question", "name": "How close does it get?", "acceptedAnswer": {"@type": "Answer", "text": "In our test with 12 movies and episodes, each line came within a quarter of a second, for 11 of them. At the last one it was half a second off, and the page said that it wasn’t sure."}}, {"@type": "Question", "name": "Can I fix Netflix or Prime Video subtitles?", "acceptedAnswer": {"@type": "Answer", "text": "No, only files you have. For a streaming app, try closing it and starting the episode again."}}]}]}</script>
+<style>
+.drop { display: grid; justify-items: center; gap: 12px; text-align: center; padding: 38px 22px; border: 2px dashed var(--control); border-radius: 18px; background: var(--surface); }
+.drop.over { border-color: var(--accent); background: var(--tint-accent); }
+.drop p { margin: 0; color: var(--secondary); }
+.drop .say { color: var(--text); font-size: 19px; font-weight: 650; }
+.drop .fine { margin: 0; }
+.drop:has(#pick:focus-visible) .btn { outline: 3px solid var(--accent); outline-offset: 3px; }
+.drop .plain { background: none; border: 0; padding: 4px 0; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+#result { margin-top: 26px; display: grid; gap: 18px; }
+#result .card { margin: 0; }
+.sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.sum .n { font-size: 64px; line-height: 1; font-weight: 750; letter-spacing: -.03em; color: var(--text); font-variant-numeric: tabular-nums; }
+.sum .what { font-size: 18px; color: var(--secondary); }
+.named { margin: 0 0 6px; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+.line { position: relative; height: 34px; margin-top: 20px; border-radius: 8px; background: var(--recessed); border: 1px solid var(--stroke); overflow: hidden; }
+.line i { position: absolute; top: 5px; bottom: 5px; width: 3px; margin-left: -1px; border-radius: 2px; background: var(--accent); }
+.ends { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.kinds { list-style: none; margin: 16px 0 0; padding: 0; }
+.page .kinds li { margin: 0; border-top: 1px solid var(--stroke); }
+.kinds label { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 11px 2px; cursor: pointer; }
+.kinds input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+.kinds b { font-size: 15.5px; display: block; }
+.kinds small { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.kinds .n { font-variant-numeric: tabular-nums; color: var(--text); font-weight: 650; }
+.kinds .off b, .kinds .off .n { color: var(--muted); font-weight: 500; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.row .btn { padding: 10px 16px; font-size: 14.5px; }
+.every { max-height: 420px; overflow: auto; margin: 12px 0 0; padding: 0; list-style: none; }
+.page .every li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 12px; padding: 9px 2px; border-top: 1px solid var(--stroke); margin: 0; font-size: 14.5px; color: var(--secondary); }
+.every .t { color: var(--muted); font-variant-numeric: tabular-nums; }
+.every mark { background: var(--tint-accent); color: var(--accent); border-radius: 4px; padding: 0 3px; font-weight: 650; }
+.eps { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.eps td { padding: 9px 2px; border-top: 1px solid var(--stroke); overflow-wrap: anywhere; color: var(--secondary); }
+.eps td:last-child { text-align: right; font-variant-numeric: tabular-nums; color: var(--text); font-weight: 650; }
+.wrong { color: var(--warn); }
+.keep { display: inline-flex; align-items: center; gap: 12px; margin-top: 16px; padding-left: 2px; cursor: pointer; color: var(--secondary); }
+.keep input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+summary { cursor: pointer; color: var(--text); font-weight: 650; }
+@media (max-width: 720px) { .sum .n { font-size: 52px; } .drop { padding: 28px 16px; } }
+.s-slots { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; }
+.s-slots span { max-width: 100%; padding: 9px 16px; border: 1px dashed var(--control); border-radius: 12px; color: var(--muted); font-size: 15.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.s-slots .have { border: 1px solid var(--accent); background: var(--tint-accent); color: var(--text); font-weight: 600; }
+.s-now { min-height: 0; margin-top: 18px; text-align: center; }
+.page .s-now p { margin: 0; } .s-now #say { font-size: 19px; font-weight: 650; color: var(--text); } .s-now p:empty { display: none; } .page .s-now #saymore { margin-top: 4px; color: var(--secondary); }
+.s-bar { height: 8px; margin: 14px auto 0; max-width: 520px; border-radius: 9px; background: var(--recessed); overflow: hidden; } .s-bar i { display: block; height: 100%; width: 0; border-radius: 9px; background: var(--accent); transition: width .2s linear; }
+#result { margin-top: 20px; } .page #result h2 { margin: 0 0 6px; font-size: 27px; outline: none; } .page #more { margin: 0; color: var(--secondary); font-size: 17.5px; }
+#result .row { margin-top: 18px; align-items: center; } .s-nudge { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; color: var(--secondary); font-size: 15.5px; }
+.s-nudge button, #checks button { padding: 8px 14px; border: 1px solid var(--control); border-radius: 10px; background: none; color: var(--text); font-size: 15px; cursor: pointer; } #checks [aria-pressed="true"] { background: var(--tint-accent); border-color: var(--accent); color: var(--accent); }
+#checks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; color: var(--secondary); font-size: 15.5px; }
+.page .s-caption { min-height: 2.9em; margin: 14px 0 0; padding: 12px 18px; border-radius: 12px; background: #000; color: #fff; font-size: 20px; line-height: 1.4; text-align: center; display: grid; place-items: center; }
+.page #saved { margin: 12px 0 0; } .page #saved:empty { display: none; }
+.s-hand { display: grid; gap: 18px; } .s-hand fieldset { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 8px 12px; margin: 0; padding: 0; border: 0; } .s-hand legend { padding: 0 0 8px; font-weight: 650; }
+.s-hand select, .s-hand input { min-width: 0; width: 100%; padding: 12px 14px; font: inherit; font-size: 16px; color: var(--text); background: var(--surface); border: 1px solid var(--control); border-radius: 12px; } .s-hand input::placeholder { color: var(--muted); }
+@media (max-width: 640px) { .s-hand fieldset { grid-template-columns: minmax(0, 1fr); } .page .s-caption { font-size: 18px; } }
+</style>
+  <script type="importmap">{"imports":{"mediabunny":"/bleep/mediabunny.min.mjs"}}</script>
+  <script src="/subtitle-sync/sync.js" type="module" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/#features">Features</a>
+      <a href="/#qa">Q&amp;A</a>
+      <a href="/support.html">Support</a>
+      <button class="look" type="button" data-icons="/assets/icons.svg" hidden><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg><span>Light look</span></button>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="/#get">Get CleanCut</a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<div class="page guide">
+  <div class="wrap">
+    <h1>Subtitles out of sync?</h1>
+    <p class="lead">Drop in the movie and its subtitle file. This page listens for the talking and moves the subtitles to where they belong.</p>
+    <div class="drop" id="drop">
+      <div class="s-slots"><span id="slot-movie">The movie</span><span id="slot-subs">Its subtitle file</span></div>
+      <label class="btn btn-primary btn-lg" for="pick"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#cc"/></svg>Choose both files</label>
+      <input class="sr" id="pick" type="file" multiple accept="video/*,audio/*,.mkv,.mp4,.m4v,.mov,.webm,.ts,.srt,.vtt,.ass,.ssa">
+      <p class="fine">Or drop them anywhere on this page. Nothing is uploaded, and your files stay as they are.</p>
+      <a class="plain on-touch" data-send="https://builtuseful.com/subtitle-sync/" data-title="Subtitle sync" href="mailto:?subject=Subtitle%20sync&amp;body=https%3A%2F%2Fbuiltuseful.com%2Fsubtitle-sync%2F%3Fsent">Are they on your computer? Send this page there</a>
+    </div>
+    <div class="s-now" role="status"><p id="say"></p><p id="saymore"></p><div class="s-bar" id="bar" hidden><i id="fill"></i></div></div>
+    <div class="card" id="result" hidden>
+      <h2 id="title" tabindex="-1"></h2><p id="more"></p>
+      <div id="checks"><span>Listen if it’s right:</span><button type="button" data-at="0.08">near the start</button><button type="button" data-at="0.5">in the middle</button><button type="button" data-at="0.88">near the end</button></div>
+      <p class="s-caption" id="caption"></p>
+      <div class="row"><button class="btn btn-primary btn-lg" id="save" type="button"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#download"/></svg>Save the fixed subtitles</button></div>
+      <div class="s-nudge"><span>Still a hair off?</span><button type="button" id="earlier">Show earlier</button><button type="button" id="later">Show later</button><b id="nudge"></b></div>
+      <p class="fine" id="saved" role="status"></p>
+    </div>
+    <noscript><p>This page needs JavaScript, because the work happens on your computer and not on ours.</p></noscript>
+
+<section id="hand"><h2>By hand, with two lines</h2>
+<p>No movie file here, or the browser can’t hear it? Add the subtitle file above. Then start the movie in your player and write down when two lines are really said: one near the start, one near the end.</p>
+<form class="s-hand" id="by-hand" autocomplete="off">
+<fieldset><legend>Near the start</legend><select id="line-a" aria-label="A line near the start"></select><input id="time-a" inputmode="text" placeholder="said at 1:23" aria-label="When the first line is said"></fieldset>
+<fieldset><legend>Near the end (leave it empty if they’re off by the same all through)</legend><select id="line-z" aria-label="A line near the end"></select><input id="time-z" inputmode="text" placeholder="said at 1:52:10" aria-label="When the last line is said"></fieldset>
+<div class="row"><button class="btn btn-ghost btn-lg" type="submit">Fix the times</button><span class="fine" id="hand-note" role="status"></span></div>
+</form></section>
+
+<section id="why"><h2>Why they’re off</h2>
+<div class="tablebox"><table><thead><tr><th>What you see</th><th>What happened</th></tr></thead><tbody>
+<tr><td>Always the same bit early or late</td><td>Your movie starts a little sooner or later than the one they were made for, often because of a logo or an intro.</td></tr>
+<tr><td>Fine at first, worse every minute</td><td>Another speed. Movies run at 24 pictures a second, and in Europe often at 25. Over two hours that’s about five minutes.</td></tr>
+<tr><td>Fine until one scene, then off</td><td>Another cut. There’s a scene more or less, or an ad break.</td></tr>
+<tr><td>Nothing fits, ever</td><td>It’s the file of another movie or episode. This page tells you when it thinks so.</td></tr>
+</tbody></table></div>
+<p>The first three are what this page fixes. It works out which one you have.</p></section>
+
+<section id="player"><h2>Only for tonight?</h2>
+<p>If they’re off by the same bit all through, your player may be quicker. In <a class="link" href="https://wiki.videolan.org/Hotkeys_table/">VLC</a> for Windows and Linux, press <b>G</b> and <b>H</b>. In <a class="link" href="https://mpv.io/manual/stable/">mpv</a> it’s <b>z</b> and <b>Shift+Z</b>, a tenth of a second each time. It only lasts for now, and it can’t help when they drift.</p></section>
+
+<section id="none"><h2>No subtitle file at all?</h2>
+<p>An app can write one from the sound. Here are <a class="link" href="/guides/make-movie-subtitles-mac/">the free ways to do that on a Mac</a>. Ours does it as well: <a class="link" href="/">CleanCut for Mac</a> makes subtitles for a whole library, and they fit, because they come from that very movie. It also mutes swearing, if you want that.</p>
+<div class="card contact"><div><p class="addr">CleanCut for Mac</p><p>For a folder full of movies. Try it on 3 videos, no card needed.</p></div><a class="btn btn-primary btn-lg" href="/#get">Try 3 videos free</a></div></section>
+
+<section id="qa"><h2>Questions</h2>
+<p><b>Does my movie get uploaded?</b><br>No. Your browser reads both files on your own computer and listens there. Nothing leaves it.</p><p><b>How can it know where the subtitles go?</b><br>It listens for talking. Where somebody talks, there should be a subtitle. So it slides one over the other until they match, for the usual film speeds and for movies with a scene more or less.</p><p><b>Does it work in other languages?</b><br>Yes. It goes by when people talk, not by what they say. English subtitles for a French movie work, too.</p><p><b>How close does it get?</b><br>In our test with 12 movies and episodes, each line came within a quarter of a second, for 11 of them. At the last one it was half a second off, and the page said that it wasn’t sure.</p><p><b>Can I fix Netflix or Prime Video subtitles?</b><br>No, only files you have. For a streaming app, try closing it and starting the episode again.</p></section>
+<p class="fine">Reading the files: <a class="link" href="https://github.com/Vanilagy/mediabunny">Mediabunny</a> (<a class="link" href="/bleep/LICENSE.txt">MPL 2.0</a>), and for Dolby sound its AC-3 part with <a class="link" href="https://ffmpeg.org/">FFmpeg</a> in it (<a class="link" href="/subtitle-sync/FFMPEG-LICENSE.txt">LGPL 2.1</a>). The idea of lining up by the talking is known from <a class="link" href="https://github.com/smacke/ffsubsync">ffsubsync</a>, which is great if you like a command line.</p>
+<section id="others"><h2>More</h2><ul class="jump"><li><a href="/guides/make-movie-subtitles-mac/">How to make subtitles for a movie on a Mac</a></li><li><a href="/movie-file-check/">Will this movie play on my TV?</a></li><li><a href="/plex-name-check/">Will Plex find it? Check the file name</a></li><li><a href="/clean-subtitles/">Take the swear words out of a subtitle file</a></li><li><a href="/guides/movie-voices-too-quiet/">Voices too quiet, everything else too loud</a></li></ul></section>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut <small>by Built Useful</small></a>
+    <ul>
+      <li><a href="/guides/">Guides</a></li>
+      <li><a href="/support.html">Support</a></li>
+      <li><a href="/privacy.html">Privacy</a></li>
+      <li><a href="/terms.html">Terms</a></li>
+      <li><a href="/press.html">Press</a></li>
+      <li><a data-href="email" data-subject="CleanCut" href="mailto:support@builtuseful.com?subject=CleanCut">Email us</a></li>
+    </ul>
+    <p class="right">© 2027 Built Useful</p>
+  </div>
+</footer>
+</body>
+</html>
