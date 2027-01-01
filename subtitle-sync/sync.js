@@ -1,6 +1,6 @@
 /* Subtitles out of sync? This page listens to the movie and moves them to where people talk. Everything happens in the browser.
    Reading the files: Mediabunny (MPL-2.0), https://github.com/Vanilagy/mediabunny, with its AC-3 part (FFmpeg, LGPL-2.1). */
-import { Listener, solve, move, spoken, HOP } from "./core.mjs";
+import { Listener, solve, move, spoken, fromLines } from "./core.mjs";
 const $ = (id) => document.getElementById(id);
 const el = (tag, set = {}, ...kids) => {
   const e = document.createElement(tag);
@@ -58,35 +58,60 @@ export function words(fix, cues) {
 }
 
 // ── the page ──
-let bunny = null, movie = null, subs = null, run = 0, fix = null, ctx = null, playing = null;
+let bunny = null, movie = null, subs = null, good = null, run = 0, fix = null, ctx = null, playing = null;
 const say = (text, more = "") => { $("say").textContent = text; $("saymore").textContent = more; };
 const KINDS = /\.(srt|vtt|ass|ssa)$/i;
 function slots() {
-  $("slot-movie").textContent = movie ? movie.name : "The movie"; $("slot-movie").classList.toggle("have", !!movie);
+  const first = good || movie; $("slot-movie").textContent = first ? first.name : "The movie"; $("slot-movie").classList.toggle("have", !!first);
   $("slot-subs").textContent = subs ? subs.name : "Its subtitle file"; $("slot-subs").classList.toggle("have", !!subs);
 }
 async function take(files) {
+  const texts = []; good = null; $("which").replaceChildren();
   for (const f of files) {
     if (KINDS.test(f.name)) {
       const file = parse(decode(new Uint8Array(await f.arrayBuffer())));
       if (file.cues.length < 1) { say("There are no times in that file", "An .srt, .vtt or .ass file with subtitles in it is what this needs."); continue; }
-      subs = { ...file, name: f.name };
+      subs = { ...file, name: f.name }; texts.push(subs); // (Two of them: see below.)
     } else if (/\.(sub|idx|sup)$/i.test(f.name)) say("Those are picture subtitles", "They can’t be read as text. Look for an .srt of the same movie.");
     else movie = { f, name: f.name };
   }
   fix = null; slots(); hand();
   $("result").hidden = true;
-  if (movie && subs) go();
-  else if (subs) say("Now the movie", "Add the movie, and this listens for where people talk. No movie file here? Do it by hand, below.");
+  if (texts.length > 1 && !files.some((f) => movie?.f === f)) which(texts.slice(-2));
+  else if (movie && subs) go();
+  else if (subs) say("Now the movie", "Add the movie, and this listens for where people talk. No movie file here? Two other ways are below.");
   else if (movie) say("Now the subtitle file", "The .srt next to the movie.");
 }
+// ── two subtitle files: one that fits stands in for the movie ──
+function which(two) {
+  run++; stop(); $("bar").hidden = true; movie = null; subs = null; slots(); hand();
+  say("Which one already fits the movie?", "The other one gets its times.");
+  $("which").replaceChildren(...two.map((t, i) => el("button", { type: "button", class: "btn btn-ghost", text: two[0].name === two[1].name ? `${t.name} (${i ? "second" : "first"})` : t.name, onclick: () => { good = t; subs = two[1 - i]; $("which").replaceChildren(); slots(); hand(); pair(); } })));
+}
+async function pair() {
+  const mine = ++run, there = good.cues, { cues } = subs, length = Math.max(...there.map((c) => c.to), ...cues.map((c) => c.to)) + 120;
+  stop(); $("result").hidden = true; say("Lining them up…"); await new Promise((r) => setTimeout(r, 30));
+  if (mine !== run) return;
+  const found = spoken(there).length < 5 ? null : solve(fromLines(there, length), cues, { most: Math.min(600, length / 2), early: 0 });
+  // (Twelve movies and made-up translations: right ones got 15 and more, the files of other movies 9 at most.)
+  if (!found || found.sure < 10) { say("I couldn’t line them up", "Most often, one of them is from another movie or episode."); return; }
+  fix = { ...found, nudge: 0 }; window.subtitleSync.last = fix;
+  show(words(fix, spoken(cues).length ? spoken(cues) : cues), found.sure < 13);
+}
+$("pick-two").addEventListener("change", (e) => {
+  const files = [...e.target.files], one = files.length === 1 && subs; e.target.value = "";
+  if (!files.length) return;
+  if (files.some((f) => !KINDS.test(f.name))) { say("Two subtitle files, please", "An .srt, .vtt or .ass file each. The movie goes into the box up here."); return; }
+  const old = one ? new File([subs.text], subs.name) : null; movie = null;
+  take(old ? [old, ...files] : files); $("drop").scrollIntoView({ block: "center", behavior: "smooth" });
+});
 async function open(f) {
   bunny ??= await import("mediabunny");
   const input = new bunny.Input({ source: new bunny.BlobSource(f), formats: bunny.ALL_FORMATS });
   const track = await input.getPrimaryAudioTrack().catch(() => null);
-  if (!track) { const e = new Error("none"); e.say = "This browser can’t open that movie"; e.more = "MP4, MOV and MKV files work here. You can still do it by hand, below."; throw e; }
+  if (!track) { const e = new Error("none"); e.say = "This browser can’t open that movie"; e.more = "MP4, MOV and MKV files work here. Two other ways are below."; throw e; }
   if (/^e?a?c-?3$/.test(track.codec || "")) { const dolby = await import("./mediabunny-ac3.min.mjs"); if (!open.dolby) { dolby.registerAc3Decoder(); open.dolby = true; } }
-  if (!(await track.canDecode().catch(() => false))) { const e = new Error("sound"); e.say = "This browser can’t hear that movie’s sound"; e.more = `${/dts|dca/i.test(String(track.codec || (await track.getInternalCodecId?.())) || "") ? "It’s DTS, and browsers don’t have that. " : ""}${typeof AudioDecoder === "undefined" ? "A newer Chrome, Edge or Safari can. " : ""}You can still do it by hand, below.`; throw e; }
+  if (!(await track.canDecode().catch(() => false))) { const e = new Error("sound"); e.say = "This browser can’t hear that movie’s sound"; e.more = `${/dts|dca/i.test(String(track.codec || (await track.getInternalCodecId?.())) || "") ? "It’s DTS, and browsers don’t have that. " : ""}${typeof AudioDecoder === "undefined" ? "A newer Chrome, Edge or Safari can. " : ""}Two other ways are below.`; throw e; }
   return { input, track, length: await track.computeDuration() };
 }
 async function go() {
@@ -130,19 +155,19 @@ async function go() {
     }
     if (mine !== run) return;
     $("bar").hidden = true;
-    if (!found || found.sure < 6) { say("I couldn’t line them up", "Most often, it’s the subtitle file of another movie or episode. If you know it’s the right one, do it by hand, below."); return; }
+    if (!found || found.sure < 6) { say("I couldn’t line them up", "Most often, it’s the subtitle file of another movie or episode. If you know it’s the right one, there are two other ways below."); return; }
     fix = { ...found, nudge: 0 }; window.subtitleSync.last = fix;
     show(words(fix, spoken(cues).length ? spoken(cues) : cues), found.sure < (length < 1800 ? 7.5 : 11)); // (Wrong files got up to 4 in short videos, up to 9 in long ones.)
   } catch (e) {
     if (mine !== run) return;
-    $("bar").hidden = true; say(e.say || "That didn’t work", e.more || "The movie couldn’t be read to the end. You can still do it by hand, below."); if (!e.say) console.warn(e);
+    $("bar").hidden = true; say(e.say || "That didn’t work", e.more || "The movie couldn’t be read to the end. Two other ways are below."); if (!e.say) console.warn(e);
   }
 }
 function show({ title, more }, unsure) {
-  say("");
-  $("title").textContent = title; $("more").textContent = more + (unsure ? " I’m not quite sure about this one, so please listen to a few lines first." : "");
+  say(""); $("which").replaceChildren();
+  $("title").textContent = title; $("more").textContent = more + (unsure ? " I’m not quite sure about this one, so please look at a few lines first." : "");
   $("result").hidden = false; $("saved").textContent = ""; nudged();
-  $("checks").hidden = $("caption").hidden = !movie?.open || !!fix.hand; $("caption").textContent = ""; $("title").focus({ preventScroll: true });
+  $("checks").hidden = $("caption").hidden = !movie?.open || !!fix.hand || !!good; $("caption").textContent = ""; $("title").focus({ preventScroll: true });
 }
 const nudged = () => { $("nudge").textContent = fix.nudge ? `${fix.nudge > 0 ? "+" : "−"}${Math.abs(fix.nudge).toFixed(1)} s` : ""; };
 for (const [id, by] of [["earlier", -0.1], ["later", 0.1]]) $(id).addEventListener("click", () => { fix.nudge = Math.round((fix.nudge + by) * 10) / 10; nudged(); $("saved").textContent = ""; });

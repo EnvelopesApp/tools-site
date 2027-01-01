@@ -70,6 +70,15 @@ function bar(cues, n, ratio) {
   return out;
 }
 
+/* Another subtitle file that already fits can stand in for the sound: above 0 where it has a line, below 0 where it hasn't. */
+export function fromLines(cues, seconds) {
+  const out = new Float32Array(Math.ceil(seconds / HOP) + 2);
+  for (const c of spoken(cues)) out.fill(1, Math.max(0, Math.round(c.from / HOP)), Math.round(Math.min(c.to, c.from + LONG) / HOP));
+  const slow = smooth(out, Math.round(30 / HOP));
+  for (let i = 0; i < out.length; i++) out[i] -= slow[i];
+  return out;
+}
+
 /* Speeds that really happen: film at 23.976, 24 and 25 pictures a second, one taken for the other. */
 export const SPEEDS = [1, 1001 / 1000, 1000 / 1001, 25 / 24, 24 / 25, 25 / (24000 / 1001), 24000 / 1001 / 25];
 
@@ -102,7 +111,7 @@ function slide(talk, cues, ratio, most) {
 /* Another cut of the movie (a scene more or less, an ad break) needs more than one shift. So: which shifts fit some stretch of it well,
    and which of those fits each line, when changing from one to the next costs something? */
 const EARLY = 0.09; // (People put a subtitle up a moment before the talking starts. Left in, or every answer would be that much off.)
-export function solve(talk, cues, { most = 180, speeds = SPEEDS } = {}) {
+export function solve(talk, cues, { most = 180, speeds = SPEEDS, early = EARLY } = {}) {
   const use = spoken(cues).sort((a, b) => a.from - b.from), few = coarse(talk);
   if (use.length < 5) return null;
   const tries = speeds.map((ratio) => ({ ratio, ...slide(few, use, ratio, most) })).sort((a, b) => b.score - a.score), { ratio } = tries[0];
@@ -140,7 +149,7 @@ export function solve(talk, cues, { most = 180, speeds = SPEEDS } = {}) {
   const total = (off) => out.reduce((t, p) => t + p.mine.reduce((u, c) => u + fit(c, p.shift + off), 0), 0), wrong = [];
   for (let i = 0; i < 100; i++) wrong.push(total(6 + i * 1.37), total(-6 - i * 1.37));
   const mean = wrong.reduce((a, b) => a + b, 0) / wrong.length, dev = Math.sqrt(wrong.reduce((a, b) => a + (b - mean) ** 2, 0) / wrong.length) || 1;
-  return { ratio, sure: (total(0) - mean) / dev, next: tries[1] ? tries[1].score / tries[0].score : 0, parts: out.map((p) => ({ from: p.from, shift: p.shift + EARLY, lines: p.mine.length })), lines: use.length };
+  return { ratio, sure: (total(0) - mean) / dev, next: tries[1] ? tries[1].score / tries[0].score : 0, parts: out.map((p) => ({ from: p.from, shift: p.shift + early, lines: p.mine.length })), lines: use.length };
 }
 /* The new time of an old one. */
 export function move(t, { ratio, parts }, start = t) { let p = parts[0]; for (const q of parts) if (start >= q.from) p = q; return t * ratio + p.shift; }
