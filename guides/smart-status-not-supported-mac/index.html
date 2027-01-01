@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SMART Status Not Supported on a Mac: What It Means</title>
+  <meta name="description" content="Disk Utility says SMART status Not Supported for your external drive. That’s no verdict on the drive. What it means, and three free ways to check it on a Mac.">
+  <link rel="canonical" href="https://builtuseful.com/guides/smart-status-not-supported-mac/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CleanCut for Mac">
+  <meta property="og:title" content="SMART Status Not Supported on a Mac: What It Means">
+  <meta property="og:description" content="Disk Utility says SMART status Not Supported for your external drive. That’s no verdict on the drive. What it means, and three free ways to check it on a Mac.">
+  <meta property="og:url" content="https://builtuseful.com/guides/smart-status-not-supported-mac/">
+  <meta property="og:image" content="https://builtuseful.com/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CleanCut for Mac. Your whole library, cleaned up and looked after.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B0C0F" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F6F6F3" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("look");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/cleancut.css">
+  <script src="/site-config.js" defer></script>
+  <script src="/cleancut.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "SMART Status Not Supported on a Mac: What It Means", "description": "Disk Utility says SMART status Not Supported for your external drive. That’s no verdict on the drive. What it means, and three free ways to check it on a Mac.", "url": "https://builtuseful.com/guides/smart-status-not-supported-mac/", "image": "https://builtuseful.com/assets/share.png", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "author": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}, "publisher": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CleanCut for Mac", "item": "https://builtuseful.com/cleancut/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://builtuseful.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "SMART Status Not Supported on a Mac: What It Means"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is “Not Supported” a bad sign?", "acceptedAnswer": {"@type": "Answer", "text": "No. It says something about the case and the cable’s chip, not about the drive."}}, {"@type": "Question", "name": "Can I turn SMART on?", "acceptedAnswer": {"@type": "Answer", "text": "Not in macOS. Either the case passes it on or it doesn’t. Another case is the only sure way."}}, {"@type": "Question", "name": "Does “Verified” mean my drive is healthy?", "acceptedAnswer": {"@type": "Answer", "text": "It means the drive hasn’t crossed its own line yet. Many die without ever saying so. A second copy is what saves you."}}, {"@type": "Question", "name": "Does an SSD have SMART?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, and the same goes for it: in a USB case, it depends on the chip."}}]}, {"@type": "VideoObject", "name": "Drive checks and a backup copy in CleanCut for Mac", "description": "Twenty seconds: a library drive is checked at night, then its videos are copied to a second drive and compared.", "thumbnailUrl": "https://builtuseful.com/assets/press/drives-poster.jpg", "uploadDate": "2026-12-25T00:00:00-05:00", "contentUrl": "https://builtuseful.com/assets/press/drives-and-backup.mp4", "duration": "PT20S"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/cleancut/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/cleancut/#features">Features</a>
+      <a href="/cleancut/#qa">Q&amp;A</a>
+      <a href="/support.html">Support</a>
+      <button class="look" type="button" data-icons="/assets/icons.svg" hidden><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg><span>Light look</span></button>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="/cleancut/#get">Get CleanCut</a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<div class="page guide">
+  <div class="wrap">
+    <p class="eyebrow"><a href="/guides/">Guides</a></p>
+    <h1>SMART status: Not Supported. Is the drive broken?</h1>
+    <p class="lead">No. Your Mac asked the drive how it feels, and nobody passed the question on. The drive itself may be perfectly fine, or not. Here’s how to find out anyway.</p>
+    <p class="fine">Looked at on a Mac with macOS 26.5, on January 1, 2027.</p>
+<section id="short"><h2>What each answer means</h2>
+<div class="tablebox"><table>
+<thead><tr><th>Disk Utility says</th><th>Which means</th><th>So</th></tr></thead>
+<tbody>
+<tr><td><b>Verified</b></td><td>The drive says it’s fine</td><td>Good. It can still fail without a word, so keep a copy.</td></tr>
+<tr><td><b>Not Supported</b></td><td>No answer came through</td><td>Nothing is known, good or bad. Check it one of the ways below.</td></tr>
+<tr><td><b>Failing</b></td><td>The drive expects to fail</td><td>Copy everything off it today. Don’t run tests first.</td></tr>
+</tbody></table></div>
+<p>To see it, open Disk Utility, choose View › Show All Devices, and click the drive itself, the top line, not the volume under it. Or in Terminal, with your drive’s name:</p>
+<pre class="code"><code>diskutil info "/Volumes/Movies" | grep SMART</code></pre></section>
+
+<section id="why"><h2>Why it says that</h2>
+<p>SMART is the drive’s own diary: how many hours it ran, how many bad spots it found, how warm it got. Inside an external drive there’s a little chip between the drive and the USB cable. If that chip doesn’t pass the question on, your Mac hears nothing and writes “Not Supported”. The drive behind it is writing its diary all the same.</p>
+<p><b>Doesn’t every USB drive say that on a Mac?</b> You’ll read that a lot, and for years it was mostly so. On our Mac with macOS 26.5, all three USB drives say <b>Verified</b>. A small SSD in a case we bought separately said <b>Not Supported</b>, and no tool we tried got through to it. So it’s the case that decides, and maybe your version of macOS.</p></section>
+
+<section id="ways"><h2>Three ways to check it anyway</h2>
+<ol class="steps">
+<li><div><b>Read everything on it once</b>That’s the test that counts. A bad spot shows when something tries to read it. This line reads each file from start to end and names the ones that won’t. It changes nothing, and 5 TB take about a night:
+<pre class="code"><code>find "/Volumes/Movies" -type f -exec sh -c 'cat "$1" &gt; /dev/null || echo "Trouble: $1"' _ {} \;</code></pre></div></li>
+<li><div><b>Try a tool that asks differently</b><a class="link" href="https://binaryfruit.com/drivedx">DriveDx</a> shows the whole diary, if it gets one. For some USB cases its maker says <a class="link" href="https://binaryfruit.com/drivedx/usb-drive-support">you need an extra driver</a>. Try the free trial before you pay: if your case stays silent, no app can change that.</div></li>
+<li><div><b>Give the drive another case</b>Only if it’s a drive you can take out yourself. A USB dock for bare drives costs little, and some pass SMART on. Look for “SMART” or “UASP/SAT” in what buyers say, not only on the box.</div></li>
+</ol>
+<p>First Aid in Disk Utility is worth a run too, but it checks how the files are organized. It’s no health check for the drive.</p></section>
+
+<section id="signs"><h2>Signs that matter more than the word</h2>
+<ul>
+<li>It clicks, over and over. Unplug it. If it has the only copy of something, ask a recovery service first.</li>
+<li>Copying crawls at the same file each time, or stops there with an error.</li>
+<li>It vanishes and comes back. That’s often only <a class="link" href="/guides/external-hard-drive-keeps-disconnecting-mac/">the cable, the hub or the case</a>, but find out which.</li>
+<li>A movie that played last year stops in the middle now.</li>
+</ul>
+<p>With any of these, <a class="link" href="/guides/check-and-back-up-movie-drive-mac/">make a second copy</a> before you look any further.</p></section>
+
+<section id="cleancut"><h2>If it’s the drive your movies are on</h2>
+<p>We make <a class="link" href="/cleancut/">CleanCut for Mac</a>, an app for people with a folder full of movies. It asks the drive every day. If the case passes nothing on, it says so, and leans on the rest: once a week it writes a 1 GB test file and reads it back, once a month it has read every video through, a bit each night. And it keeps a second copy on another drive, compared file by file.</p>
+<div class="card clip"><video controls playsinline preload="none" width="1600" height="900" poster="/assets/press/drives-poster.jpg" src="/assets/press/drives-and-backup.mp4" aria-label="Twenty seconds, with music: a library drive is checked at night, then its videos are copied to a second drive and compared"></video><p class="note"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info"/></svg><span>Drawn for the video, with made-up numbers.</span></p></div></section>
+
+<section id="qa"><h2>Questions</h2>
+<p><b>Is “Not Supported” a bad sign?</b><br>No. It says something about the case and the cable’s chip, not about the drive.</p>
+<p><b>Can I turn SMART on?</b><br>Not in macOS. Either the case passes it on or it doesn’t. Another case is the only sure way.</p>
+<p><b>Does “Verified” mean my drive is healthy?</b><br>It means the drive hasn’t crossed its own line yet. Many die without ever saying so. A second copy is what saves you.</p>
+<p><b>Does an SSD have SMART?</b><br>Yes, and the same goes for it: in a USB case, it depends on the chip.</p></section>
+<section><div class="card contact"><div><p class="addr">Is it the drive with your movies?</p><p>Let CleanCut for Mac keep an eye on it. Try it on 3 videos, free. No card needed.</p></div><a class="btn btn-primary btn-lg" href="/cleancut/#get">Try 3 videos free</a></div></section>
+<section id="more"><h2>More guides</h2><ul class="jump"><li><a href="/guides/external-hard-drive-keeps-disconnecting-mac/">Your external drive keeps disconnecting. Cable, hub, case or drive?</a></li><li><a href="/guides/check-and-back-up-movie-drive-mac/">How to check and back up the drive your movies are on</a></li><li><a href="/guides/mkv-to-mp4-mac/">MKV to MP4 on a Mac, without losing quality</a></li></ul></section>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="/cleancut/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut <small>by Built Useful</small></a>
+    <ul>
+      <li><a href="/guides/">Guides</a></li>
+      <li><a href="/support.html">Support</a></li>
+      <li><a href="/privacy.html">Privacy</a></li>
+      <li><a href="/terms.html">Terms</a></li>
+      <li><a href="/press.html">Press</a></li>
+      <li><a data-href="email" data-subject="CleanCut" href="mailto:support@builtuseful.com?subject=CleanCut">Email us</a></li>
+    </ul>
+    <p class="right">© 2027 Built Useful</p>
+  </div>
+</footer>
+</body>
+</html>

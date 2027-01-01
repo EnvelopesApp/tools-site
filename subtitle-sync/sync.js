@@ -1,6 +1,6 @@
 /* Subtitles out of sync? This page listens to the movie and moves them to where people talk. Everything happens in the browser.
    Reading the files: Mediabunny (MPL-2.0), https://github.com/Vanilagy/mediabunny, with its AC-3 part (FFmpeg, LGPL-2.1). */
-import { Listener, solve, move, spoken, fromLines } from "./core.mjs";
+import { Listener, solve, move, spoken, fromLines } from "./core.mjs"; import { decode } from "./letters.mjs";
 const $ = (id) => document.getElementById(id);
 const el = (tag, set = {}, ...kids) => {
   const e = document.createElement(tag);
@@ -12,11 +12,6 @@ const el = (tag, set = {}, ...kids) => {
 // ── the subtitle file: only its times are ever changed ──
 const TIME = /(?:(\d{1,3}):)?(\d{1,2}):(\d{2})([.,])(\d{1,3})/g;
 const secs = (h, m, s, f) => (+h || 0) * 3600 + +m * 60 + +s + +f.padEnd(3, "0") / 1000;
-function decode(bytes) {
-  if (bytes[0] === 0xff && bytes[1] === 0xfe) return new TextDecoder("utf-16le").decode(bytes);
-  if (bytes[0] === 0xfe && bytes[1] === 0xff) return new TextDecoder("utf-16be").decode(bytes);
-  try { return new TextDecoder("utf-8", { fatal: true }).decode(bytes); } catch { return new TextDecoder("windows-1252").decode(bytes); }
-}
 export function parse(text) {
   const lines = text.split(/\r?\n/), cues = [];
   lines.forEach((l, i) => {
@@ -69,7 +64,9 @@ async function take(files) {
   const texts = []; good = null; $("which").replaceChildren();
   for (const f of files) {
     if (KINDS.test(f.name)) {
-      const file = parse(decode(new Uint8Array(await f.arrayBuffer())));
+      const bytes = new Uint8Array(await f.arrayBuffer()), { text, name } = decode(bytes), file = parse(text);
+      // An old file, not in UTF-8: what we read is for showing. The one we save is the old bytes, with new times.
+      if (name) { let raw = ""; for (let i = 0; i < bytes.length; i += 8192) raw += String.fromCharCode(...bytes.subarray(i, i + 8192)); if (raw.split(/\r?\n/).length === file.lines.length) Object.assign(file, { text: raw, lines: raw.split(/\r?\n/), old: true }); }
       if (file.cues.length < 1) { say("There are no times in that file", "An .srt, .vtt or .ass file with subtitles in it is what this needs."); continue; }
       subs = { ...file, name: f.name }; texts.push(subs); // (Two of them: see below.)
     } else if (/\.(sub|idx|sup)$/i.test(f.name)) say("Those are picture subtitles", "They can’t be read as text. Look for an .srt of the same movie.");
@@ -102,7 +99,7 @@ $("pick-two").addEventListener("change", (e) => {
   const files = [...e.target.files], one = files.length === 1 && subs; e.target.value = "";
   if (!files.length) return;
   if (files.some((f) => !KINDS.test(f.name))) { say("Two subtitle files, please", "An .srt, .vtt or .ass file each. The movie goes into the box up here."); return; }
-  const old = one ? new File([subs.text], subs.name) : null; movie = null;
+  const old = one ? new File([subs.old ? Uint8Array.from(subs.text, (c) => c.charCodeAt(0)) : subs.text], subs.name) : null; movie = null;
   take(old ? [old, ...files] : files); $("drop").scrollIntoView({ block: "center", behavior: "smooth" });
 });
 async function open(f) {
@@ -172,7 +169,7 @@ function show({ title, more }, unsure) {
 const nudged = () => { $("nudge").textContent = fix.nudge ? `${fix.nudge > 0 ? "+" : "−"}${Math.abs(fix.nudge).toFixed(1)} s` : ""; };
 for (const [id, by] of [["earlier", -0.1], ["later", 0.1]]) $(id).addEventListener("click", () => { fix.nudge = Math.round((fix.nudge + by) * 10) / 10; nudged(); $("saved").textContent = ""; });
 $("save").addEventListener("click", () => {
-  const a = el("a", { href: URL.createObjectURL(new Blob([rewrite(subs, fix)], { type: "text/plain" })), download: subs.name });
+  const a = el("a", { href: URL.createObjectURL(new Blob([subs.old ? Uint8Array.from(rewrite(subs, fix), (c) => c.charCodeAt(0)) : rewrite(subs, fix)], { type: "text/plain" })), download: subs.name });
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
   $("saved").textContent = `Saved as ${subs.name}. Put it next to the movie, in place of the old one.`;
 });
