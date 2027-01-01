@@ -22,7 +22,7 @@ NEW = ["index.html", "cleancut/index.html", "notes/index.html", "support.html", 
 OLD = ["envelopes.html", "polishkey.html", "snaptask.html", "about.html", "apps.html"]
 SITE = "https://builtuseful.com/"
 # Their folder's name is their address, and they say other companies' prices.
-GUIDES = sorted([p.relative_to(ROOT).as_posix() for p in ROOT.glob("guides/**/index.html")] + [p.relative_to(ROOT).as_posix() for p in ROOT.glob("notes/*/index.html")] + ["swear-word-counter/index.html", "clean-subtitles/index.html", "movie-file-check/index.html", "plex-name-check/index.html", "swear-jar/index.html", "bleep/index.html", "clean-swear-words/index.html", "subtitle-sync/index.html"])
+GUIDES = sorted([p.relative_to(ROOT).as_posix() for p in ROOT.glob("guides/**/index.html")] + [p.relative_to(ROOT).as_posix() for p in ROOT.glob("notes/*/index.html")] + ["swear-word-counter/index.html", "clean-subtitles/index.html", "movie-file-check/index.html", "plex-name-check/index.html", "swear-jar/index.html", "bleep/index.html", "clean-swear-words/index.html", "subtitle-sync/index.html", "movie-permission-slip/index.html"])
 
 
 class Page(HTMLParser):
