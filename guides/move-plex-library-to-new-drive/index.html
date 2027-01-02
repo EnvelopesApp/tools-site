@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Move a Plex Library to a New Drive and Keep Your Watch History</title>
+  <meta name="description" content="Two ways to move a Plex library to a new external drive on a Mac without losing posters, watched marks or the date added. One takes only a rename. With the steps.">
+  <link rel="canonical" href="https://builtuseful.com/guides/move-plex-library-to-new-drive/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CleanCut for Mac">
+  <meta property="og:title" content="Move a Plex Library to a New Drive and Keep Your Watch History">
+  <meta property="og:description" content="Two ways to move a Plex library to a new external drive on a Mac without losing posters, watched marks or the date added. One takes only a rename. With the steps.">
+  <meta property="og:url" content="https://builtuseful.com/guides/move-plex-library-to-new-drive/">
+  <meta property="og:image" content="https://builtuseful.com/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CleanCut for Mac. Your whole library, cleaned up and looked after.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B0C0F" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F6F6F3" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("look");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/cleancut.css">
+  <script src="/site-config.js" defer></script>
+  <script src="/cleancut.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Move a Plex Library to a New Drive and Keep Your Watch History", "description": "Two ways to move a Plex library to a new external drive on a Mac without losing posters, watched marks or the date added. One takes only a rename. With the steps.", "url": "https://builtuseful.com/guides/move-plex-library-to-new-drive/", "image": "https://builtuseful.com/assets/share.png", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "author": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}, "publisher": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CleanCut for Mac", "item": "https://builtuseful.com/cleancut/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://builtuseful.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Move a Plex Library to a New Drive and Keep Your Watch History"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Plex shows everything twice. Is that wrong?", "acceptedAnswer": {"@type": "Answer", "text": "It should show each movie once, with two versions in it, as long as both drives are plugged in. If you see two posters, the names on the two drives differ. Check them here."}}, {"@type": "Question", "name": "Everything says “unavailable”. Is it lost?", "acceptedAnswer": {"@type": "Answer", "text": "No. Plex can’t find the files right now. Look whether the drive is plugged in, and whether it’s called exactly as before, without a 1 behind it. Then press Scan Library Files. Don’t press Empty Trash before they’re back."}}, {"@type": "Question", "name": "Can I do it with a NAS?", "acceptedAnswer": {"@type": "Answer", "text": "The second way, yes. Connect to the NAS in Finder first, then add its folder in Plex."}}, {"@type": "Question", "name": "How big should the new one be?", "acceptedAnswer": {"@type": "Answer", "text": "Work it out here. On 8 TB, there’s room for well over a thousand movies in HD."}}]}, {"@type": "VideoObject", "name": "Drive checks and a backup copy in CleanCut for Mac", "description": "Twenty seconds: a library drive is checked at night, then its videos are copied to a second drive and compared.", "thumbnailUrl": "https://builtuseful.com/assets/press/drives-poster.jpg", "uploadDate": "2026-12-25T00:00:00-05:00", "contentUrl": "https://builtuseful.com/assets/press/drives-and-backup.mp4", "duration": "PT20S"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/cleancut/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/cleancut/#features">Features</a>
+      <a href="/cleancut/#qa">Q&amp;A</a>
+      <a href="/support.html">Support</a>
+      <button class="look" type="button" data-icons="/assets/icons.svg" hidden><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg><span>Light look</span></button>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="/cleancut/#get">Get CleanCut</a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<div class="page guide">
+  <div class="wrap">
+    <p class="eyebrow"><a href="/guides/">Guides</a></p>
+    <h1>Move your Plex movies to a bigger drive</h1>
+    <p class="lead">The movies are on the drive. The posters, the watched marks and the dates are in Plex, on your computer. Plex only loses them if it looks for the movies while they’re gone. So switch one thing off first, and copy instead of moving.</p>
+    <p class="fine">We moved our own library this way in December 2026, with 331 videos on it: the dates and the watched marks were still there. The names of the settings are from Plex Media Server 1.43.6.</p>
+<section id="first"><h2>Before both ways: switch one thing off</h2>
+<p>In Plex, open Settings, pick your server, then Library. Untick <b>Empty trash automatically after every scan</b>, and press Save Changes.</p>
+<p>With it on, Plex can look for a movie, not find it, and throw its entry away, with everything it knew. With it off, the movie is only marked as unavailable until it turns up again.</p></section>
+
+<section id="copy"><h2>Copy, don’t move</h2>
+<ol class="steps">
+<li><div><b>Get the new drive ready</b>A new one often comes ready for Windows. If it’s only for your Mac, erase it in Disk Utility as APFS. That wipes it, so do it before anything is on it.</div></li>
+<li><div><b>Drag the movie folder onto it in Finder</b>Between two drives, that makes a copy and leaves the old one as it is. Keep the folders and the file names the way they are. Our 590 GB took three and a half hours from an old drive.</div></li>
+<li><div><b>Compare the two</b>This line reads both and prints only what’s missing or different. With your drives’ names:
+<pre class="code"><code>diff -rq -x .DS_Store "/Volumes/Old/Movies" "/Volumes/New/Movies"</code></pre>If it prints nothing, they’re the same.</div></li>
+</ol></section>
+
+<section id="name"><h2>Way 1: give the new drive the old one’s name</h2>
+<p>Plex remembers the whole path to each movie, and on a Mac that starts with the drive’s name, like /Volumes/Movies. If the new drive has the same name and the same folders, Plex finds everything where it was.</p>
+<ol class="steps">
+<li><div><b>Quit Plex Media Server</b>Its icon is in the menu bar, at the top of the screen.</div></li>
+<li><div><b>Rename the old drive</b>In Finder, click its name and press Return. Movies becomes Movies old.</div></li>
+<li><div><b>Rename the new drive</b>Now it can be called Movies, letter for letter.</div></li>
+<li><div><b>Open Plex Media Server and play something</b>If the Mac asks whether Plex may use files on a removable volume, allow it.</div></li>
+</ol>
+<p><b>Keep to that order.</b> Two drives can’t have one name at the same time. We tried it: the Mac quietly calls the second one “Movies 1”, and Plex finds nothing there. If that has happened to you, rename the old one, then eject the new one and plug it in again.</p></section>
+
+<section id="folder"><h2>Way 2: tell Plex about the new folder</h2>
+<p>Take this one if you want another name, or other folders.</p>
+<ol class="steps">
+<li><div><b>Add the new folder, and keep the old one</b>In Plex, point at the library on the left, click the three dots, then Manage Library › Edit… and Add folders. Browse to the folder on the new drive, and save.</div></li>
+<li><div><b>Let it scan to the end</b>Every movie now has two files, and Plex sees it’s the same movie. Open one, click its three dots and then Get Info: both places should be in there.</div></li>
+<li><div><b>Take the old folder out</b>Edit… again, remove the old folder, save, and let it scan once more.</div></li>
+<li><div><b>Empty the trash by hand</b>Three dots › Manage Library › Empty Trash. That clears what’s left of the old place. Do it for each library.</div></li>
+</ol></section>
+
+<section id="after"><h2>When it plays</h2>
+<ul>
+<li>Switch <b>Empty trash automatically after every scan</b> back on, if you had it on.</li>
+<li><b>Don’t wipe the old drive.</b> You’ve just made what most movie collections lack: a second copy. Put it in a drawer, and bring it up to date now and then. <a class="link" href="/guides/check-and-back-up-movie-drive-mac/">Here’s how to check it and keep it fresh</a>.</li>
+<li>Plex’s own data didn’t move, it’s still on your Mac. <a class="link" href="/guides/back-up-plex-server-mac/">Back that up too</a>, it’s small.</li>
+</ul>
+<p>Plex describes the second way <a class="link" href="https://support.plex.tv/articles/201154537-move-media-content-to-a-new-location/">in its own help</a>, for Windows and Linux as well.</p></section>
+
+<section id="cleancut"><h2>Keeping the second copy fresh</h2>
+<p>That’s the part everybody means to do. We make <a class="link" href="/cleancut/">CleanCut for Mac</a>: it copies each new movie to the second drive by itself, compares the two file by file, and looks after both drives’ health. It can also write missing subtitles, and mute swearing if you want that.</p>
+<div class="card clip"><video controls playsinline preload="none" width="1600" height="900" poster="/assets/press/drives-poster.jpg" src="/assets/press/drives-and-backup.mp4" aria-label="Twenty seconds, with music: a library drive is checked at night, then its videos are copied to a second drive and compared"></video><p class="note"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info"/></svg><span>Drawn for the video, with made-up numbers.</span></p></div></section>
+
+<section id="qa"><h2>Questions</h2>
+<p><b>Plex shows everything twice. Is that wrong?</b><br>It should show each movie once, with two versions in it, as long as both drives are plugged in. If you see two posters, the names on the two drives differ. <a class="link" href="/plex-name-check/">Check them here</a>.</p>
+<p><b>Everything says “unavailable”. Is it lost?</b><br>No. Plex can’t find the files right now. Look whether the drive is plugged in, and whether it’s called exactly as before, without a 1 behind it. Then press Scan Library Files. Don’t press Empty Trash before they’re back.</p>
+<p><b>The drive is there, and Plex still finds nothing.</b><br>Open System Settings › Privacy &amp; Security › Files &amp; Folders, and look whether Plex Media Server may use removable volumes. Switch it on, then quit Plex Media Server and open it again.</p>
+<p><b>Can I do it with a NAS?</b><br>The second way, yes. Connect to the NAS in Finder first, then add its folder in Plex.</p>
+<p><b>How big should the new one be?</b><br><a class="link" href="/how-many-movies-fit/">Work it out here</a>. On 8 TB, there’s room for well over a thousand movies in HD.</p></section>
+<section><div class="card contact"><div><p class="addr">Two drives, one job less</p><p>CleanCut keeps the second copy fresh and checks both drives. Free for 3 videos, no card needed.</p></div><a class="btn btn-primary btn-lg" href="/cleancut/#get">Try 3 videos free</a></div></section>
+<section id="more"><h2>More guides</h2><ul class="jump"><li><a href="/guides/back-up-plex-server-mac/">Back up your Plex server on a Mac</a></li><li><a href="/guides/check-and-back-up-movie-drive-mac/">How to check and back up the drive your movies are on</a></li><li><a href="/guides/external-hard-drive-keeps-disconnecting-mac/">Your external drive keeps disconnecting. Cable, hub, case or drive?</a></li><li><a href="/guides/plex-subtitles-not-showing/">Plex subtitles: not there, always on, or out of sync</a></li></ul></section>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="/cleancut/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut <small>by Built Useful</small></a>
+    <ul>
+      <li><a href="/guides/">Guides</a></li>
+      <li><a href="/support.html">Support</a></li>
+      <li><a href="/privacy.html">Privacy</a></li>
+      <li><a href="/terms.html">Terms</a></li>
+      <li><a href="/press.html">Press</a></li>
+      <li><a data-href="email" data-subject="CleanCut" href="mailto:support@builtuseful.com?subject=CleanCut">Email us</a></li>
+    </ul>
+    <p class="right">© 2027 Built Useful</p>
+  </div>
+</footer>
+</body>
+</html>

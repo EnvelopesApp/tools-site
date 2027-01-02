@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Back Up a Plex Server on a Mac: Settings, Posters, Watch History</title>
+  <meta name="description" content="What to copy so a Plex server survives a dead Mac: one folder and one small file. With a line for Terminal, Plex’s own database backup, and how to put it all back.">
+  <link rel="canonical" href="https://builtuseful.com/guides/back-up-plex-server-mac/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CleanCut for Mac">
+  <meta property="og:title" content="Back Up a Plex Server on a Mac: Settings, Posters, Watch History">
+  <meta property="og:description" content="What to copy so a Plex server survives a dead Mac: one folder and one small file. With a line for Terminal, Plex’s own database backup, and how to put it all back.">
+  <meta property="og:url" content="https://builtuseful.com/guides/back-up-plex-server-mac/">
+  <meta property="og:image" content="https://builtuseful.com/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CleanCut for Mac. Your whole library, cleaned up and looked after.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B0C0F" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F6F6F3" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("look");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/cleancut.css">
+  <script src="/site-config.js" defer></script>
+  <script src="/cleancut.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Back Up a Plex Server on a Mac: Settings, Posters, Watch History", "description": "What to copy so a Plex server survives a dead Mac: one folder and one small file. With a line for Terminal, Plex’s own database backup, and how to put it all back.", "url": "https://builtuseful.com/guides/back-up-plex-server-mac/", "image": "https://builtuseful.com/assets/share.png", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "author": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}, "publisher": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CleanCut for Mac", "item": "https://builtuseful.com/cleancut/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://builtuseful.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Back Up a Plex Server on a Mac: Settings, Posters, Watch History"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How often should I do this?", "acceptedAnswer": {"@type": "Answer", "text": "Once a month is plenty for most homes. And always before you update macOS or move to a new Mac."}}, {"@type": "Question", "name": "Can I copy it while Plex is running?", "acceptedAnswer": {"@type": "Answer", "text": "The posters, yes. The database, better not. Plex’s own scheduled backup is made for that."}}, {"@type": "Question", "name": "Can I see what’s in my library without Plex?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. This page makes a list out of your movie folder, for Excel or to print. Nice to have, if the worst happens."}}, {"@type": "Question", "name": "Is there a setting for the whole server?", "acceptedAnswer": {"@type": "Answer", "text": "No. Plex backs up its database by itself, but not the posters or the settings."}}, {"@type": "Question", "name": "Will this work from Windows to a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Not like this. Plex’s instructions are for moving within the same kind of system."}}]}, {"@type": "VideoObject", "name": "Drive checks and a backup copy in CleanCut for Mac", "description": "Twenty seconds: a library drive is checked at night, then its videos are copied to a second drive and compared.", "thumbnailUrl": "https://builtuseful.com/assets/press/drives-poster.jpg", "uploadDate": "2026-12-25T00:00:00-05:00", "contentUrl": "https://builtuseful.com/assets/press/drives-and-backup.mp4", "duration": "PT20S"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/cleancut/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/cleancut/#features">Features</a>
+      <a href="/cleancut/#qa">Q&amp;A</a>
+      <a href="/support.html">Support</a>
+      <button class="look" type="button" data-icons="/assets/icons.svg" hidden><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg><span>Light look</span></button>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="/cleancut/#get">Get CleanCut</a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<div class="page guide">
+  <div class="wrap">
+    <p class="eyebrow"><a href="/guides/">Guides</a></p>
+    <h1>Back up your Plex server on a Mac</h1>
+    <p class="lead">Everything Plex knows is in one folder and one small settings file: the libraries, the posters, who watched what. Copy those two, and you can bring the server back on any Mac. The movies are not in there.</p>
+    <p class="fine">Looked up on a real server with Plex Media Server 1.43.6 and macOS 26.5, on January 1, 2027. The line for Terminal was tried on the same Mac.</p>
+<section id="what"><h2>What to copy</h2>
+<ul>
+<li><b>Copy the folder “Plex Media Server”</b> in Library › Application Support. It has the libraries, the posters, the watched marks and the playlists.</li>
+<li><b>Copy the file “com.plexapp.plexmediaserver.plist”</b> in Library › Preferences. It has the server’s settings, and which server it is.</li>
+<li><b>Leave “PlexMediaServer”</b> in Library › Caches. Plex makes that again by itself.</li>
+<li><b>The movies</b> are on your movie drive, and <a class="link" href="/guides/check-and-back-up-movie-drive-mac/">backing those up is another job</a>.</li>
+</ul>
+<p>It’s the Library folder in your own home folder, and macOS hides it. In Finder, choose Go › Go to Folder, and paste <b>~/Library/Application Support</b>.</p>
+<p>It’s smaller than you’d think. On our server, with 115 movies and 1,662 episodes, the whole folder is 1.2 GB. It gets a lot bigger if Plex makes preview pictures for the timeline.</p></section>
+
+<section id="do"><h2>Do it now, in two minutes</h2>
+<ol class="steps">
+<li><div><b>Quit Plex Media Server</b>Click its icon in the menu bar, at the top of the screen, and quit it. While it runs, the database is being written to, and a copy can come out broken.</div></li>
+<li><div><b>Copy the two</b>By hand in Finder, or with this in Terminal. Put your drive’s name where it says Backup:
+<pre class="code"><code>B="/Volumes/Backup/Plex $(date +%F)"; mkdir "$B" &amp;&amp; ditto ~/"Library/Application Support/Plex Media Server" "$B/Plex Media Server" &amp;&amp; cp ~/Library/Preferences/com.plexapp.plexmediaserver.plist "$B/" &amp;&amp; echo Done</code></pre>It makes a folder with today’s date, and says Done when both are in it.</div></li>
+<li><div><b>Open Plex Media Server again</b></div></li>
+</ol>
+<p><b>Keep that copy to yourself.</b> The settings file holds the key to your Plex account. Don’t post it in a forum, and don’t put it in a shared folder.</p></section>
+
+<section id="self"><h2>Two things that do it for you</h2>
+<ul>
+<li><b>Time Machine.</b> If it backs up your Mac, both are in it already.</li>
+<li><b>Plex itself.</b> Under Settings › your server › Scheduled Tasks, there’s <b>Backup database every three days</b>. It keeps the last four, with a date behind the name. The catch: they’re on the same disk as the real one. Click Show Advanced, and set <b>Backup directory</b> to a folder on another drive. It’s only the database, without the posters and settings.</li>
+</ul>
+<p>And for the watched marks there’s a third. In the web app, under Settings › Account, <a class="link" href="https://support.plex.tv/articles/sync-watch-state-and-ratings/">Sync My Watch State and Ratings</a> keeps them with your Plex account as well. So they’re not only on your Mac. The price is that Plex then knows what you’ve watched.</p></section>
+
+<section id="back"><h2>Putting it back, or moving to a new Mac</h2>
+<ol class="steps">
+<li><div><b>Install Plex Media Server, open it once, and quit it</b>If a setup page opens, close it.</div></li>
+<li><div><b>Put the folder back</b>Drag your copy of Plex Media Server into Library › Application Support, and replace the one that’s there.</div></li>
+<li><div><b>Put the settings back</b>In Terminal, with the path to your copy. This way macOS takes notice of it, and doesn’t write its old version over it:
+<pre class="code"><code>defaults import com.plexapp.plexmediaserver "/Volumes/Backup/Plex 2027-01-01/com.plexapp.plexmediaserver.plist"</code></pre></div></li>
+<li><div><b>Plug in the movie drive, then open Plex</b>If the drive has the same name as before, Plex finds everything. If not, <a class="link" href="/guides/move-plex-library-to-new-drive/">tell it the new place</a>, and keep Empty trash automatically switched off until it does.</div></li>
+</ol>
+<p>Retire the old one. Both Macs now claim to be the same server, and they shouldn’t run at the same time. Plex has <a class="link" href="https://support.plex.tv/articles/201370363-move-an-install-to-another-system/">its own page about moving</a>, with the steps for Windows and Linux.</p></section>
+
+<section id="database"><h2>Only the database is broken?</h2>
+<p>Then you don’t need the whole copy. Quit Plex, and open this folder:</p>
+<pre class="code"><code>~/Library/Application Support/Plex Media Server/Plug-in Support/Databases</code></pre>
+<ol class="steps">
+<li><div><b>Put the broken ones aside</b>Move com.plexapp.plugins.library.db to your desktop, and the two with the same name and -shm and -wal at the end. Do the same with the three that have <b>blobs</b> in the name.</div></li>
+<li><div><b>Take one with a date</b>Make a copy of com.plexapp.plugins.library.db and the date, and take the date off the copy’s name. The same for the blobs one, from the same day.</div></li>
+<li><div><b>Open Plex</b>Whatever you watched or added after that day is new to it. <a class="link" href="https://support.plex.tv/articles/202485658-restore-a-database-backed-up-via-scheduled-tasks/">Plex’s page about this</a> has the details.</div></li>
+</ol></section>
+
+<section id="cleancut"><h2>And the movies themselves</h2>
+<p>A Plex server without movies is a nice collection of posters. We make <a class="link" href="/cleancut/">CleanCut for Mac</a>, which keeps a second copy of the movie drive on another drive, checks both, and tells you if one is going. It also writes missing subtitles, and mutes swearing if you want that.</p>
+<div class="card clip"><video controls playsinline preload="none" width="1600" height="900" poster="/assets/press/drives-poster.jpg" src="/assets/press/drives-and-backup.mp4" aria-label="Twenty seconds, with music: a library drive is checked at night, then its videos are copied to a second drive and compared"></video><p class="note"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info"/></svg><span>Drawn for the video, with made-up numbers.</span></p></div></section>
+
+<section id="qa"><h2>Questions</h2>
+<p><b>How often should I do this?</b><br>Once a month is plenty for most homes. And always before you update macOS or move to a new Mac.</p>
+<p><b>Can I copy it while Plex is running?</b><br>The posters, yes. The database, better not. Plex’s own scheduled backup is made for that.</p>
+<p><b>Can I see what’s in my library without Plex?</b><br>Yes. <a class="link" href="/plex-library-list/">This page makes a list</a> out of your movie folder, for Excel or to print. Nice to have, if the worst happens.</p>
+<p><b>Is there a setting for the whole server?</b><br>No. Plex backs up its database by itself, but not the posters or the settings.</p>
+<p><b>Will this work from Windows to a Mac?</b><br>Not like this. Plex’s instructions are for moving within the same kind of system.</p></section>
+<section><div class="card contact"><div><p class="addr">The movies need a copy, too</p><p>CleanCut keeps one on a second drive, and checks both. Free for 3 videos, no card needed.</p></div><a class="btn btn-primary btn-lg" href="/cleancut/#get">Try 3 videos free</a></div></section>
+<section id="more"><h2>More guides</h2><ul class="jump"><li><a href="/guides/move-plex-library-to-new-drive/">Move your Plex movies to a bigger drive</a></li><li><a href="/guides/check-and-back-up-movie-drive-mac/">How to check and back up the drive your movies are on</a></li><li><a href="/guides/plex-subtitles-not-showing/">Plex subtitles: not there, always on, or out of sync</a></li><li><a href="/guides/plex-for-kids/">Plex parental controls: set up a kids profile, and know what gets through</a></li></ul></section>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="/cleancut/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut <small>by Built Useful</small></a>
+    <ul>
+      <li><a href="/guides/">Guides</a></li>
+      <li><a href="/support.html">Support</a></li>
+      <li><a href="/privacy.html">Privacy</a></li>
+      <li><a href="/terms.html">Terms</a></li>
+      <li><a href="/press.html">Press</a></li>
+      <li><a data-href="email" data-subject="CleanCut" href="mailto:support@builtuseful.com?subject=CleanCut">Email us</a></li>
+    </ul>
+    <p class="right">© 2027 Built Useful</p>
+  </div>
+</footer>
+</body>
+</html>
