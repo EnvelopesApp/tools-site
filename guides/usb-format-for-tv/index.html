@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>What Format Should a USB Be for a TV? Samsung, LG, Roku, Mac</title>
+  <meta name="description" content="What format should a USB be for a TV? FAT32 is the safe choice, but not for files over 4 GB. What Samsung, LG, Roku and Fire TV take, and how to do it on a Mac.">
+  <link rel="canonical" href="https://builtuseful.com/guides/usb-format-for-tv/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CleanCut for Mac">
+  <meta property="og:title" content="What Format Should a USB Be for a TV? Samsung, LG, Roku, Mac">
+  <meta property="og:description" content="What format should a USB be for a TV? FAT32 is the safe choice, but not for files over 4 GB. What Samsung, LG, Roku and Fire TV take, and how to do it on a Mac.">
+  <meta property="og:url" content="https://builtuseful.com/guides/usb-format-for-tv/">
+  <meta property="og:image" content="https://builtuseful.com/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CleanCut for Mac. Your whole library, cleaned up and looked after.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B0C0F" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F6F6F3" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("look");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/cleancut.css">
+  <script src="/site-config.js" defer></script>
+  <script src="/cleancut.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "What Format Should a USB Be for a TV? Samsung, LG, Roku, Mac", "description": "What format should a USB be for a TV? FAT32 is the safe choice, but not for files over 4 GB. What Samsung, LG, Roku and Fire TV take, and how to do it on a Mac.", "url": "https://builtuseful.com/guides/usb-format-for-tv/", "image": "https://builtuseful.com/assets/share.png", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "author": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}, "publisher": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CleanCut for Mac", "item": "https://builtuseful.com/cleancut/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://builtuseful.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "What Format Should a USB Be for a TV? Samsung, LG, Roku, Mac"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What format should a USB be for a Samsung TV?", "acceptedAnswer": {"@type": "Answer", "text": "exFAT, if it’s a QLED. FAT32 for an older one, with files under 4 GB."}}, {"@type": "Question", "name": "Does an LG TV read exFAT?", "acceptedAnswer": {"@type": "Answer", "text": "LG’s help page says to format it again, as FAT32 or NTFS. We found a few reports that it works, and more that it doesn’t. Trying costs nothing."}}, {"@type": "Question", "name": "What format should a USB be for a Roku TV?", "acceptedAnswer": {"@type": "Answer", "text": "Any of the three. Roku even reads a stick in the Mac’s old format, HFS+."}}, {"@type": "Question", "name": "Why doesn’t my TV recognize the USB drive?", "acceptedAnswer": {"@type": "Answer", "text": "Mostly the format. A stick formatted for a Mac is often APFS, and no TV on this page lists that."}}, {"@type": "Question", "name": "How many movies fit on a stick?", "acceptedAnswer": {"@type": "Answer", "text": "Here’s a page that works it out."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/cleancut/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/cleancut/#features">Features</a>
+      <a href="/cleancut/#qa">Q&amp;A</a>
+      <a href="/support.html">Support</a>
+      <button class="look" type="button" data-icons="/assets/icons.svg" hidden><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg><span>Light look</span></button>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="/cleancut/#get">Get CleanCut</a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<div class="page guide">
+  <div class="wrap">
+    <p class="eyebrow"><a href="/guides/">Guides</a></p>
+    <h1>What format should a USB drive be for a TV?</h1>
+    <p class="lead">FAT32 works on every TV we looked up, but no file on it can be bigger than 4 GB. For bigger movies it depends on your TV, and a Mac can’t make every format. Here’s what fits what.</p>
+    <p class="fine">By the maker of CleanCut for Mac. Read in the makers’ pages on January 1, 2027, and for Fire TV at AFTVnews, which tried it. We’re not connected to any of them. Your TV’s own manual has the last word.</p>
+<section id="list"><h2>Which TV takes what</h2>
+<div class="tablebox"><table><thead><tr><th>TV</th><th>FAT32</th><th>exFAT</th><th>NTFS</th></tr></thead><tbody>
+<tr><td><b>Samsung</b> <a class="link" href="https://www.samsung.com/hk_en/support/tv-audio-video/samsung-tv-how-do-i-play-media-files-in-usb-devices/">QLED</a></td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td><b>Samsung</b> Full HD, older</td><td>Yes</td><td>Not listed</td><td>Yes</td></tr>
+<tr><td><b>LG</b> <a class="link" href="https://www.lg.com/in/support/product-support/troubleshoot/help-library/cs-CT52006584-20153288765307/">(its help page)</a></td><td>Yes</td><td><b>No</b></td><td>Yes</td></tr>
+<tr><td><b>Roku</b> <a class="link" href="https://support.roku.com/article/208754908">with a USB port</a></td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td><b>Fire TV</b> <a class="link" href="https://www.aftvnews.com/?p=40251">(AFTVnews)</a></td><td>Yes</td><td><b>No</b></td><td>Cube, 3rd gen</td></tr>
+<tr><td><b>PS5</b> <a class="link" href="https://www.playstation.com/en-us/support/hardware/play-video-music-discs-usb-drives/">(Sony)</a></td><td>Yes</td><td>Yes</td><td>Not listed</td></tr>
+<tr><td><b>Apple TV</b></td><td colspan="3"><a class="link" href="https://support.apple.com/en-us/111839">Has no USB port</a> for a drive</td></tr>
+</tbody></table></div>
+<p class="fine">Samsung’s page is from Hong Kong and LG’s from India, because those say it most clearly. LG says it for its TVs in general.</p>
+<p><b>On a Mac, in short:</b> movies under 4 GB? FAT32. Bigger ones, for a Samsung, a Roku or a PS5? exFAT. Bigger ones for an LG or a Fire TV? <a class="link" href="#big">That’s the tricky one</a>.</p></section>
+
+<section id="mac"><h2>Format the stick on a Mac</h2>
+<p><b>This deletes everything on it.</b> So look twice that you picked the stick, and not your backup.</p>
+<ol class="steps">
+<li><div><b>Open Disk Utility</b>It’s in Applications › Utilities. Choose View › Show All Devices.</div></li>
+<li><div><b>Pick the stick</b>The top line with its name, not the one under it. Click Erase.</div></li>
+<li><div><b>Choose the format</b>“MS-DOS (FAT)” is FAT32. “ExFAT” is exFAT. As the scheme, take “Master Boot Record”: a TV that doesn’t see the stick often just doesn’t know the other one.</div></li>
+<li><div><b>Copy the movies, then eject</b>Don’t just pull it out. The last bit may still be on its way.</div></li>
+</ol>
+<p><a class="link" href="https://support.apple.com/guide/disk-utility/erase-and-reformat-a-storage-device-dskutl14079/mac">Apple’s own steps</a>, with pictures.</p></section>
+
+<section id="big"><h2>Over 4 GB, for an LG or a Fire TV</h2>
+<p>They’d want NTFS, or can’t do it at all. And Disk Utility doesn’t offer NTFS. So, from easy to less easy:</p>
+<ul>
+<li><b>Make the movie smaller.</b> <a class="link" href="https://handbrake.fr/">HandBrake</a> is free. In its Video tab set “Avg Bitrate” to 4000 for a two-hour movie, or to 3200 for two and a half hours. That stays under 4 GB, and it still looks good in Full HD.</li>
+<li><b>Format it on a Windows PC.</b> NTFS is the normal thing there. But afterwards your Mac can only read the stick, so the movies have to be copied on the PC, too.</li>
+<li><b>Skip the stick.</b> <a class="link" href="/guides/plex-server-mac-mini/">With Plex</a>, the Mac sends the movie over Wi-Fi, and it doesn’t matter how big it is.</li>
+</ul></section>
+
+<section id="double"><h2>Every movie is there twice, and one won’t play?</h2>
+<p>That’s your Mac. Next to “Movie.mp4” it can leave a hidden little file called “._Movie.mp4” on such a stick. You don’t see it, but the TV does. To clean them off, open Terminal, type this with your stick’s name, and then eject:</p>
+<pre class="code"><code>dot_clean -m /Volumes/MYSTICK</code></pre>
+<p>We tried it: the twin is gone, the movie still plays.</p></section>
+
+<section id="plays"><h2>The TV sees the stick, but not the movie</h2>
+<p>Then it’s the file. What plays nearly everywhere is an MP4 with an H.264 picture and AAC sound.</p>
+<ul>
+<li><a class="link" href="/movie-file-check/">Drop the movie on this page</a>. It shows what’s inside, and nothing is uploaded.</li>
+<li><a class="link" href="/guides/play-mkv-ps5-iphone-tv/">What each TV plays</a>, from the makers’ lists, and how to fix a file.</li>
+<li>Fire TV sticks don’t come with a player for your own files. VLC is free in Amazon’s store. A stick needs <a class="link" href="https://www.aftvnews.com/how-to-play-videos-from-external-microsd-or-usb-drives-on-the-amazon-fire-tv-and-fire-tv-stick/">a special cable (OTG)</a>, too.</li>
+<li>A big hard drive with its own plug is safer than one that lives off the TV’s port. Samsung and LG both warn about the power.</li>
+</ul>
+<p>A whole folder of movies? <a class="link" href="/cleancut/">CleanCut for Mac</a> turns each one into an MP4 that plays nearly anywhere, by itself. Your originals stay. It also mutes swearing, if you want that.</p></section>
+
+<section id="qa"><h2>Questions</h2>
+<p><b>What format should a USB be for a Samsung TV?</b><br>exFAT, if it’s a QLED. FAT32 for an older one, with files under 4 GB.</p>
+<p><b>Does an LG TV read exFAT?</b><br>LG’s help page says to format it again, as FAT32 or NTFS. We found a few reports that it works, and more that it doesn’t. Trying costs nothing.</p>
+<p><b>What format should a USB be for a Roku TV?</b><br>Any of the three. Roku even reads a stick in the Mac’s old format, HFS+.</p>
+<p><b>Why doesn’t my TV recognize the USB drive?</b><br>Mostly the format. A stick formatted for a Mac is often APFS, and no TV on this page lists that.</p>
+<p><b>How many movies fit on a stick?</b><br><a class="link" href="/how-many-movies-fit/">Here’s a page that works it out</a>.</p></section>
+<section><div class="card contact"><div><p class="addr">Movies that play on the TV</p><p>CleanCut for Mac makes MP4s that play nearly anywhere, and leaves your originals alone. Try it on 3 videos, free. No card needed.</p></div><a class="btn btn-primary btn-lg" href="/cleancut/#get">Try 3 videos free</a></div></section>
+<section id="more"><h2>More guides</h2><ul class="jump"><li><a href="/guides/play-mkv-ps5-iphone-tv/">Play MKV on a PS5, an iPhone or a TV</a></li><li><a href="/guides/mkv-to-mp4-mac/">MKV to MP4 on a Mac, without losing quality</a></li><li><a href="/guides/how-long-do-hard-drives-last/">How long do hard drives last? Also the one in the drawer</a></li></ul></section>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="/cleancut/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut <small>by Built Useful</small></a>
+    <ul>
+      <li><a href="/guides/">Guides</a></li>
+      <li><a href="/support.html">Support</a></li>
+      <li><a href="/privacy.html">Privacy</a></li>
+      <li><a href="/terms.html">Terms</a></li>
+      <li><a href="/press.html">Press</a></li>
+      <li><a data-href="email" data-subject="CleanCut" href="mailto:support@builtuseful.com?subject=CleanCut">Email us</a></li>
+    </ul>
+    <p class="right">© 2027 Built Useful</p>
+  </div>
+</footer>
+</body>
+</html>
