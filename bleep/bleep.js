@@ -15,17 +15,17 @@ const FROM_IT = { music: 1, back: 1 }; // (These two are made from the song itse
 let bunny = null, file = null, input = null, peaks = null, length = 0, bleeps = [], kind = SONG ? "music" : "bleep", holding = null, busy = false, next = 1, picked = null;
 
 // ── the sounds, made here from nothing ──
-const DUCK = 0.27;
+const hump = (x, at, wide) => Math.exp(-(((x - at) / wide) ** 2)), hiss = (i) => { let x = Math.imul(i + 1, 374761393); x = Math.imul(x ^ x >>> 13, 1274126177); x ^= x >>> 16; return (x >>> 0) / 2147483648 - 1; };
+const QUACK = Array.from({ length: 42 }, (_, n) => { const k = n + 1, f = 210 * k; return [k, hump(f, 1700, 650) + 1.28 * hump(f, 1700, 304) + 0.58 * hump(f, 3710, 876) + 0.055 / Math.sqrt(k)]; }).filter(([, a]) => a > 0.012);
+const DUCK = 0.477;
 function voice(what, t) {
   if (what === "mute" || FROM_IT[what]) return 0;
   if (what === "horn") { let s = 0; for (const f of [392, 494]) for (let k = 1; k < 9; k++) s += Math.sin(2 * Math.PI * f * k * t) / k; return 0.11 * s * Math.min(1, t / 0.02); }
-  if (what === "duck") {
-    const q = t % DUCK, n = Math.floor(t / DUCK);
-    if (q > 0.21) return 0;
-    const base = (n % 2 ? 268 : 300), phase = 2 * Math.PI * (base * q + 34 * 0.07 * (1 - Math.exp(-q / 0.07)));
-    let s = 0;
-    for (let k = 1; k < 16; k++) { const f = base * k, a = Math.exp(-(((f - 1150) / 420) ** 2)) + 0.75 * Math.exp(-(((f - 2300) / 520) ** 2)) + 0.1; s += a * Math.sin(phase * k + k * 0.6); }
-    return 0.2 * s * Math.min(1, q / 0.012) * Math.exp(-(((q - 0.07) / 0.1) ** 2));
+  if (what === "duck") { // (the same duck as on /censor-beep/, see beep_voices.mjs)
+    const q = t % 0.477, n = Math.floor(t / 0.477); if (q > 0.281) return 0;
+    const phase = 2 * Math.PI * (1 + 0.05 * Math.sin(n * 2.1)) * (210 * q - 60 * 0.0738 * (1 - Math.exp(-q / 0.0738))); let s = 0;
+    for (const [k, a] of QUACK) s += a * Math.sin(phase * k);
+    return 0.072 * (s + 0.59 * hiss(Math.round(t * 48000))) * (0.87 - 0.13 * Math.sin(2 * Math.PI * 36 * q)) * Math.min(1, q / 0.015, (0.281 - q) / 0.015) * hump(q / 0.281, 0.5, 0.7);
   }
   return 0.24 * Math.sin(2 * Math.PI * 1000 * t);
 }
