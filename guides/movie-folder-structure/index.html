@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Movie Folder Structure for Plex, Jellyfin and Emby: One Fits All</title>
+  <meta name="description" content="How to name and sort movies and TV shows so Plex, Jellyfin and Emby all find them: one folder per movie, the year, Season 01. With examples to copy, and what to leave out.">
+  <link rel="canonical" href="https://builtuseful.com/guides/movie-folder-structure/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CleanCut for Mac">
+  <meta property="og:title" content="Movie Folder Structure for Plex, Jellyfin and Emby: One Fits All">
+  <meta property="og:description" content="How to name and sort movies and TV shows so Plex, Jellyfin and Emby all find them: one folder per movie, the year, Season 01. With examples to copy, and what to leave out.">
+  <meta property="og:url" content="https://builtuseful.com/guides/movie-folder-structure/">
+  <meta property="og:image" content="https://builtuseful.com/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CleanCut for Mac. Your whole library, cleaned up and looked after.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B0C0F" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F6F6F3" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("look");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/cleancut.css">
+  <script src="/site-config.js" defer></script>
+  <script src="/cleancut.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Movie Folder Structure for Plex, Jellyfin and Emby: One Fits All", "description": "How to name and sort movies and TV shows so Plex, Jellyfin and Emby all find them: one folder per movie, the year, Season 01. With examples to copy, and what to leave out.", "url": "https://builtuseful.com/guides/movie-folder-structure/", "image": "https://builtuseful.com/assets/share.png", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "author": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}, "publisher": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CleanCut for Mac", "item": "https://builtuseful.com/cleancut/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://builtuseful.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Movie Folder Structure for Plex, Jellyfin and Emby: One Fits All"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Plex need a folder for every movie?", "acceptedAnswer": {"@type": "Answer", "text": "No. But extras, subtitles and a second version stay together that way, and Jellyfin wants it."}}, {"@type": "Question", "name": "Can Plex and Jellyfin use the same folder?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with the layout above. Each keeps its own list, and both can run on the same computer."}}, {"@type": "Question", "name": "Is it “Season 1” or “Season 01”?", "acceptedAnswer": {"@type": "Answer", "text": "“Season 01” is what Jellyfin shows. Plex found both in our test."}}, {"@type": "Question", "name": "Should I put “1080p” or “BluRay” into the name?", "acceptedAnswer": {"@type": "Answer", "text": "Only to tell two versions apart. Otherwise it just makes the name longer."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/cleancut/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/cleancut/#features">Features</a>
+      <a href="/cleancut/#qa">Q&amp;A</a>
+      <a href="/support.html">Support</a>
+      <button class="look" type="button" data-icons="/assets/icons.svg" hidden><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg><span>Light look</span></button>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="/cleancut/#get">Get CleanCut</a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<div class="page guide">
+  <div class="wrap">
+    <p class="eyebrow"><a href="/guides/">Guides</a></p>
+    <h1>One folder structure for Plex, Jellyfin and Emby</h1>
+    <p class="lead">The three programs want nearly the same thing. Lay your movies out like this once, and you can switch between them without renaming a single file.</p>
+    <p class="fine">From Jellyfin’s and Emby’s own pages, looked up on January 1, 2027, and our test with 255 names on a real Plex Media Server 1.43.6. We’re not connected to any of them.</p>
+<section id="all"><h2>The whole thing</h2>
+<pre class="code"><code>Movies
+├ Jaws (1975)
+│  ├ Jaws (1975).mkv
+│  └ Jaws (1975).en.srt
+└ Dune (1984)
+   └ Dune (1984).mkv
+
+TV Shows
+└ Fargo (2014)
+   ├ Season 00
+   │  └ Fargo (2014) - s00e01.mkv
+   └ Season 01
+      ├ Fargo (2014) - s01e01.mkv
+      └ Fargo (2014) - s01e02.mkv</code></pre>
+<p>Then tell the program: “Movies” is the movie folder, “TV Shows” is the show folder. Keep the two apart: each program reads movies by one set of rules and shows by another.</p></section>
+
+<section id="movies"><h2>Movies</h2>
+<ul>
+<li><b>One folder for each movie,</b> with the same name as the file. <a class="link" href="https://jellyfin.org/docs/general/server/media/movies/">Jellyfin asks for it</a>, and <a class="link" href="https://emby.media/support/articles/Movie-Naming.html">Emby calls it the simplest way</a>. Plex takes loose files, too.</li>
+<li><b>The year, always.</b> There are at least two movies called Dune. Without a year, our Plex took the one from 2021.</li>
+<li><b>The right year.</b> “Psycho (1961)” gave us another movie. Psycho is from 1960.</li>
+<li><b>Two versions of one movie?</b> Same folder, same name, then “ - 1080p” or “ - 4K” at the end, with a space on both sides of the dash. You’ll see one movie, and can pick.</li>
+<li><b>A movie in two parts?</b> “ - pt1” and “ - pt2” at the end. Alone in their folder, nothing else beside them.</li>
+</ul></section>
+
+<section id="shows"><h2>TV shows</h2>
+<ul>
+<li><b>A folder for the show, a folder for each season.</b> Write “Season 01”, not “S01”: <a class="link" href="https://jellyfin.org/docs/general/server/media/shows/">Jellyfin says so</a>.</li>
+<li><b>Season and episode in every file:</b> s01e01. Only “01.mkv” is a gamble.</li>
+<li><b>Two episodes in one file:</b> s01e01-e02.</li>
+<li><b>Specials</b> go into “Season 00”, as s00e01 and so on.</li>
+<li><b>The year</b> when there’s more than one show with that name. Doctor Who from 1963 and the one from 2005, or The Office.</li>
+</ul></section>
+
+<section id="subs"><h2>Subtitles</h2>
+<p>Next to the movie, with the very same name, then the language: “Dune (1984).en.srt”. If it’s only for the parts in another language, add “forced”: “Dune (1984).en.forced.srt”. <a class="link" href="/guides/plex-subtitles-not-showing/">They still don’t show up in Plex?</a></p></section>
+
+<section id="out"><h2>What to leave out</h2>
+<ul>
+<li><b>These characters:</b> &lt; &gt; : " / \ | ? *. Jellyfin warns about all of them. Just drop them: “Mission Impossible” without its colon was found at once.</li>
+<li><b>A website in front of the title.</b> With that, our Plex found nothing at all.</li>
+<li><b>Extra folders in between,</b> like “Action” or “Comedy”. All three sort by genre on their own. For the kids, better make a second library: <a class="link" href="/guides/plex-for-kids/">here’s how in Plex</a>.</li>
+</ul></section>
+
+<section id="differ"><h2>The one thing that differs: numbers for hard cases</h2>
+<p>Two movies with the same name and year? Then the movie’s IMDb number helps. But each one writes it in its own way:</p>
+<div class="tablebox"><table><thead><tr><th>Program</th><th>At the end of the name</th></tr></thead><tbody>
+<tr><td><b>Plex</b></td><td>{imdb-tt0032138}</td></tr>
+<tr><td><b>Jellyfin</b></td><td>[imdbid-tt0032138]</td></tr>
+<tr><td><b>Emby</b></td><td>Takes both kinds of brackets</td></tr>
+</tbody></table></div>
+<p>Most movies never need it.</p></section>
+
+<section id="check"><h2>Got hundreds already?</h2>
+<ol class="steps">
+<li><div><b>See which ones are wrong</b><a class="link" href="/plex-name-check/">Drop the folder on our free name check</a>. It lists the names that will make trouble, and suggests better ones. It only reads the names, and nothing is uploaded.</div></li>
+<li><div><b>Fix those, leave the rest</b>If a movie already shows up right, its name is good enough.</div></li>
+<li><div><b>Have a second copy before you rename a lot</b><a class="link" href="/guides/check-and-back-up-movie-drive-mac/">A backup of the drive</a> makes a mistake harmless.</div></li>
+</ol></section>
+
+<section id="qa"><h2>Questions</h2>
+<p><b>Does Plex need a folder for every movie?</b><br>No. But extras, subtitles and a second version stay together that way, and Jellyfin wants it.</p>
+<p><b>Can Plex and Jellyfin use the same folder?</b><br>Yes, with the layout above. Each keeps its own list, and both can run on the same computer.</p>
+<p><b>Is it “Season 1” or “Season 01”?</b><br>“Season 01” is what Jellyfin shows. Plex found both in our test.</p>
+<p><b>Should I put “1080p” or “BluRay” into the name?</b><br>Only to tell two versions apart. Otherwise it just makes the name longer.</p></section>
+<section><div class="card contact"><div><p class="addr">Your library is sorted. Now what’s in it?</p><p>CleanCut for Mac goes through your movie folder, adds subtitles and mutes the swearing you choose. Your originals stay. Try it on 3 videos, free. No card needed.</p></div><a class="btn btn-primary btn-lg" href="/cleancut/#get">Try 3 videos free</a></div></section>
+<section id="more"><h2>More guides</h2><ul class="jump"><li><a href="/guides/plex-wrong-movie/">Plex took it for another movie? Fix it, and keep it fixed</a></li><li><a href="/guides/jellyfin-profanity-filter/">Jellyfin and Emby have no profanity filter. Here’s what works.</a></li><li><a href="/guides/check-and-back-up-movie-drive-mac/">How to check and back up the drive your movies are on</a></li></ul></section>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="/cleancut/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut <small>by Built Useful</small></a>
+    <ul>
+      <li><a href="/guides/">Guides</a></li>
+      <li><a href="/support.html">Support</a></li>
+      <li><a href="/privacy.html">Privacy</a></li>
+      <li><a href="/terms.html">Terms</a></li>
+      <li><a href="/press.html">Press</a></li>
+      <li><a data-href="email" data-subject="CleanCut" href="mailto:support@builtuseful.com?subject=CleanCut">Email us</a></li>
+    </ul>
+    <p class="right">© 2027 Built Useful</p>
+  </div>
+</footer>
+</body>
+</html>
