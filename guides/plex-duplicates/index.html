@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Plex Duplicates: How to Find Them and Delete the Right Copy</title>
+  <meta name="description" content="The Duplicates filter shows movies with two files. It misses the same movie in two libraries. How to find both kinds, which copy to keep, and one trap to check before you delete.">
+  <link rel="canonical" href="https://builtuseful.com/guides/plex-duplicates/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CleanCut for Mac">
+  <meta property="og:title" content="Plex Duplicates: How to Find Them and Delete the Right Copy">
+  <meta property="og:description" content="The Duplicates filter shows movies with two files. It misses the same movie in two libraries. How to find both kinds, which copy to keep, and one trap to check before you delete.">
+  <meta property="og:url" content="https://builtuseful.com/guides/plex-duplicates/">
+  <meta property="og:image" content="https://builtuseful.com/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CleanCut for Mac. Your whole library, cleaned up and looked after.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B0C0F" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F6F6F3" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("look");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/cleancut.css">
+  <script src="/site-config.js" defer></script>
+  <script src="/cleancut.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Plex Duplicates: How to Find Them and Delete the Right Copy", "description": "The Duplicates filter shows movies with two files. It misses the same movie in two libraries. How to find both kinds, which copy to keep, and one trap to check before you delete.", "url": "https://builtuseful.com/guides/plex-duplicates/", "image": "https://builtuseful.com/assets/share.png", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "author": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}, "publisher": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CleanCut for Mac", "item": "https://builtuseful.com/cleancut/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://builtuseful.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Plex Duplicates: How to Find Them and Delete the Right Copy"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I keep a 4K and a small one?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Leave both in the same folder. Plex shows one movie, and the three dots have “Play Version” to choose."}}, {"@type": "Question", "name": "Why does the same movie show up twice, side by side?", "acceptedAnswer": {"@type": "Answer", "text": "Because Plex doesn’t know they’re the same. Select both, and choose “Merge”. If one has the wrong poster, fix its match first."}}, {"@type": "Question", "name": "Will Plex clean them up by itself?", "acceptedAnswer": {"@type": "Answer", "text": "No, it never deletes a file unless you tell it to."}}, {"@type": "Question", "name": "How much room will it save?", "acceptedAnswer": {"@type": "Answer", "text": "A movie in HD is often about 6 GB. See how many fit on your drive."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/cleancut/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/cleancut/#features">Features</a>
+      <a href="/cleancut/#qa">Q&amp;A</a>
+      <a href="/support.html">Support</a>
+      <button class="look" type="button" data-icons="/assets/icons.svg" hidden><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg><span>Light look</span></button>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="/cleancut/#get">Get CleanCut</a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<div class="page guide">
+  <div class="wrap">
+    <p class="eyebrow"><a href="/guides/">Guides</a></p>
+    <h1>Duplicates in Plex: find them, and delete the right one</h1>
+    <p class="lead">Plex has a filter for them. It misses one kind, though, and there’s a trap you should know before you delete anything.</p>
+    <p class="fine">The names of the menus are from Plex Media Server 1.43.6, looked up on January 1, 2027.</p>
+<section id="find"><h2>Find them</h2>
+<ol class="steps">
+<li><div><b>Open the library</b>In Plex on your computer, not on the TV.</div></li>
+<li><div><b>Choose the filter “Duplicates”</b>It’s in the list of filters above the posters. For shows, switch the view to Episodes first.</div></li>
+<li><div><b>Open a movie</b>Three dots › “Get Info” shows every file it has, with its size and its folder.</div></li>
+</ol>
+<p>The filter only finds movies <a class="link" href="https://forums.plex.tv/t/how-can-i-find-duplicate-movies-with-different-file-names-in-my-movie-library/830335">that Plex has already put together as one</a>. Two kinds slip through: the same movie in two libraries, and one that Plex took for another movie because of its name.</p></section>
+
+<section id="without"><h2>Find the rest, without Plex</h2>
+<p><a class="link" href="/plex-library-list/">Drop your movie folder on our list page</a>. It makes a list of everything in there and points out movies you have twice. It’s free, it only reads the names, and nothing is uploaded.</p></section>
+
+<section id="trap"><h2>Before you delete: one file or two?</h2>
+<p>Look at the folder in “Get Info”. If both entries show <b>exactly the same path</b>, there’s only one file, and Plex sees it twice, for example because two libraries use the same folder. Delete “one of them” and both are gone.</p>
+<p>The same goes for a backup drive. If everything is there twice, somebody probably added the backup to Plex. Take that folder out of the library’s settings, and leave the files alone. They’re <a class="link" href="/guides/check-and-back-up-movie-drive-mac/">the ones you’ll want</a> when the first drive dies.</p></section>
+
+<section id="which"><h2>Which one to keep</h2>
+<ul>
+<li><b>More pixels</b> first: 2160p over 1080p over 720p. But only if your TV and your network can take it.</li>
+<li><b>Then the bigger file</b> of the same size in pixels. It usually looks better in dark scenes.</li>
+<li><b>Then the sound:</b> six channels (5.1) over two, and your language, of course.</li>
+<li><b>Will it play without converting?</b> <a class="link" href="/movie-file-check/">Our file check</a> tells you in a second what a TV may trip over. A big file that <a class="link" href="/guides/plex-keeps-buffering/">keeps buffering</a> is the worse one.</li>
+</ul></section>
+
+<section id="delete"><h2>Delete it</h2>
+<p><b>The careful way:</b> find the file in Finder and move it to the Trash. Then in Plex, three dots on the library › “Scan Library Files”. Wait a few days before you empty the Trash.</p>
+<p><b>In Plex:</b> switch on “Allow media deletion” in the server’s settings under Library. Now the three dots on a movie have “Delete”. That takes the file off the drive, and Plex has no undo.</p></section>
+
+<section id="split"><h2>They aren’t duplicates at all</h2>
+<p>Sometimes Plex puts two different things together. In our test on a real Plex, a “Making of” in the movie’s folder became a second version of the movie. So did two halves called “Part One” and “Part Two”.</p>
+<ul>
+<li><b>Two different movies:</b> three dots › “Split Apart”. Then put the year in both names, so it doesn’t happen again.</li>
+<li><b>Two halves of one movie:</b> end the names in “ - pt1” and “ - pt2”, and Plex plays them as one.</li>
+<li><b>A making-of or a trailer:</b> into a folder called Behind The Scenes or Trailers, inside the movie’s folder.</li>
+<li><b>A director’s cut:</b> add {edition-Final Cut} to the name, and both cuts get their own place.</li>
+</ul></section>
+
+<section id="qa"><h2>Questions</h2>
+<p><b>Can I keep a 4K and a small one?</b><br>Yes. Leave both in the same folder. Plex shows one movie, and the three dots have “Play Version” to choose.</p>
+<p><b>Why does the same movie show up twice, side by side?</b><br>Because Plex doesn’t know they’re the same. Select both, and choose “Merge”. If one has the wrong poster, <a class="link" href="/guides/plex-wrong-movie/">fix its match</a> first.</p>
+<p><b>Will Plex clean them up by itself?</b><br>No, it never deletes a file unless you tell it to.</p>
+<p><b>How much room will it save?</b><br>A movie in HD is often about 6 GB. <a class="link" href="/how-many-movies-fit/">See how many fit on your drive</a>.</p></section>
+<section><div class="card contact"><div><p class="addr">A tidy library deserves a backup</p><p>CleanCut copies your movies to a second drive, reads every copy back, and checks the drives at night. Free for 3 videos, no card needed.</p></div><a class="btn btn-primary btn-lg" href="/cleancut/#get">Try 3 videos free</a></div></section>
+<section id="more"><h2>More guides</h2><ul class="jump"><li><a href="/guides/plex-wrong-movie/">Plex took it for another movie? Fix it, and keep it fixed</a></li><li><a href="/guides/plex-not-showing-movies/">Plex doesn’t show a movie? It may be the folder’s name</a></li><li><a href="/guides/check-and-back-up-movie-drive-mac/">How to check and back up the drive your movies are on</a></li><li><a href="/guides/move-plex-library-to-new-drive/">Move your Plex movies to a bigger drive</a></li></ul></section>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="/cleancut/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut <small>by Built Useful</small></a>
+    <ul>
+      <li><a href="/guides/">Guides</a></li>
+      <li><a href="/support.html">Support</a></li>
+      <li><a href="/privacy.html">Privacy</a></li>
+      <li><a href="/terms.html">Terms</a></li>
+      <li><a href="/press.html">Press</a></li>
+      <li><a data-href="email" data-subject="CleanCut" href="mailto:support@builtuseful.com?subject=CleanCut">Email us</a></li>
+    </ul>
+    <p class="right">© 2027 Built Useful</p>
+  </div>
+</footer>
+</body>
+</html>
