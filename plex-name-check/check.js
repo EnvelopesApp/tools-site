@@ -329,7 +329,7 @@
   const listed = () => lookAll(all.map((x) => x.path), fills).filter((x, i) => all[i].level && x.target && !x.twice && !/\(year\)/.test(x.target) && !x.path.endsWith(x.target)).map((x) => `${x.path}\t${x.target}`).join("\n");
   function offer() { if (copyAll) copyAll.hidden = !listed(); }
 
-  function brief(line, x) { line?.replaceChildren(...(x.target ? ["→ ", ...marked(x.target.split("/").at(-1))] : [])); return line; }
+  function brief(line, x) { line?.replaceChildren(...(x.target && x.target.split("/").at(-1) !== x.file ? ["→ ", ...marked(x.target.split("/").at(-1))] : [])); return line; }
 
   function draw() {
     result.replaceChildren();

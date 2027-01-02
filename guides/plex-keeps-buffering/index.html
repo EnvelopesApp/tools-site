@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Plex Keeps Buffering? See Why It’s Transcoding, and Stop It</title>
+  <meta name="description" content="Look at one word on Plex’s dashboard. Transcode means the computer is too slow or the file is the wrong kind. Direct Play means it’s the network or the drive. A fix for each.">
+  <link rel="canonical" href="https://builtuseful.com/guides/plex-keeps-buffering/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CleanCut for Mac">
+  <meta property="og:title" content="Plex Keeps Buffering? See Why It’s Transcoding, and Stop It">
+  <meta property="og:description" content="Look at one word on Plex’s dashboard. Transcode means the computer is too slow or the file is the wrong kind. Direct Play means it’s the network or the drive. A fix for each.">
+  <meta property="og:url" content="https://builtuseful.com/guides/plex-keeps-buffering/">
+  <meta property="og:image" content="https://builtuseful.com/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CleanCut for Mac. Your whole library, cleaned up and looked after.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B0C0F" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F6F6F3" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("look");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/cleancut.css">
+  <script src="/site-config.js" defer></script>
+  <script src="/cleancut.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Plex Keeps Buffering? See Why It’s Transcoding, and Stop It", "description": "Look at one word on Plex’s dashboard. Transcode means the computer is too slow or the file is the wrong kind. Direct Play means it’s the network or the drive. A fix for each.", "url": "https://builtuseful.com/guides/plex-keeps-buffering/", "image": "https://builtuseful.com/assets/share.png", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "author": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}, "publisher": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CleanCut for Mac", "item": "https://builtuseful.com/cleancut/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://builtuseful.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Plex Keeps Buffering? See Why It’s Transcoding, and Stop It"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is transcoding bad?", "acceptedAnswer": {"@type": "Answer", "text": "No. It’s the reason Plex plays nearly everything. It only needs a computer that’s quicker than the movie."}}, {"@type": "Question", "name": "Why does Plex transcode H.264 to H.264?", "acceptedAnswer": {"@type": "Answer", "text": "Mostly because of picture subtitles, a quality setting below the movie’s own, or 10-bit H.264."}}, {"@type": "Question", "name": "Does converting make the movie worse?", "acceptedAnswer": {"@type": "Answer", "text": "A new picture is always a tiny bit worse. If only the box or the sound changes, the picture stays exactly the same."}}, {"@type": "Question", "name": "Will a faster internet connection help at home?", "acceptedAnswer": {"@type": "Answer", "text": "No. At home the movie goes from your computer to your TV and never touches the internet. Your Wi-Fi matters, and your internet speed doesn’t."}}, {"@type": "Question", "name": "Which movies will make trouble next?", "acceptedAnswer": {"@type": "Answer", "text": "Drop the whole folder on the file check. The ones with trouble come first."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/cleancut/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/cleancut/#features">Features</a>
+      <a href="/cleancut/#qa">Q&amp;A</a>
+      <a href="/support.html">Support</a>
+      <button class="look" type="button" data-icons="/assets/icons.svg" hidden><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg><span>Light look</span></button>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="/cleancut/#get">Get CleanCut</a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<div class="page guide">
+  <div class="wrap">
+    <p class="eyebrow"><a href="/guides/">Guides</a></p>
+    <h1>Plex keeps buffering: find out why in two minutes</h1>
+    <p class="lead">Don’t buy anything yet. While the movie stutters, one word on Plex’s dashboard tells you where to look: at the file, the computer, or the network.</p>
+    <p class="fine">The names of the settings are from Plex Media Server 1.43.6, looked up on January 1, 2027.</p>
+<section id="look"><h2>Look at one word</h2>
+<ol class="steps">
+<li><div><b>Let the movie run</b>On the TV where it stutters. Leave it on.</div></li>
+<li><div><b>Open the dashboard</b>In Plex on your computer, press the little activity sign at the top right and open the dashboard. Under “Now Playing” is your movie.</div></li>
+<li><div><b>Read what it says</b>There’s a line for the video, one for the sound, and one for the subtitles. Each says what Plex does with it.</div></li>
+</ol>
+<div class="tablebox"><table>
+<thead><tr><th>It says</th><th>So it’s</th></tr></thead>
+<tbody>
+<tr><td><b>Transcode</b> beside the video</td><td>Plex builds a new picture while you watch. That’s hard work. <a class="link" href="#transcode">Spare it that</a>.</td></tr>
+<tr><td><b>Transcode</b> only beside the sound</td><td>Easy work, rarely the trouble. Look at <a class="link" href="#network">the network</a>.</td></tr>
+<tr><td><b>Direct Stream</b></td><td>Only the box around the movie is changed. Also easy.</td></tr>
+<tr><td><b>Direct Play</b></td><td>The file goes out as it is. Then it’s <a class="link" href="#network">the network</a> or <a class="link" href="#drive">the drive</a>.</td></tr>
+<tr><td><b>Indirect</b></td><td>You’re away from home, and Plex takes <a class="link" href="#away">the slow road</a>.</td></tr>
+</tbody></table></div></section>
+
+<section id="transcode"><h2>It transcodes. Why?</h2>
+<p>Because the TV can’t play something that’s in the file, or because a setting asks for it. Go through these in order. The first two cost nothing and are often all of it.</p>
+<h3>1. The quality setting</h3>
+<p>In the Plex app on the TV, open Settings and then the video quality. For watching at home, set it to <b>Maximum</b> or Original. And turn <b>Automatically adjust quality</b> off: people found that with it on, <a class="link" href="https://forums.plex.tv/t/automatically-adjust-quality-forcing-unnecessary-transcoding/707684">Plex transcodes from the first minute</a>, so it can change the quality later.</p>
+<h3>2. The subtitles</h3>
+<p>Turn them off for a moment. Does the word change to Direct Play? Then they’re little pictures (PGS or VobSub, from a disc), and Plex has to paint them into every single frame. An .srt file doesn’t need that. <a class="link" href="/guides/plex-subtitles-not-showing/#burn">More about it</a>.</p>
+<h3>3. The file</h3>
+<p>Drop the movie on <a class="link" href="/movie-file-check/">our free file check</a>. It shows what’s inside and what TVs trip over, in about a second, and nothing is uploaded. The usual ones:</p>
+<ul>
+<li><b>HEVC (H.265)</b> or <b>AV1</b> on an older TV, or in a browser</li>
+<li><b>10-bit H.264</b>, which hardly any TV can play</li>
+<li><b>DTS or TrueHD</b> sound: Plex changes that quickly, but not every app does it well</li>
+<li><b>HDR</b> on a screen without it: that needs a new picture with new colors, and it’s the heaviest of them all</li>
+</ul></section>
+
+<section id="once"><h2>The lasting cure: convert it once</h2>
+<p>If Plex has to rebuild the movie each time somebody watches it, let a computer do it once, overnight. After that it’s Direct Play on nearly everything, and even an old computer can send it to three people at once. What plays nearly anywhere is an MP4 with an H.264 picture, AAC or Dolby Digital sound, and text subtitles.</p>
+<ul>
+<li><b>In Plex:</b> the three dots on a movie have “Optimize…”. Plex makes a second, smaller version and keeps both.</li>
+<li><b>One at a time, free:</b> HandBrake, with the preset “Fast 1080p30”.</li>
+<li><b>Without losing quality:</b> often only the box or the sound is wrong, and the picture can stay as it is. <a class="link" href="/guides/mkv-to-mp4-mac/">That takes minutes, here’s how</a>.</li>
+<li><b>A whole folder:</b> that’s one of the things <a class="link" href="/cleancut/">CleanCut for Mac</a> does. Tick “Plays anywhere”, point it at your movies, and let it run. It keeps your originals, and if you want, it mutes the swearing in the same go.</li>
+</ul></section>
+
+<section id="server"><h2>You want to keep transcoding?</h2>
+<p>Then help the computer a little. In Plex’s settings, under your server and Transcoder:</p>
+<ul>
+<li><b>Use hardware acceleration when available.</b> The video chip does the work, and that’s a huge difference. It needs a Plex Pass.</li>
+<li><b>Transcoder quality:</b> choose “Prefer higher speed encoding”. And yes, one of the other choices is really called “Make my CPU hurt”.</li>
+</ul>
+<p>Two people watching means two movies being rebuilt at the same time. A small NAS that manages one often can’t do two.</p></section>
+
+<section id="network"><h2>It’s Direct Play, and still stutters</h2>
+<p>Then the movie can’t get through fast enough. Big 4K files are the ones that do it, because their busy scenes can go past 100 megabits a second.</p>
+<ul>
+<li><b>The cable can be the slow one.</b> It sounds wrong, but <a class="link" href="https://forums.plex.tv/t/lg-webos-5-plex-app-buffering/774626">the network socket on many TVs only does 100 megabits</a>. Good 5 GHz Wi-Fi is faster than that. Try the TV without its cable.</li>
+<li><b>2.4 GHz Wi-Fi</b> reaches further and carries less. If your router has both, put the TV on the 5 GHz one.</li>
+<li><b>Put the computer on a cable.</b> If the computer with Plex and the TV are both on Wi-Fi, the movie goes through the air twice.</li>
+<li><b>Try a small movie.</b> If a 2 GB one runs and a 60 GB one doesn’t, you have your answer.</li>
+</ul></section>
+
+<section id="drive"><h2>Or it’s the drive</h2>
+<p>If only the start takes long, the drive was asleep, and that’s normal. If it stops in the middle, always at the same place, the drive may have a bad spot there. Copy that movie somewhere else. If the copy gets stuck as well, <a class="link" href="/guides/check-and-back-up-movie-drive-mac/">check the drive and back it up</a> before you do anything else.</p>
+<p>A long movie that freezes on a PlayStation 5 is <a class="link" href="/guides/plex-ps5-long-movie-freezes/">a case of its own</a>.</p></section>
+
+<section id="away"><h2>Away from home: “Indirect”</h2>
+<p>If Plex can’t reach your server directly, it sends the movie through its own computers. That’s called Relay, and it’s very narrow: <a class="link" href="https://forums.plex.tv/t/need-help-understanding-plex-relay/587558">people quote 1 megabit a second, or 2 with a Plex Pass</a>. Plex has to squeeze the movie until it fits, and you can see it.</p>
+<p>The cure is Remote Access in the server’s settings. It should be green and say that your server is reachable from outside. If it isn’t, your router has to let Plex through. And your own upload at home is the other limit, because that’s the way the movie leaves the house.</p></section>
+
+<section id="qa"><h2>Questions</h2>
+<p><b>Is transcoding bad?</b><br>No. It’s the reason Plex plays nearly everything. It only needs a computer that’s quicker than the movie.</p>
+<p><b>Why does Plex transcode H.264 to H.264?</b><br>Mostly because of picture subtitles, a quality setting below the movie’s own, or 10-bit H.264.</p>
+<p><b>Does converting make the movie worse?</b><br>A new picture is always a tiny bit worse. If only the box or the sound changes, the picture stays exactly the same.</p>
+<p><b>Will a faster internet connection help at home?</b><br>No. At home the movie goes from your computer to your TV and never touches the internet. Your Wi-Fi matters, and your internet speed doesn’t.</p>
+<p><b>Which movies will make trouble next?</b><br>Drop the whole folder on <a class="link" href="/movie-file-check/">the file check</a>. The ones with trouble come first.</p></section>
+<section><div class="card contact"><div><p class="addr">Movies that just play</p><p>CleanCut turns a whole folder into files nearly every TV can play. Free for 3 videos, no card needed.</p></div><a class="btn btn-primary btn-lg" href="/cleancut/#get">Try 3 videos free</a></div></section>
+<section id="more"><h2>More guides</h2><ul class="jump"><li><a href="/guides/mkv-to-mp4-mac/">MKV to MP4 on a Mac, without losing quality</a></li><li><a href="/guides/plex-subtitles-not-showing/">Plex subtitles: not there, always on, or out of sync</a></li><li><a href="/guides/plex-not-showing-movies/">Plex doesn’t show a movie? It may be the folder’s name</a></li><li><a href="/guides/hdr-movie-washed-out-mac-plex/">Why an HDR movie looks washed out, or green and purple</a></li></ul></section>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="/cleancut/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut <small>by Built Useful</small></a>
+    <ul>
+      <li><a href="/guides/">Guides</a></li>
+      <li><a href="/support.html">Support</a></li>
+      <li><a href="/privacy.html">Privacy</a></li>
+      <li><a href="/terms.html">Terms</a></li>
+      <li><a href="/press.html">Press</a></li>
+      <li><a data-href="email" data-subject="CleanCut" href="mailto:support@builtuseful.com?subject=CleanCut">Email us</a></li>
+    </ul>
+    <p class="right">© 2027 Built Useful</p>
+  </div>
+</footer>
+</body>
+</html>
