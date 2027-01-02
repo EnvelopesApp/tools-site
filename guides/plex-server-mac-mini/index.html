@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Plex Server on a Mac mini: Which One, and the Settings That Matter</title>
+  <meta name="description" content="It idles at 4 to 7 watts and plays 4K without trying. Which Mac mini is enough, the five settings that keep it running after a power cut, and what to do with the drives.">
+  <link rel="canonical" href="https://builtuseful.com/guides/plex-server-mac-mini/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CleanCut for Mac">
+  <meta property="og:title" content="Plex Server on a Mac mini: Which One, and the Settings That Matter">
+  <meta property="og:description" content="It idles at 4 to 7 watts and plays 4K without trying. Which Mac mini is enough, the five settings that keep it running after a power cut, and what to do with the drives.">
+  <meta property="og:url" content="https://builtuseful.com/guides/plex-server-mac-mini/">
+  <meta property="og:image" content="https://builtuseful.com/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CleanCut for Mac. Your whole library, cleaned up and looked after.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B0C0F" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F6F6F3" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("look");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/cleancut.css">
+  <script src="/site-config.js" defer></script>
+  <script src="/cleancut.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Plex Server on a Mac mini: Which One, and the Settings That Matter", "description": "It idles at 4 to 7 watts and plays 4K without trying. Which Mac mini is enough, the five settings that keep it running after a power cut, and what to do with the drives.", "url": "https://builtuseful.com/guides/plex-server-mac-mini/", "image": "https://builtuseful.com/assets/share.png", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "author": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}, "publisher": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CleanCut for Mac", "item": "https://builtuseful.com/cleancut/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://builtuseful.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Plex Server on a Mac mini: Which One, and the Settings That Matter"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is 8 GB of memory enough?", "acceptedAnswer": {"@type": "Answer", "text": "For Plex alone, yes. In tests it took about 1 GB with four people watching at once. Get 16 if you do other things on it."}}, {"@type": "Question", "name": "How much storage should the Mac have?", "acceptedAnswer": {"@type": "Answer", "text": "The smallest is fine. The movies belong on a drive outside, and that costs a fraction of what Apple wants for storage."}}, {"@type": "Question", "name": "Do I need a Plex Pass?", "acceptedAnswer": {"@type": "Answer", "text": "Not at home. You need one for converting with the video chip, and a Plex Pass or the cheaper Remote Watch Pass to watch your movies on the road."}}, {"@type": "Question", "name": "Does it need a screen?", "acceptedAnswer": {"@type": "Answer", "text": "Only to set it up. After that you can use Screen Sharing from another Mac."}}, {"@type": "Question", "name": "Is an old MacBook all right?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if it has an M chip. Leave it plugged in, and look for the sleep setting under Battery › Options. Its lid has to stay open, or it needs a screen attached."}}, {"@type": "Question", "name": "What about an Intel Mac mini?", "acceptedAnswer": {"@type": "Answer", "text": "It still plays files as they are. It uses more power, and CleanCut doesn’t run on it."}}, {"@type": "Question", "name": "Plex or Jellyfin?", "acceptedAnswer": {"@type": "Answer", "text": "Both run on any of these. Jellyfin is free, also for the things Plex wants a pass for. Plex has apps for more TVs."}}]}, {"@type": "VideoObject", "name": "Drive checks and a backup copy in CleanCut for Mac", "description": "Twenty seconds: a library drive is checked at night, then its videos are copied to a second drive and compared.", "thumbnailUrl": "https://builtuseful.com/assets/press/drives-poster.jpg", "uploadDate": "2026-12-25T00:00:00-05:00", "contentUrl": "https://builtuseful.com/assets/press/drives-and-backup.mp4", "duration": "PT20S"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/cleancut/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/cleancut/#features">Features</a>
+      <a href="/cleancut/#qa">Q&amp;A</a>
+      <a href="/support.html">Support</a>
+      <button class="look" type="button" data-icons="/assets/icons.svg" hidden><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg><span>Light look</span></button>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="/cleancut/#get">Get CleanCut</a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<div class="page guide">
+  <div class="wrap">
+    <p class="eyebrow"><a href="/guides/">Guides</a></p>
+    <h1>A Mac mini as a Plex server</h1>
+    <p class="lead">It’s quiet, it’s small, and it idles at 4 to 7 watts. Nearly any one with an M chip will do. What matters more is five settings, and the drives.</p>
+    <p class="fine">By the maker of CleanCut for Mac. We run Plex on a Mac with Apple silicon ourselves. Apple’s and Plex’s numbers were read on January 1, 2027.</p>
+<section id="which"><h2>Which one</h2>
+<div class="tablebox"><table>
+<thead><tr><th></th><th>Idle, <a class="link" href="https://support.apple.com/en-us/103253">says Apple</a></th><th>Good to know</th></tr></thead>
+<tbody>
+<tr><td><b>M1</b> (2020)</td><td>7 watts</td><td>Plenty for one household. Converts AV1 files the slow way</td></tr>
+<tr><td><b>M2</b> (2023)</td><td>7 watts</td><td>The same</td></tr>
+<tr><td><b>M4</b> (2024)</td><td>4 watts</td><td>Reads AV1 by itself</td></tr>
+<tr><td><b>M6</b> (2026)</td><td>4 watts</td><td>The same, and faster</td></tr>
+</tbody></table></div>
+<p>Buying used? An M1 or M2 is enough for a family. Most movies play as they are, and then the Mac only reads a file and sends it off. An old laptop could do that.</p>
+<p>The chip only matters when Plex has to convert: a 4K movie for a phone on the road, or for an old TV. Even then the small one copes. <a class="link" href="https://blog.lon.tv/2024/11/17/m4-mac-mini-as-a-plex-server/">Lon Seidman ran two 4K HDR movies at once</a> on a plain M4 with 16 GB.</p>
+<p><b>What it costs to leave on:</b> 4 watts all year come to 35 kilowatt-hours. At 17 cents each that’s 6 dollars. The drives come on top.</p></section>
+
+<section id="settings"><h2>Five settings, so it stays on</h2>
+<ol class="steps">
+<li><div><b>Don’t let it sleep</b>System Settings › Energy › “<a class="link" href="https://support.apple.com/guide/mac-help/mchle41a6ccd/mac">Prevent automatic sleeping when the display is off</a>”. A sleeping Mac is why Plex is gone in the morning.</div></li>
+<li><div><b>Come back after a power cut</b>In the same place: “Start up automatically after a power failure”.</div></li>
+<li><div><b>Log in by itself</b>Plex only runs while somebody is logged in. Users &amp; Groups › “Automatically log in as”. <a class="link" href="https://support.apple.com/en-us/102316">That only works with FileVault off</a>, so think about who could walk off with the Mac. Keep FileVault on, and you type the password after each power cut.</div></li>
+<li><div><b>Start Plex with it</b>General › Login Items &amp; Extensions, press +, and choose Plex Media Server.</div></li>
+<li><div><b>Let Plex see the drives</b>Privacy &amp; Security › Files &amp; Folders › Plex Media Server: <a class="link" href="https://forums.plex.tv/t/issues-finding-external-harddrive-after-macos-sonoma-update/855442">“Removable Volumes” has to be on</a>. It likes to go missing after a big macOS update, and then the library looks empty.</div></li>
+</ol>
+<p>Then try it: restart the Mac, touch nothing, and see whether a movie starts on the TV.</p></section>
+
+<section id="drives"><h2>The drives matter more than the Mac</h2>
+<p>A Mac mini lasts for years. The hard drive next to it holds everything you have, and one day it’s the part that dies.</p>
+<ul>
+<li><b>Plug it in directly,</b> not through a small hub without its own power. <a class="link" href="/guides/external-hard-drive-keeps-disconnecting-mac/">“Disk Not Ejected Properly” at night?</a> It’s mostly the cable, the hub or the power.</li>
+<li><b>Format it as APFS,</b> or Mac OS Extended for an older Mac. exFAT works too, but it forgives a pulled cable less.</li>
+<li><b>Have a second one.</b> <a class="link" href="/guides/check-and-back-up-movie-drive-mac/">A copy, and a check now and then</a>. Two big drives beat one fancy one.</li>
+<li><b>How big?</b> <a class="link" href="/how-many-movies-fit/">See how many movies fit</a>, then take the next size up.</li>
+<li><b>Save Plex itself, too:</b> what you’ve watched, your posters and your collections are on the Mac, not on the drive. <a class="link" href="/guides/back-up-plex-server-mac/">Here’s how</a>.</li>
+</ul>
+<div class="card clip"><video controls playsinline preload="none" width="1600" height="900" poster="/assets/press/drives-poster.jpg" src="/assets/press/drives-and-backup.mp4" aria-label="Twenty seconds, with music: a library drive is checked at night, then its videos are copied to a second drive and compared"></video><p class="note"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info"/></svg><span>Drawn for the video, with made-up numbers.</span></p></div></section>
+
+<section id="plex"><h2>Inside Plex</h2>
+<ul>
+<li><b>Update the server first.</b> <a class="link" href="https://opensourcemac.org/self-hosted/plex-vs-jellyfin/">Since version 1.43.4, from August 2026</a>, the Mac’s video chip also turns HDR into normal colors. Before that the processor did it, and that was hard work.</li>
+<li><b>Settings › Transcoder › “Use hardware acceleration when available”.</b> This one needs a Plex Pass. Without it you can still play everything that doesn’t need converting.</li>
+<li><b>Keep 50 GB free on the Mac.</b> Plex puts the pieces it converts there.</li>
+<li><b>Use a cable to the router.</b> Then only the TV is on Wi-Fi, not both.</li>
+<li><b>Does it keep buffering?</b> It’s seldom the Mac. <a class="link" href="/guides/plex-keeps-buffering/">Look up what Plex is converting, and why</a>.</li>
+</ul></section>
+
+<section id="night"><h2>And what it can do while you sleep</h2>
+<p>A server sits there bored for 22 hours a day. That’s the kind of Mac we make <a class="link" href="/cleancut/">CleanCut for Mac</a> for. Point it at your movies, and at night it makes missing subtitles, copies new movies to the second drive, reads a part of the old ones to see if they’re still fine, and mutes swearing, if you want that. You don’t have to start anything.</p></section>
+
+<section id="qa"><h2>Questions</h2>
+<p><b>Is 8 GB of memory enough?</b><br>For Plex alone, yes. In tests it took about 1 GB with <a class="link" href="https://macfinder.co.uk/blog/m2-pro-plex-apple-silicon-media-engine-test/">four people watching at once</a>. Get 16 if you do other things on it.</p>
+<p><b>How much storage should the Mac have?</b><br>The smallest is fine. The movies belong on a drive outside, and that costs a fraction of what Apple wants for storage.</p>
+<p><b>Do I need a Plex Pass?</b><br>Not at home. You need one for converting with the video chip, and a Plex Pass or the cheaper Remote Watch Pass to watch your movies on the road.</p>
+<p><b>Does it need a screen?</b><br>Only to set it up. After that you can use Screen Sharing from another Mac.</p>
+<p><b>Is an old MacBook all right?</b><br>Yes, if it has an M chip. Leave it plugged in, and look for the sleep setting under Battery › Options. Its lid has to stay open, or it needs a screen attached.</p>
+<p><b>What about an Intel Mac mini?</b><br>It still plays files as they are. It uses more power, and CleanCut doesn’t run on it.</p>
+<p><b>Plex or Jellyfin?</b><br>Both run on any of these. Jellyfin is free, also for the things Plex wants a pass for. Plex has apps for more TVs.</p></section>
+<section><div class="card contact"><div><p class="addr">A Mac that’s on all night anyway?</p><p>Let it write the missing subtitles and keep a copy of your movies. Free for 3 videos, no card needed.</p></div><a class="btn btn-primary btn-lg" href="/cleancut/#get">Try 3 videos free</a></div></section>
+<section id="more"><h2>More guides</h2><ul class="jump"><li><a href="/guides/check-and-back-up-movie-drive-mac/">How to check and back up the drive your movies are on</a></li><li><a href="/guides/plex-keeps-buffering/">Plex keeps buffering: find out why in two minutes</a></li><li><a href="/guides/back-up-plex-server-mac/">Back up your Plex server on a Mac</a></li><li><a href="/guides/move-plex-library-to-new-drive/">Move your Plex movies to a bigger drive</a></li></ul></section>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="/cleancut/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut <small>by Built Useful</small></a>
+    <ul>
+      <li><a href="/guides/">Guides</a></li>
+      <li><a href="/support.html">Support</a></li>
+      <li><a href="/privacy.html">Privacy</a></li>
+      <li><a href="/terms.html">Terms</a></li>
+      <li><a href="/press.html">Press</a></li>
+      <li><a data-href="email" data-subject="CleanCut" href="mailto:support@builtuseful.com?subject=CleanCut">Email us</a></li>
+    </ul>
+    <p class="right">© 2027 Built Useful</p>
+  </div>
+</footer>
+</body>
+</html>
