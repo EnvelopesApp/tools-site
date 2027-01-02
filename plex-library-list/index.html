@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Export a Plex Library to a List: Excel (CSV) or Print, Free</title>
+  <meta name="description" content="Drop in your movie folder and get a list of all your movies and shows, for Excel or to print. Finds missing episodes and doubles, too. Free, nothing is uploaded.">
+  <link rel="canonical" href="https://builtuseful.com/plex-library-list/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CleanCut for Mac">
+  <meta property="og:title" content="Export a Plex Library to a List: Excel (CSV) or Print, Free">
+  <meta property="og:description" content="Drop in your movie folder and get a list of all your movies and shows, for Excel or to print. Finds missing episodes and doubles, too. Free, nothing is uploaded.">
+  <meta property="og:url" content="https://builtuseful.com/plex-library-list/">
+  <meta property="og:image" content="https://builtuseful.com/assets/share/plex-library-list.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Export a Plex Library to a List: Excel (CSV) or Print, Free">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B0C0F" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F6F6F3" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("look");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/cleancut.css">
+  <script src="/site-config.js" defer></script>
+  <script src="/cleancut.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Movie library list", "url": "https://builtuseful.com/plex-library-list/", "description": "Drop in your movie folder and get a list of all your movies and shows, for Excel or to print. Finds missing episodes and doubles, too. Free, nothing is uploaded.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any, in the browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are my files uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The page reads the names, sizes and dates, in your browser. It doesn’t open a file, and nothing leaves your computer. Turn off the internet after the page has loaded, and it still works."}}, {"@type": "Question", "name": "My browser asks if I want to upload all those files. Should I?", "acceptedAnswer": {"@type": "Answer", "text": "Some browsers, like Firefox, use that word for every folder you give to a page. Nothing is sent. Drag the folder onto the page instead, and it doesn’t ask."}}, {"@type": "Question", "name": "Does it need Plex?", "acceptedAnswer": {"@type": "Answer", "text": "No. Any folder with movies in it is fine, on any kind of drive. It works for Jellyfin, Emby and Kodi folders as well."}}, {"@type": "Question", "name": "How does it know an episode is missing?", "acceptedAnswer": {"@type": "Answer", "text": "It sees the hole: if 6 and 8 are there, 7 is missing. It can’t see that the end of a season is missing, because it doesn’t know how many episodes there should be."}}, {"@type": "Question", "name": "Why does it say a movie has no subtitles, when it does?", "acceptedAnswer": {"@type": "Answer", "text": "It only sees subtitle files beside the movie, like Movie.en.srt. Subtitles inside an MKV or MP4 would mean opening the file, and it doesn’t."}}, {"@type": "Question", "name": "Can it open the table in Google Sheets?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. In Google Sheets, choose File, then Import, and give it the CSV. Excel and Numbers open it with a double-click."}}]}]}</script>
+<style>
+.drop { display: grid; justify-items: center; gap: 12px; text-align: center; padding: 38px 22px; border: 2px dashed var(--control); border-radius: 18px; background: var(--surface); }
+.drop.over { border-color: var(--accent); background: var(--tint-accent); }
+.drop p { margin: 0; color: var(--secondary); }
+.drop .say { color: var(--text); font-size: 19px; font-weight: 650; }
+.drop .fine { margin: 0; }
+.drop:has(#pick:focus-visible) .btn { outline: 3px solid var(--accent); outline-offset: 3px; }
+.drop .plain { background: none; border: 0; padding: 4px 0; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+#result { margin-top: 26px; display: grid; gap: 18px; }
+#result .card { margin: 0; }
+.sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.sum .n { font-size: 64px; line-height: 1; font-weight: 750; letter-spacing: -.03em; color: var(--text); font-variant-numeric: tabular-nums; }
+.sum .what { font-size: 18px; color: var(--secondary); }
+.named { margin: 0 0 6px; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+.line { position: relative; height: 34px; margin-top: 20px; border-radius: 8px; background: var(--recessed); border: 1px solid var(--stroke); overflow: hidden; }
+.line i { position: absolute; top: 5px; bottom: 5px; width: 3px; margin-left: -1px; border-radius: 2px; background: var(--accent); }
+.ends { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.kinds { list-style: none; margin: 16px 0 0; padding: 0; }
+.page .kinds li { margin: 0; border-top: 1px solid var(--stroke); }
+.kinds label { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 11px 2px; cursor: pointer; }
+.kinds input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+.kinds b { font-size: 15.5px; display: block; }
+.kinds small { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.kinds .n { font-variant-numeric: tabular-nums; color: var(--text); font-weight: 650; }
+.kinds .off b, .kinds .off .n { color: var(--muted); font-weight: 500; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.row .btn { padding: 10px 16px; font-size: 14.5px; }
+.every { max-height: 420px; overflow: auto; margin: 12px 0 0; padding: 0; list-style: none; }
+.page .every li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 12px; padding: 9px 2px; border-top: 1px solid var(--stroke); margin: 0; font-size: 14.5px; color: var(--secondary); }
+.every .t { color: var(--muted); font-variant-numeric: tabular-nums; }
+.every mark { background: var(--tint-accent); color: var(--accent); border-radius: 4px; padding: 0 3px; font-weight: 650; }
+.eps { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.eps td { padding: 9px 2px; border-top: 1px solid var(--stroke); overflow-wrap: anywhere; color: var(--secondary); }
+.eps td:last-child { text-align: right; font-variant-numeric: tabular-nums; color: var(--text); font-weight: 650; }
+.wrong { color: var(--warn); }
+.keep { display: inline-flex; align-items: center; gap: 12px; margin-top: 16px; padding-left: 2px; cursor: pointer; color: var(--secondary); }
+.keep input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+summary { cursor: pointer; color: var(--text); font-weight: 650; }
+@media (max-width: 720px) { .sum .n { font-size: 52px; } .drop { padding: 28px 16px; } }
+.l-drop .row, #l-drop .row { justify-content: center; } #l-drop.busy .btn { opacity: .5; pointer-events: none; }
+#l-result { display: grid; gap: 20px; margin-top: 24px; scroll-margin-top: 90px; } #l-result[hidden] { display: none; } #l-result > * { min-width: 0; margin: 0; } .page #l-result .card > h2 { margin: 0 0 6px; font-size: 24px; }
+.page .l-sum { margin: 0; font-size: clamp(26px, 5vw, 38px); font-weight: 760; line-height: 1.12; letter-spacing: -.025em; color: var(--text); text-wrap: balance; } .page #l-result .fine { margin: 8px 0 0; }
+.l-years { margin: 22px 0 0; } .page .l-years ul { display: flex; align-items: flex-end; gap: 6px; margin: 0; padding: 0; list-style: none; } .l-years li { flex: 1 1 0; min-width: 0; max-width: 64px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; margin: 0; } .l-years li::before { content: none; } .l-years b { font-size: 13px; font-weight: 650; color: var(--secondary); } .l-years i { display: block; width: 100%; min-height: 2px; border-radius: 5px 5px 0 0; background: var(--accent); } .l-years span { margin-top: 6px; font-size: 13px; color: var(--muted); } .l-years em { font-style: normal; } @media (max-width: 640px) { .l-years em { display: none; } }
+.l-save { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; } .l-print { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px; margin: 22px 0 0; padding: 18px 0 0; border: 0; border-top: 1px solid var(--stroke); min-width: 0; } .l-print legend { float: left; width: 100%; padding: 0; font-weight: 650; } .l-print label { display: grid; gap: 5px; font-size: 14px; color: var(--secondary); } .l-print .l-tick { display: flex; align-items: center; gap: 9px; min-height: 46px; font-size: 16px; color: var(--text); cursor: pointer; } .l-tick input { width: 19px; height: 19px; accent-color: var(--accent); }
+.l-print input[type=text], .l-print input:not([type]), .l-print select, .l-tools input, .l-tools select { min-height: 46px; max-width: 100%; padding: 8px 12px; font: inherit; font-size: 16px; color: var(--text); background: var(--recessed); border: 1px solid var(--control); border-radius: 10px; }
+.l-fold { border-top: 1px solid var(--stroke); } .l-fold:first-of-type { border-top: 0; } .page .l-fold summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 14px 0; cursor: pointer; font-weight: 650; } .l-fold summary small { color: var(--secondary); font-weight: 450; font-size: 15px; } .page .l-fold ul { margin: 0 0 16px; padding: 0; list-style: none; display: grid; gap: 9px; max-height: 340px; overflow: auto; } .page .l-fold li { margin: 0; padding: 0; color: var(--secondary); font-size: 16px; overflow-wrap: anywhere; } .l-fold li::before { content: none; } .l-fold li b { color: var(--text); font-weight: 600; } .l-file { display: block; font-size: 14.5px; }
+.l-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; } .l-tools input { flex: 1 1 150px; min-width: 0; } .l-tabs { display: flex; border: 1px solid var(--control); border-radius: 10px; overflow: hidden; } .l-tabs button { min-height: 44px; padding: 8px 16px; border: 0; background: none; color: var(--text); font: inherit; font-size: 16px; cursor: pointer; } .l-tabs button[aria-pressed=true] { background: var(--tint-accent); color: var(--accent); font-weight: 650; }
+#l-table .tablebox { max-height: 560px; overflow: auto; } #l-table td, #l-table th { min-width: 0; } #l-table td:first-child { min-width: 150px; color: var(--text); overflow-wrap: anywhere; } #l-table td:not(:first-child) { white-space: nowrap; } #l-table .btn { margin-top: 14px; } #l-paper { display: none; }
+@media print {
+  @page { margin: 12mm 13mm; } html, body { background: #fff !important; } .page .wrap > :not(#l-paper), .top, .foot, .skip { display: none !important; } .page, .page .wrap, main { margin: 0 !important; padding: 0 !important; max-width: none !important; }
+  .page #l-paper { display: block; color: #111; } .page #l-paper h2 { margin: 0 0 5mm; font: 700 22pt/1.1 Georgia, "Times New Roman", serif; letter-spacing: 0; color: #111; } .page #l-paper .l-second { margin-top: 9mm; break-after: avoid; } .l-cols { columns: 3; column-gap: 7mm; }
+  .page #l-paper h3 { margin: 3mm 0 1mm; font: 700 12pt/1.1 Georgia, serif; color: #111; break-after: avoid; border-bottom: .3mm solid #999; } .page #l-paper .l-cols h3:first-child { margin-top: 0; } .page #l-paper p { display: flex; gap: 2mm; margin: 0 0 .8mm; max-width: none; font: 9.5pt/1.25 Georgia, "Times New Roman", serif; color: #111; break-inside: avoid; } #l-paper p i { flex: none; width: 2.8mm; height: 2.8mm; margin-top: .5mm; border: .25mm solid #333; border-radius: .5mm; } #l-paper small { font-size: 8pt; color: #555; }
+}
+</style>
+  <script src="/plex-name-check/check.js" defer></script>
+  <script src="/plex-library-list/list.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/cleancut/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/cleancut/#features">Features</a>
+      <a href="/cleancut/#qa">Q&amp;A</a>
+      <a href="/support.html">Support</a>
+      <button class="look" type="button" data-icons="/assets/icons.svg" hidden><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg><span>Light look</span></button>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="/cleancut/#get">Get CleanCut</a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<div class="page guide">
+  <div class="wrap">
+    <h1>A list of every movie you have</h1>
+    <p class="lead">Drop in the folder your Plex library reads. You get all your movies and shows as a list, for Excel or to print. It also finds missing episodes and movies that are there twice.</p>
+    <div class="drop" id="l-drop">
+      <p class="say" id="l-say" role="status">Drop your movie folder here</p>
+      <button class="btn btn-primary btn-lg" type="button" id="l-choose"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#film"/></svg>Choose the folder</button>
+      <input class="sr" id="l-pick" type="file" webkitdirectory multiple tabindex="-1" aria-label="Choose the folder">
+      <p class="fine">It reads names and sizes. No file is opened, and nothing is uploaded.</p>
+      <button class="plain" id="l-example" type="button">See an example</button>
+      <a class="plain on-touch" data-send="https://builtuseful.com/plex-library-list/" data-title="A list of every movie you have" href="mailto:?subject=A%20list%20of%20every%20movie%20you%20have&amp;body=https%3A%2F%2Fbuiltuseful.com%2Fplex-library-list%2F%3Fsent">Are they on your computer? Send this page there</a>
+    </div>
+    <div id="l-result" aria-live="polite" hidden></div>
+    <div id="l-paper"></div>
+    <noscript><p>This needs JavaScript, because it works on your computer and not on ours.</p></noscript>
+
+<section id="for"><h2>What it’s good for</h2>
+<ul>
+<li><b>For the shop.</b> Save the list to your phone, and you won’t come home with a second copy of Jaws.</li>
+<li><b>For movie night.</b> Print it with boxes, put it on the fridge, and let everybody tick one.</li>
+<li><b>For grandma and the babysitter.</b> A page on paper beats a menu with 400 posters.</li>
+<li><b>For the worst day.</b> If a drive dies, you know what was on it. Keep the list somewhere else than on that drive. A <a class="link" href="/guides/check-and-back-up-movie-drive-mac/">second copy of the movies</a> is better still.</li>
+</ul></section>
+
+<section id="plex"><h2>Or export it out of Plex itself</h2>
+<p>Plex has no button for it. Two free programs can do it, and they get things a folder can’t tell, like genres, ratings and what you’ve watched:</p>
+<ul>
+<li><b><a class="link" href="https://github.com/WebTools-NG/WebTools-NG">WebTools-NG</a></b>, an app for Mac, Windows and Linux. You sign in to your server, pick a library, and it writes the table.</li>
+<li><b><a class="link" href="https://github.com/Tautulli/Tautulli">Tautulli</a></b>, if it’s running on your server already. Open a library there and look for Export.</li>
+</ul>
+<p>For “which movies do we have?”, the folder is quicker: nothing to install and nobody to sign in.</p></section>
+
+<section id="twice"><h2>Before you delete a double</h2>
+<ul>
+<li><b>Is it on purpose?</b> A 4K and an HD version, or two cuts of a movie, belong there. Plex shows them as one movie with a choice.</li>
+<li><b>Play both for a minute.</b> The bigger file is often the better one, but not always.</li>
+<li><b>Take its subtitles along.</b> They’re called like the file they belong to.</li>
+</ul></section>
+
+<section id="odd"><h2>Something’s in the wrong place?</h2>
+<p>The list goes by the names. If a movie turns up as a show, or with an odd title, Plex may have trouble with it too. <a class="link" href="/plex-name-check/">Check the name here</a>, and you’ll see what to call it.</p></section>
+
+<section id="next"><h2>Movies without subtitles, or with a little too much language?</h2>
+<p>That’s what we make: <a class="link" href="/cleancut/">CleanCut for Mac</a> goes through the folder, writes the missing subtitles by listening to the movie, and mutes the swearing if you want that. It also keeps a second copy on another drive. It needs a Mac with Apple silicon.</p>
+<div class="card contact"><div><p class="addr">CleanCut for Mac</p><p>Looks after a folder full of movies. Try it on 3 videos, no card needed.</p></div><a class="btn btn-primary btn-lg" href="/cleancut/#get">Try 3 videos free</a></div></section>
+
+<section id="qa"><h2>Questions</h2>
+<p><b>Are my files uploaded?</b><br>No. The page reads the names, sizes and dates, in your browser. It doesn’t open a file, and nothing leaves your computer. Turn off the internet after the page has loaded, and it still works.</p><p><b>My browser asks if I want to upload all those files. Should I?</b><br>Some browsers, like Firefox, use that word for every folder you give to a page. Nothing is sent. Drag the folder onto the page instead, and it doesn’t ask.</p><p><b>Does it need Plex?</b><br>No. Any folder with movies in it is fine, on any kind of drive. It works for Jellyfin, Emby and Kodi folders as well.</p><p><b>How does it know an episode is missing?</b><br>It sees the hole: if 6 and 8 are there, 7 is missing. It can’t see that the end of a season is missing, because it doesn’t know how many episodes there should be.</p><p><b>Why does it say a movie has no subtitles, when it does?</b><br>It only sees subtitle files beside the movie, like Movie.en.srt. Subtitles inside an MKV or MP4 would mean opening the file, and it doesn’t.</p><p><b>Can it open the table in Google Sheets?</b><br>Yes. In Google Sheets, choose File, then Import, and give it the CSV. Excel and Numbers open it with a double-click.</p></section>
+<section id="others"><h2>More</h2><ul class="jump"><li><a href="/plex-name-check/">Will Plex find it? Check the file names</a></li><li><a href="/how-many-movies-fit/">How many movies fit on that drive?</a></li><li><a href="/guides/plex-subtitles-not-showing/">Plex subtitles: not there, always on, or out of sync</a></li><li><a href="/guides/check-and-back-up-movie-drive-mac/">How to check and back up the drive your movies are on</a></li><li><a href="/movie-file-check/">Will this movie play on my TV?</a></li></ul></section>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="/cleancut/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut <small>by Built Useful</small></a>
+    <ul>
+      <li><a href="/guides/">Guides</a></li>
+      <li><a href="/support.html">Support</a></li>
+      <li><a href="/privacy.html">Privacy</a></li>
+      <li><a href="/terms.html">Terms</a></li>
+      <li><a href="/press.html">Press</a></li>
+      <li><a data-href="email" data-subject="CleanCut" href="mailto:support@builtuseful.com?subject=CleanCut">Email us</a></li>
+    </ul>
+    <p class="right">© 2027 Built Useful</p>
+  </div>
+</footer>
+</body>
+</html>
