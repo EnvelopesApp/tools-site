@@ -262,7 +262,6 @@ async function take(f) {
     const secs = await fresh.computeDuration(); if (late(fresh)) return;
     input?.dispose?.(); input = fresh; finder?.terminate(); finder = null; length = secs; bleeps = []; peaks = new Float32Array(Math.ceil(length * PER) + 2);
     file = { f, justSound: !picture, sound };
-    if (!SONG) saveButton.lastChild.textContent = picture ? "Save the video" : "Save the sound";
     if (SONG) $("duck-says").hidden = true;
     if (video.src) URL.revokeObjectURL(video.src);
     video.src = URL.createObjectURL(f); video.classList.toggle("b-none", !picture);

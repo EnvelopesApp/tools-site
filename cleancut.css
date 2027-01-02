@@ -555,3 +555,18 @@ summary h3 { margin: 0; font: inherit; }
   .duo { grid-template-columns: minmax(0, 1fr); }
   .fhead .pill { display: none; }
 }
+
+/* What comes with the next version: words only, nothing one could take for a picture of the app. */
+.soonsec { padding: 72px 0 0; }
+.nextbox { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 56px; align-items: center; padding: 40px 44px; border: 1px dashed var(--control); border-radius: 22px; background: var(--band); }
+.nextbox h2 { font-size: 32px; }
+.nextbox .say { margin: 0 0 16px; color: var(--secondary); font-size: 17px; line-height: 1.6; }
+.soon { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--tint-accent); color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .02em; text-transform: none; white-space: nowrap; }
+.tidy { min-width: 0; }
+.tidy .label { margin: 0 0 8px; }
+.tidy .file + .label { margin-top: 20px; }
+.tidy .file { display: flex; align-items: center; gap: 9px; margin: 0; padding: 7px 0; color: var(--text); font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+.tidy .file .i { width: 18px; height: 18px; color: var(--accent); }
+.tidy .file.old { color: var(--muted); font-weight: 500; }
+.tidy .in1 { padding-left: 26px; } .tidy .in2 { padding-left: 52px; }
+@media (max-width: 900px) { .nextbox { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 28px 22px; } .nextbox h2 { font-size: 27px; } }

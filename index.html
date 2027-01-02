@@ -6,17 +6,17 @@
   <script>/* CleanCut's page was here until January 2027. Old links to one of its parts, and the ones sent to a Mac, go on to it. */
   (function(){var h=location.hash,p="/cleancut/"+location.search+h;if(/[?&]sent\b/.test(location.search)||/^#(get|features|qa|tour|demo|demo-video|mute|sound|plays|scene|subtitles|folders|one|drives|backup|mix|why|downloads)$/.test(h))location.replace(p)})()</script>
   <title>Built Useful: CleanCut for Mac and Notes</title>
-  <meta name="description" content="Two small apps. CleanCut for Mac mutes the swearing in movies you own. Notes is a private place for lists, notes and a calendar you share.">
+  <meta name="description" content="CleanCut looks after the movie library on your Mac: plays on your TV, subtitles, drive checks, backup. Notes keeps sticky notes, reminders and a shared calendar in one app.">
   <link rel="canonical" href="https://builtuseful.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Built Useful">
   <meta property="og:title" content="Built Useful: CleanCut for Mac and Notes">
-  <meta property="og:description" content="Two small apps. CleanCut for Mac mutes the swearing in movies you own. Notes is a private place for lists, notes and a calendar you share.">
+  <meta property="og:description" content="CleanCut looks after the movie library on your Mac: plays on your TV, subtitles, drive checks, backup. Notes keeps sticky notes, reminders and a shared calendar in one app.">
   <meta property="og:url" content="https://builtuseful.com/">
-  <meta property="og:image" content="https://builtuseful.com/assets/share-built.png">
+  <meta property="og:image" content="https://builtuseful.com/assets/share-built.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Built Useful. CleanCut for Mac, and Notes.">
+  <meta property="og:image:alt" content="Built Useful: CleanCut looking after a movie folder, and a wall of sticky notes in Notes.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0B0C0F" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#F6F6F3" media="(prefers-color-scheme: light)">
@@ -37,6 +37,7 @@
     <nav class="nav" id="nav" aria-label="Main">
       <a href="/cleancut/">CleanCut</a>
       <a href="/notes/">Notes</a>
+      <a href="#free">Free tools</a>
       <a href="/guides/">Guides</a>
       <a href="/support.html">Support</a>
       <button class="look" type="button" data-icons="/assets/icons.svg" hidden><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg><span>Light look</span></button>
@@ -48,44 +49,86 @@
 <main id="main">
 <section class="front" aria-labelledby="front-title">
   <div class="wrap">
-    <h1 id="front-title">Small apps that keep your stuff yours.</h1>
-    <p class="sub">One looks after the movies on your Mac. The other keeps your lists, notes and plans, for you and the people you live with.</p>
+    <h1 id="front-title"><span class="nb">Your movies, looked after.</span> <span class="nb">Your week, in one place.</span></h1>
+    <p class="sub">Apps from a small maker. Pick the one you came for.</p>
+    <div class="picks">
+      <a class="pickcard cc" href="#cleancut">
+        <span class="view"><picture><source media="(max-width: 640px)" srcset="/assets/home/cleancut-tall.webp" width="720" height="900"><img src="/assets/home/cleancut.webp" width="1200" height="750" alt="CleanCut looking after a folder with 671 movies. Below: drive healthy, and backed up." fetchpriority="high"></picture></span>
+        <span class="t"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span><span><b>CleanCut</b>Gets movies ready for your TV, checks the drive, keeps a backup</span></span>
+      </a>
+      <a class="pickcard nt" href="#notes">
+        <span class="view"><picture><source media="(max-width: 640px)" srcset="/assets/home/notes-tall.webp" width="720" height="900"><img src="/assets/home/notes.webp" width="1200" height="750" alt="A wall of sticky notes in yellow, pink, blue and green, with a child’s drawing, lists and reminders." fetchpriority="high"></picture></span>
+        <span class="t"><span class="mark pic"><img src="/assets/notes/icon.png" alt="" width="40" height="40"></span><span><b>Notes</b>A wall of sticky notes, with reminders and a calendar you share</span></span>
+      </a>
+    </div>
   </div>
 </section>
 
-<section class="apps" id="apps" aria-label="The apps">
+<section class="show cc" id="cleancut" aria-labelledby="cc-title">
   <div class="wrap">
-    <article class="appcard cc">
-      <a class="pic" href="/cleancut/" tabindex="-1" aria-hidden="true"><img src="/assets/press/2-folders.webp" width="1600" height="1216" alt=""></a>
-      <div class="in">
-        <p class="who"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span><span><b>CleanCut for Mac</b>For Macs with Apple silicon</span></p>
-        <h2>Keep the movie. Lose the swearing.</h2>
-        <p>Mutes the swearing in videos you own, makes them play on your TV, and adds subtitles. Point it at a folder and it keeps up with new ones.</p>
-        <ul class="points">
-          <li><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#check"/></svg>Runs on your Mac. Videos are never uploaded.</li>
-          <li><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#check"/></svg>The original sound is always kept.</li>
-          <li><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#check"/></svg>Checks your drives and keeps a second copy.</li>
-        </ul>
-        <div class="ctas"><a class="btn btn-primary btn-lg" href="/cleancut/">See CleanCut</a><a class="btn btn-ghost btn-lg" href="/cleancut/#get">Get it</a></div>
-        <p class="fine">3 videos free, then <span data-cfg="price">$5</span> a month.</p>
+    <div class="head">
+      <p class="who"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span><span><b>CleanCut for Mac</b>For Macs with Apple silicon</span></p>
+      <h2 id="cc-title">It looks after your movies while you sleep.</h2>
+      <p>Point it at a folder once. CleanCut gets each video ready for your TV, adds subtitles, and does the same for every new one. It checks the drives they’re on and keeps a second copy. Tick the parts you want.</p>
+    </div>
+    <div class="side">
+      <div class="card night">
+        <p class="label">One night, for example</p>
+        <ol class="tl">
+          <li><span class="n start"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#plus"/></svg></span><span><b>A new movie in your folder</b><small>VIDEO_0042.mkv</small></span><time>11:40 PM</time></li>
+          <li><span class="n"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#tv"/></svg></span><span><b>Ready for the TV</b><small>An MP4 that TVs and Plex play</small></span><time>11:56 PM</time></li>
+          <li><span class="n"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#cc"/></svg></span><span><b>Subtitles added</b><small>In English, written from the sound</small></span><time>11:56 PM</time></li>
+          <li><span class="n"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#shield"/></svg></span><span><b>Drive checked</b><small>Healthy. 40 more videos read through</small></span><time>1:04 AM</time></li>
+          <li><span class="n"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#backup"/></svg></span><span><b>Copied to your second drive</b><small>Read back, and it matches</small></span><time>3:12 AM</time></li>
+        </ol>
+        <p class="note"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info"/></svg><span>Made-up times. Real ones depend on your videos and your Mac, and it has to be on.</span></p>
       </div>
-    </article>
-    <article class="appcard nt">
-      <a class="pic" href="/notes/" tabindex="-1" aria-hidden="true"><img src="/assets/notes/card.webp" width="1600" height="1000" alt=""></a>
-      <div class="in">
-        <p class="who"><span class="mark pic"><img src="/assets/notes/icon.png" alt="" width="40" height="40"></span><span><b>Notes</b>For iPhone, Android and any computer</span></p>
-        <h2>One list. Both phones. No link to lose.</h2>
-        <p>Notes, lists and a calendar you share with the people you live with. Locked on your phone before they go anywhere, and kept in a cloud you already have.</p>
-        <ul class="points">
-          <li><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#check"/></svg>Share by username. There are no links to pass around.</li>
-          <li><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#check"/></svg>No email address or phone number to sign up.</li>
-          <li><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#check"/></svg>Works without internet and catches up later.</li>
-        </ul>
-        <div class="ctas"><a class="btn btn-primary btn-lg" href="/notes/">See Notes</a><a class="btn btn-ghost btn-lg" href="/notes/#early">Early access</a></div>
-        <p class="fine">Not for sale yet. People get in a few at a time.</p>
-      </div>
-    </article>
-    <a class="also" href="/envelopes.html"><img src="/assets/envelopes-icon.png" alt="" width="56" height="56"><span><b>Envelopes</b>A budget for iPhone and iPad that never asks for your bank login. On the App Store.</span><span class="link">See Envelopes</span></a>
+      <ul class="feats">
+        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#folder"/></svg></span><div><h3>Keeps up by itself</h3><p>Pick a folder. Every new video gets the same care.</p></div></li>
+        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#tv"/></svg></span><div><h3>Plays on your TV</h3><p>Turns odd files into ones TVs, consoles and Plex play.</p></div></li>
+        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#cc"/></svg></span><div><h3>Adds subtitles</h3><p>English ones, written from the sound.</p></div></li>
+        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#shield"/></svg></span><div><h3>Checks your drives</h3><p>At night. It tells you early if one starts to go.</p></div></li>
+        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#backup"/></svg></span><div><h3>Backs up your drive</h3><p>To a second one. Every copy is read back and compared.</p></div></li>
+        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mute"/></svg></span><div><h3>Mutes swearing, if you want</h3><p>Your word list. The original sound is always kept.</p></div></li>
+        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#videos"/></svg></span><div><h3>One video is fine, too</h3><p>Drop it in and tick what you want done.</p></div></li>
+        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#film"/></svg></span><div><h3>Tidy names and folders <span class="soon">Coming next</span></h3><p>Names movies and shows, and files them for Plex.</p></div></li>
+      </ul>
+    </div>
+    <div class="ctas"><a class="btn btn-primary btn-lg" href="/cleancut/">See all of CleanCut</a><a class="btn btn-ghost btn-lg" href="/cleancut/#get">Try 3 videos free</a></div>
+    <p class="fine">3 videos free, no card. Then <span data-cfg="price">$5</span> a month. Your videos are never uploaded.</p>
+  </div>
+</section>
+
+<section class="show nt" id="notes" aria-labelledby="nt-title">
+  <div class="wrap">
+    <div class="head">
+      <p class="who"><span class="mark pic"><img src="/assets/notes/icon.png" alt="" width="40" height="40"></span><span><b>Notes</b>For iPhone, iPad, Android and any computer</span></p>
+      <h2 id="nt-title">Sticky notes that know what day it is.</h2>
+      <p>Write it on a note, give it a day, and it’s on your calendar. Share it, and it’s on their phone, too. Notes, reminders and plans stop living in three different apps.</p>
+    </div>
+    <ol class="places">
+      <li><figure><img src="/assets/notes/step-note.webp" width="720" height="720" loading="lazy" alt="A pink sticky note, Mia turns 7, with a child’s drawing and a list. Below it: Saturday, January 9, 10 AM, and Sam."></figure><p><b>Stick it on the wall.</b> A list, a photo, a reminder.</p></li>
+      <li><figure><img src="/assets/notes/step-calendar.webp" width="720" height="720" loading="lazy" alt="The second week of January in the calendar. Mia turns 7 stands on Saturday, between soccer and the party."></figure><p><b>It’s on your calendar.</b> Tap it there and the note opens.</p></li>
+      <li><figure><img src="/assets/notes/step-phone.webp" width="720" height="720" loading="lazy" alt="The same note on Sam’s phone. The balloons are ticked."></figure><p><b>And it’s on their phone.</b> They tick the balloons, and you see it.</p></li>
+    </ol>
+    <ul class="feats">
+        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="/assets/notes/icons.svg#note"/></svg></span><div><h3>A wall of sticky notes</h3><p>Colors, handwriting, photos and lists you can tick.</p></div></li>
+        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="/assets/notes/icons.svg#calendar"/></svg></span><div><h3>Notes on your calendar</h3><p>Put a reminder on a note and it stands on its day.</p></div></li>
+        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="/assets/notes/icons.svg#people"/></svg></span><div><h3>Made for two, or ten</h3><p>Share one note or a whole calendar. Everybody can write and tick.</p></div></li>
+        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="/assets/notes/icons.svg#bell"/></svg></span><div><h3>Reminders on your phone</h3><p>Once, or every Tuesday night.</p></div></li>
+        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="/assets/notes/icons.svg#scan"/></svg></span><div><h3>A paper scanner</h3><p>School slips and receipts. Search finds the words on them.</p></div></li>
+        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="/assets/notes/icons.svg#offline"/></svg></span><div><h3>No signal? Keep going</h3><p>It works offline and catches up later.</p></div></li>
+        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="/assets/notes/icons.svg#lock"/></svg></span><div><h3>Locked before it leaves</h3><p>Then kept in your own Google Drive, Dropbox or Filen.</p></div></li>
+        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="/assets/notes/icons.svg#chat"/></svg></span><div><h3>Claude can help</h3><p>Connect yours and ask it to find things or add them.</p></div></li>
+      </ul>
+    <div class="ctas"><a class="btn btn-primary btn-lg" href="/notes/">See all of Notes</a><a class="btn btn-ghost btn-lg" href="/notes/#early">Ask for early access</a></div>
+    <p class="fine">Not for sale yet. Early access is free, and people get in a few at a time.</p>
+  </div>
+</section>
+
+<section class="apps" aria-label="One more app">
+  <div class="wrap">
+    <a class="also" href="/envelopes.html"><img src="/assets/envelopes-icon.png" alt="" width="56" height="56" loading="lazy"><span><b>Envelopes</b>A budget for iPhone and iPad that never asks for your bank login. On the App Store.</span><span class="link">See Envelopes</span></a>
   </div>
 </section>
 
@@ -96,21 +139,26 @@
       <p>They run in your browser. Nothing you drop in is uploaded.</p>
     </div>
     <ul class="tiles">
-      <li><a class="tile" href="/swear-word-counter/"><span class="ic"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mute"/></svg></span><h3>Swear word counter</h3><p>How many are in that movie, and when.</p></a></li>
-      <li><a class="tile" href="/clean-subtitles/"><span class="ic"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#cc"/></svg></span><h3>Subtitle cleaner</h3><p>Stars out the words you pick.</p></a></li>
-      <li><a class="tile" href="/kodi-profanity-filter/"><span class="ic"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mute"/></svg></span><h3>Mute list for Kodi</h3><p>Kodi goes quiet when the word comes. One small file.</p></a></li>
-      <li><a class="tile" href="/subtitle-sync/"><span class="ic"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#slide"/></svg></span><h3>Subtitle sync</h3><p>Moves late or early subtitles to where people talk.</p></a></li>
-      <li><a class="tile" href="/add-subtitles-to-mp4/"><span class="ic"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#cc"/></svg></span><h3>Subtitles into an MP4</h3><p>One file, nothing re-encoded, done in seconds.</p></a></li>
       <li><a class="tile" href="/movie-file-check/"><span class="ic"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#tv"/></svg></span><h3>Movie file check</h3><p>Will it play on your TV?</p></a></li>
       <li><a class="tile" href="/plex-name-check/"><span class="ic"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#folder"/></svg></span><h3>Plex name check</h3><p>Which files Plex gets wrong, and the fix.</p></a></li>
       <li><a class="tile" href="/plex-library-list/"><span class="ic"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#film"/></svg></span><h3>List all your movies</h3><p>Out of the folder, for Excel or to print. Finds missing episodes, too.</p></a></li>
+      <li><a class="tile" href="/subtitle-sync/"><span class="ic"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#slide"/></svg></span><h3>Subtitle sync</h3><p>Moves late or early subtitles to where people talk.</p></a></li>
+    </ul>
+    <details class="more">
+      <summary>Show 10 more</summary>
+      <ul class="tiles">
+      <li><a class="tile" href="/swear-word-counter/"><span class="ic"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mute"/></svg></span><h3>Swear word counter</h3><p>How many are in that movie, and when.</p></a></li>
+      <li><a class="tile" href="/clean-subtitles/"><span class="ic"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#cc"/></svg></span><h3>Subtitle cleaner</h3><p>Stars out the words you pick.</p></a></li>
+      <li><a class="tile" href="/kodi-profanity-filter/"><span class="ic"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mute"/></svg></span><h3>Mute list for Kodi</h3><p>Kodi goes quiet when the word comes. One small file.</p></a></li>
+      <li><a class="tile" href="/add-subtitles-to-mp4/"><span class="ic"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#cc"/></svg></span><h3>Subtitles into an MP4</h3><p>One file, nothing re-encoded, done in seconds.</p></a></li>
       <li><a class="tile" href="/how-many-movies-fit/"><span class="ic"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#drive"/></svg></span><h3>How many movies fit?</h3><p>On 1 TB, on 8 TB, or on a little USB stick.</p></a></li>
       <li><a class="tile" href="/swear-jar/"><span class="ic"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#price"/></svg></span><h3>Movie Swear Jar</h3><p>A quarter for every F-word. Guess which movie owes more.</p></a></li>
       <li><a class="tile" href="/bleep/"><span class="ic"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#tracks"/></svg></span><h3>Bleep a video</h3><p>Hold the button while the word is said.</p></a></li>
       <li><a class="tile" href="/clean-song/"><span class="ic"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#play"/></svg></span><h3>Clean up a song</h3><p>The bad word goes, the band plays on.</p></a></li>
       <li><a class="tile" href="/clean-swear-words/"><span class="ic"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mute"/></svg></span><h3>Clean swear words</h3><p>What the TV version says instead. Try your own line.</p></a></li>
       <li><a class="tile" href="/movie-permission-slip/"><span class="ic"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#done"/></svg></span><h3>Movie permission slip</h3><p>For a class or a group. Print it in English or Spanish.</p></a></li>
-    </ul>
+      </ul>
+    </details>
     <p class="next"><a class="link" href="/guides/">All the how-to guides</a></p>
   </div>
 </section>

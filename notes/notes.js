@@ -1,7 +1,7 @@
-/* The small film at the top runs by itself, unless somebody asked their device for less motion. Out of sight it rests. */
+/* The small films run by themselves, unless somebody asked their device for less motion. Out of sight they rest. */
 (() => {
-  const film = document.querySelector("video.loop");
-  if (!film) return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { film.controls = true; return; }
-  new IntersectionObserver(([e]) => { e.isIntersecting ? film.play().catch(() => { film.controls = true; }) : film.pause(); }, { threshold: .25 }).observe(film);
+  const films = document.querySelectorAll("video.loop");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { films.forEach((f) => { f.controls = true; }); return; }
+  const seen = new IntersectionObserver((list) => list.forEach(({ target: f, isIntersecting }) => { isIntersecting ? f.play().catch(() => { f.controls = true; }) : f.pause(); }), { threshold: .25 });
+  films.forEach((f) => seen.observe(f));
 })();
