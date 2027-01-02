@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Subtitles Only for the Foreign Parts: Plex, Netflix, Any Movie</title>
+  <meta name="description" content="Want subtitles only when they speak another language? Drop in the normal .srt and save a forced subtitle file with just those lines. Plus the right setting in Plex, Jellyfin, Kodi and Netflix.">
+  <link rel="canonical" href="https://builtuseful.com/foreign-parts-subtitles/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CleanCut for Mac">
+  <meta property="og:title" content="Subtitles Only for the Foreign Parts: Plex, Netflix, Any Movie">
+  <meta property="og:description" content="Want subtitles only when they speak another language? Drop in the normal .srt and save a forced subtitle file with just those lines. Plus the right setting in Plex, Jellyfin, Kodi and Netflix.">
+  <meta property="og:url" content="https://builtuseful.com/foreign-parts-subtitles/">
+  <meta property="og:image" content="https://builtuseful.com/assets/share/foreign-parts-subtitles.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Subtitles Only for the Foreign Parts: Plex, Netflix, Any Movie">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B0C0F" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F6F6F3" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("look");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/cleancut.css">
+  <script src="/site-config.js" defer></script>
+  <script src="/cleancut.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Foreign parts subtitle maker", "url": "https://builtuseful.com/foreign-parts-subtitles/", "description": "Want subtitles only when they speak another language? Drop in the normal .srt and save a forced subtitle file with just those lines. Plus the right setting in Plex, Jellyfin, Kodi and Netflix.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any, in the browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are forced subtitles?", "acceptedAnswer": {"@type": "Answer", "text": "Subtitles that only show when somebody speaks another language, or when there’s a sign to read. The name is odd: it means that the player shows them even when subtitles are off."}}, {"@type": "Question", "name": "Why do my subtitles only say “speaking Spanish”?", "acceptedAnswer": {"@type": "Answer", "text": "That file was made for people who can’t hear, and its maker didn’t translate the line. Look for another English file of the same movie, or have the foreign lines translated from the sound."}}, {"@type": "Question", "name": "Does my file get uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The page reads it in your browser, and nothing leaves your computer or phone."}}, {"@type": "Question", "name": "What does forced mean in the file name?", "acceptedAnswer": {"@type": "Answer", "text": "It’s how Plex, Jellyfin, Emby and Kodi know that the file only has the foreign lines. The name is the movie’s name, then .en.forced.srt."}}, {"@type": "Question", "name": "Can it be done for a whole series?", "acceptedAnswer": {"@type": "Answer", "text": "One episode at a time. Each one has its own subtitle file."}}]}]}</script>
+<style>
+.drop { display: grid; justify-items: center; gap: 12px; text-align: center; padding: 38px 22px; border: 2px dashed var(--control); border-radius: 18px; background: var(--surface); }
+.drop.over { border-color: var(--accent); background: var(--tint-accent); }
+.drop p { margin: 0; color: var(--secondary); }
+.drop .say { color: var(--text); font-size: 19px; font-weight: 650; }
+.drop .fine { margin: 0; }
+.drop:has(#pick:focus-visible) .btn { outline: 3px solid var(--accent); outline-offset: 3px; }
+.drop .plain { background: none; border: 0; padding: 4px 0; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+#result { margin-top: 26px; display: grid; gap: 18px; }
+#result .card { margin: 0; }
+.sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.sum .n { font-size: 64px; line-height: 1; font-weight: 750; letter-spacing: -.03em; color: var(--text); font-variant-numeric: tabular-nums; }
+.sum .what { font-size: 18px; color: var(--secondary); }
+.named { margin: 0 0 6px; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+.line { position: relative; height: 34px; margin-top: 20px; border-radius: 8px; background: var(--recessed); border: 1px solid var(--stroke); overflow: hidden; }
+.line i { position: absolute; top: 5px; bottom: 5px; width: 3px; margin-left: -1px; border-radius: 2px; background: var(--accent); }
+.ends { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.kinds { list-style: none; margin: 16px 0 0; padding: 0; }
+.page .kinds li { margin: 0; border-top: 1px solid var(--stroke); }
+.kinds label { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 11px 2px; cursor: pointer; }
+.kinds input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+.kinds b { font-size: 15.5px; display: block; }
+.kinds small { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.kinds .n { font-variant-numeric: tabular-nums; color: var(--text); font-weight: 650; }
+.kinds .off b, .kinds .off .n { color: var(--muted); font-weight: 500; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.row .btn { padding: 10px 16px; font-size: 14.5px; }
+.every { max-height: 420px; overflow: auto; margin: 12px 0 0; padding: 0; list-style: none; }
+.page .every li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 12px; padding: 9px 2px; border-top: 1px solid var(--stroke); margin: 0; font-size: 14.5px; color: var(--secondary); }
+.every .t { color: var(--muted); font-variant-numeric: tabular-nums; }
+.every mark { background: var(--tint-accent); color: var(--accent); border-radius: 4px; padding: 0 3px; font-weight: 650; }
+.eps { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.eps td { padding: 9px 2px; border-top: 1px solid var(--stroke); overflow-wrap: anywhere; color: var(--secondary); }
+.eps td:last-child { text-align: right; font-variant-numeric: tabular-nums; color: var(--text); font-weight: 650; }
+.wrong { color: var(--warn); }
+.keep { display: inline-flex; align-items: center; gap: 12px; margin-top: 16px; padding-left: 2px; cursor: pointer; color: var(--secondary); }
+.keep input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+summary { cursor: pointer; color: var(--text); font-weight: 650; }
+@media (max-width: 720px) { .sum .n { font-size: 52px; } .drop { padding: 28px 16px; } }
+.page #result h2 { margin: 0 0 6px; font-size: 27px; outline: none; } .page #more { margin: 0; color: var(--secondary); font-size: 17.5px; } .page #more:empty { display: none; }
+.page .f-without { margin: 12px 0 0; padding: 12px 16px; border-radius: 12px; background: var(--recessed); color: var(--secondary); font-size: 16px; } .f-without[hidden] { display: none; } .f-without span { color: var(--text); }
+.f-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 18px; } .f-tools button { min-height: 44px; padding: 8px 15px; border: 1px solid var(--control); border-radius: 11px; background: none; color: var(--text); font-size: 15.5px; cursor: pointer; } .f-tools button[hidden] { display: none; }
+.f-tools [aria-pressed="true"] { background: var(--tint-accent); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.f-tools input[type="search"] { flex: 1 1 190px; min-width: 0; min-height: 44px; padding: 10px 14px; font: inherit; font-size: 16px; color: var(--text); background: var(--surface); border: 1px solid var(--control); border-radius: 11px; } .f-tools input::placeholder { color: var(--muted); }
+.f-tools label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--secondary); font-size: 15.5px; cursor: pointer; } .f-tools [type="checkbox"], .f-line input { flex: none; width: 19px; height: 19px; margin: 0; accent-color: var(--accent); }
+.f-list { max-height: 440px; margin-top: 14px; overflow: auto; border: 1px solid var(--stroke); border-radius: 14px; overscroll-behavior: contain; } .f-scene + .f-scene { border-top: 1px solid var(--stroke); } .page .f-scene { margin: 0; padding: 0; } .f-scene[hidden], .f-line[hidden] { display: none; }
+.f-head { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 14px; background: var(--recessed); color: var(--muted); font-size: 14px; } .f-head b { font-weight: 600; font-variant-numeric: tabular-nums; } .f-all { min-height: 36px; padding: 4px 6px; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
+.f-line { display: grid; grid-template-columns: 19px 58px minmax(0, 1fr); gap: 12px; align-items: start; padding: 11px 14px; cursor: pointer; font-size: 16px; line-height: 1.4; } .f-line time { color: var(--muted); font-size: 14px; line-height: 22px; font-variant-numeric: tabular-nums; } .f-line span { white-space: pre-line; overflow-wrap: anywhere; } .f-line:has(:checked) { background: var(--tint-accent); }
+.page #none { margin: 0; padding: 18px; text-align: center; color: var(--muted); } #none[hidden] { display: none; }
+.f-save { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 18px; } .f-save p { margin: 0; } .f-save b { display: block; } .f-save small { color: var(--muted); font-size: 14px; overflow-wrap: anywhere; } .f-save .btn:disabled { opacity: .45; cursor: default; } .page #saved { margin: 12px 0 0; } .page #saved:empty { display: none; }
+@media (max-width: 560px) { .f-line { grid-template-columns: 19px minmax(0, 1fr); } .f-line time { grid-column: 2; line-height: 1.2; } .f-line span { grid-column: 2; margin-top: -6px; } .f-list { max-height: 60vh; } .f-save .btn { width: 100%; } }
+</style>
+  <script src="/foreign-parts-subtitles/forced.js" type="module" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/cleancut/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/cleancut/#features">Features</a>
+      <a href="/cleancut/#qa">Q&amp;A</a>
+      <a href="/support.html">Support</a>
+      <button class="look" type="button" data-icons="/assets/icons.svg" hidden><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg><span>Light look</span></button>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="/cleancut/#get">Get CleanCut</a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<div class="page guide">
+  <div class="wrap">
+    <h1>Subtitles only for the foreign parts</h1>
+    <p class="lead">You don’t need subtitles for the English. Only for the four minutes in Spanish. Drop in the normal subtitle file, and get a small one with just those lines.</p>
+    <div class="drop" id="drop">
+      <p class="say" id="say" role="status">Drop the English subtitle file here</p>
+      <label class="btn btn-primary btn-lg" for="pick"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#cc"/></svg>Choose a file</label>
+      <input class="sr" id="pick" type="file" accept=".srt,.vtt,.ass,.ssa,.txt,text/plain,application/x-subrip">
+      <button class="plain" id="try" type="button">Or try it with a made-up movie</button>
+      <p class="fine">.srt, .vtt or .ass. Nothing is uploaded, and your file stays as it is.</p>
+    </div>
+    <div id="result" hidden><div class="card">
+      <h2 id="title" tabindex="-1"></h2><p id="more"></p>
+      <p class="f-without" id="without" hidden><span></span> For that you need <a class="link" href="#none-in-it">another file, or an app that translates it</a>.</p>
+      <div class="f-tools"><button type="button" id="marked"></button><button type="button" id="italics"></button><input type="search" id="find" placeholder="Find a word or a time" aria-label="Find a word or a time"><label><input type="checkbox" id="just">Only the ticked ones</label></div>
+      <div class="f-list" tabindex="0" role="region" aria-label="All the lines"><div id="list"></div><p id="none" hidden>No line like that.</p></div>
+      <div class="f-save"><button class="btn btn-primary btn-lg" id="save" type="button"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#download"/></svg>Save the short file</button><p><b id="number"></b><small id="file"></small></p></div>
+      <p class="fine" id="saved" role="status"></p>
+    </div></div>
+    <noscript><p>This page needs JavaScript, because the work happens on your computer and not on ours.</p></noscript>
+
+<section id="plex"><h2>In Plex</h2>
+<p>Put the small file next to the movie, with the movie’s name in front:</p>
+<pre class="code"><code>Movies/The Last Ferry (2024)/The Last Ferry (2024).mkv
+Movies/The Last Ferry (2024)/The Last Ferry (2024).en.forced.srt</code></pre>
+<p>Then look once at your account’s settings, under “Audio &amp; Subtitle Settings”:</p>
+<ul>
+<li><b>“Automatically select audio and subtitle tracks”</b> is on, with English for both.</li>
+<li><b>“Auto-select subtitle mode”</b> is “Shown with foreign audio”. Plex says <a class="link" href="https://support.plex.tv/articles/204985278-account-audio-subtitle-language-settings/">it uses forced subtitles even when the sound is in your language</a>.</li>
+</ul>
+<p>It still doesn’t show them by itself? <a class="link" href="https://forums.plex.tv/t/forced-subtitles-not-showing-up-automatically/940751">You’re not the only one</a>. Pick the track by hand while the movie plays. Plex remembers it for that movie. “Forced Subtitle Searches” in the same settings is for something else: it only matters when you search for subtitles online.</p></section>
+
+<section id="others-players"><h2>In Jellyfin, Emby, Kodi and VLC</h2>
+<ul>
+<li><b>Jellyfin:</b> the same file name. In your settings under Subtitles, set “Subtitle mode” to “Only Forced”.</li>
+<li><b>Emby:</b> the same file name.</li>
+<li><b>Kodi:</b> the same file name. Settings › Player › Language › “Preferred subtitle language”, and choose “Forced only”.</li>
+<li><b>VLC:</b> add the file by hand, in the Subtitles menu.</li>
+<li><b>A TV with a USB stick:</b> a TV may not know what “forced” means. Name the file just like the movie, and turn the subtitles on.</li>
+</ul></section>
+
+<section id="streaming"><h2>On Netflix and the others</h2>
+<p><b>Turn subtitles off.</b> It sounds wrong, but on Netflix <a class="link" href="https://partnerhelp.netflixstudios.com/hc/en-us/articles/217558918-Understanding-Forced-Narrative-Subtitles">the foreign-parts subtitles only show when the others are off</a>. Then the English stays clean, and the Spanish gets its subtitles by itself.</p>
+<p>We only found that written down at Netflix. Try it on the others, too: off first, and if a foreign scene comes without, see whether the list has more than one “English”. You can’t add a file of your own there.</p>
+<p><b>A whole movie in another language</b> is different. The Apple TV box has a switch for it: Settings › Video and Audio › <a class="link" href="https://support.apple.com/guide/tv/change-subtitle-settings-atvb7d97de8b/tvos">“Show for Different Languages”</a>.</p></section>
+
+<section id="how"><h2>How it finds them</h2>
+<ul>
+<li><b>By the notes.</b> Many files say “[in Spanish]” before a line. Those get ticked, and the note is left out of the new file. It leaves “[Spanish guitar playing]” alone.</li>
+<li><b>By italics.</b> No notes? Then the foreign lines are often in italics. So are letters, phone calls and songs, so you decide.</li>
+<li><b>By you.</b> Neither? Look for the scene by its time, and press “All of these”.</li>
+</ul></section>
+
+<section id="none-in-it"><h2>“[speaking Spanish]”, and nothing else</h2>
+<p>Then the translation isn’t in there, and no page can get it out. Three ways on:</p>
+<ul>
+<li><b>Look for another English file.</b> The ones for people who can’t hear (SDH) leave it out most often.</li>
+<li><b>Translate it from the sound, free,</b> with <a class="link" href="/guides/make-movie-subtitles-mac/">Whisper on your Mac</a>. That means a few commands in Terminal.</li>
+<li><b>Let an app do it.</b> Ours writes English subtitles for a whole library and <a class="link" href="/cleancut/">puts foreign lines into English</a>. It runs on your Mac, and your movies aren’t uploaded.</li>
+</ul>
+<div class="card contact"><div><p class="addr">CleanCut for Mac</p><p>Subtitles for every movie that has none, foreign lines included. Try it on 3 videos, no card needed.</p></div><a class="btn btn-primary btn-lg" href="/cleancut/#get">Try 3 videos free</a></div></section>
+
+<section id="qa"><h2>Questions</h2>
+<p><b>What are forced subtitles?</b><br>Subtitles that only show when somebody speaks another language, or when there’s a sign to read. The name is odd: it means that the player shows them even when subtitles are off.</p><p><b>Why do my subtitles only say “speaking Spanish”?</b><br>That file was made for people who can’t hear, and its maker didn’t translate the line. Look for another English file of the same movie, or have the foreign lines translated from the sound.</p><p><b>Does my file get uploaded?</b><br>No. The page reads it in your browser, and nothing leaves your computer or phone.</p><p><b>What does forced mean in the file name?</b><br>It’s how Plex, Jellyfin, Emby and Kodi know that the file only has the foreign lines. The name is the movie’s name, then .en.forced.srt.</p><p><b>Can it be done for a whole series?</b><br>One episode at a time. Each one has its own subtitle file.</p></section>
+<section id="others"><h2>More</h2><ul class="jump"><li><a href="/guides/plex-subtitles-not-showing/">Plex subtitles: not there, always on, or out of sync</a></li><li><a href="/subtitle-sync/">Subtitles out of sync? Fix the timing</a></li><li><a href="/add-subtitles-to-mp4/">Put subtitles into an MP4, without re-encoding</a></li><li><a href="/clean-subtitles/">Take the swear words out of a subtitle file</a></li><li><a href="/guides/make-movie-subtitles-mac/">How to make subtitles for a movie on a Mac</a></li></ul></section>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="/cleancut/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut <small>by Built Useful</small></a>
+    <ul>
+      <li><a href="/guides/">Guides</a></li>
+      <li><a href="/support.html">Support</a></li>
+      <li><a href="/privacy.html">Privacy</a></li>
+      <li><a href="/terms.html">Terms</a></li>
+      <li><a href="/press.html">Press</a></li>
+      <li><a data-href="email" data-subject="CleanCut" href="mailto:support@builtuseful.com?subject=CleanCut">Email us</a></li>
+    </ul>
+    <p class="right">© 2027 Built Useful</p>
+  </div>
+</footer>
+</body>
+</html>
