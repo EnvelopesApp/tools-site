@@ -66,13 +66,14 @@
 <p><b>Doesn’t every USB drive say that on a Mac?</b> You’ll read that a lot, and for years it was mostly so. On our Mac with macOS 26.5, all three USB drives say <b>Verified</b>. A small SSD in a case we bought separately said <b>Not Supported</b>, and no tool we tried got through to it. So it’s the case that decides, and maybe your version of macOS.</p></section>
 
 <section id="ways"><h2>Three ways to check it anyway</h2>
+<p><b>Not backed up yet? Do that first.</b> The first test reads the whole drive, and for a sick one that’s hard work. Better it spends its strength on your copy.</p>
 <ol class="steps">
 <li><div><b>Read everything on it once</b>That’s the test that counts. A bad spot shows when something tries to read it. This line reads each file from start to end and names the ones that won’t. It changes nothing, and 5 TB take about a night:
 <pre class="code"><code>find "/Volumes/Movies" -type f -exec sh -c 'cat "$1" &gt; /dev/null || echo "Trouble: $1"' _ {} \;</code></pre></div></li>
 <li><div><b>Try a tool that asks differently</b><a class="link" href="https://binaryfruit.com/drivedx">DriveDx</a> shows the whole diary, if it gets one. For some USB cases its maker says <a class="link" href="https://binaryfruit.com/drivedx/usb-drive-support">you need an extra driver</a>. Try the free trial before you pay: if your case stays silent, no app can change that.</div></li>
 <li><div><b>Give the drive another case</b>Only if it’s a drive you can take out yourself. A USB dock for bare drives costs little, and some pass SMART on. Look for “SMART” or “UASP/SAT” in what buyers say, not only on the box.</div></li>
 </ol>
-<p>First Aid in Disk Utility is worth a run too, but it checks how the files are organized. It’s no health check for the drive.</p></section>
+<p>First Aid in Disk Utility is worth a run too, but it checks how the files are organized. It’s no health check for the drive. And it repairs things, so don’t run it on a drive that already gives errors until your files are safe.</p></section>
 
 <section id="signs"><h2>Signs that matter more than the word</h2>
 <ul>

@@ -52,7 +52,7 @@
     <p class="fine">By the maker of CleanCut for Mac. Read in the makers’ lists on January 1, 2027. We’re not connected to Sony, Apple, Samsung, LG, Roku or VideoLAN.</p>
 <section id="list"><h2>Who plays what</h2>
 <div class="tablebox"><table><thead><tr><th>Device</th><th>Opens .mkv?</th><th>What trips it up</th></tr></thead><tbody>
-<tr><td><b>PS5</b>, from USB</td><td><a class="link" href="https://www.playstation.com/en-us/support/hardware/play-video-music-discs-usb-drives/">Yes</a></td><td>Only with an H.264 picture and AAC sound. Dolby, DTS and HEVC aren’t on Sony’s list.</td></tr>
+<tr><td><b>PS5</b>, from USB</td><td><a class="link" href="https://www.playstation.com/en-us/support/hardware/play-video-music-discs-usb-drives/">Yes</a></td><td>Only with an H.264 picture and AAC sound. Dolby, DTS and HEVC aren’t on Sony’s list. In an MKV it stops at Full HD (level 4.2), in an MP4 at 4K (5.2).</td></tr>
 <tr><td><b>PS4</b>, from USB</td><td><a class="link" href="https://www.playstation.com/en-us/support/hardware/play-video-music-discs-usb-drives/">Yes</a></td><td>Also takes Dolby Digital. No DTS, no HEVC.</td></tr>
 <tr><td><b>iPhone, iPad</b></td><td>Not by itself</td><td><a class="link" href="https://support.apple.com/en-us/121029">Apple’s list</a> doesn’t have it. The free VLC app does it.</td></tr>
 <tr><td><b>Samsung TV</b> (2025)</td><td><a class="link" href="https://developer.samsung.com/smarttv/develop/specifications/media-specifications/2025-tv-video-specifications.html">Yes</a></td><td>DTS sound. Samsung says its TVs don’t play it.</td></tr>
@@ -73,7 +73,7 @@
 <p><b>Subtitles:</b> Sony’s page doesn’t mention them at all. If you need some, use Plex, or let <a class="link" href="https://handbrake.fr/docs/en/latest/advanced/subtitles.html">HandBrake</a> burn them into the picture.</p></section>
 
 <section id="fix"><h2>The fix, for the PS5 and nearly everything else</h2>
-<p><b>The picture is H.264, just the sound is wrong.</b> Then only the sound is made new. It takes a few minutes, and the picture stays the same to the last bit. In Terminal, with the free <a class="link" href="/guides/mkv-to-mp4-mac/#line">ffmpeg</a>:</p>
+<p><b>The picture is H.264, just the sound is wrong.</b> Then only the sound is made new. It takes a few minutes, and the picture stays the same to the last bit. Subtitles inside the MKV don’t come along, so <a class="link" href="/add-subtitles-to-mp4/">put them in afterwards</a> if you need them. In Terminal, with the free <a class="link" href="/guides/mkv-to-mp4-mac/#line">ffmpeg</a>:</p>
 <pre class="code"><code>ffmpeg -i "Movie.mkv" -map 0:V:0 -map 0:a -c:v copy -c:a aac -b:a 384k -movflags +faststart "Movie.mp4"</code></pre>
 <p><b>The picture is HEVC.</b> Then it has to be made new, which takes longer. <a class="link" href="https://handbrake.fr/">HandBrake</a> is free and does it with the preset “Fast 1080p30”. What comes out is H.264 with AAC in an MP4, and that’s on every list up there.</p>
 <p><b>Renaming .mkv to .mp4</b> doesn’t help. It’s the same box with another label.</p></section>
@@ -89,11 +89,11 @@
 
 <section id="tv"><h2>On the TV</h2>
 <p><b>Picture, but no sound?</b> That’s DTS, nearly always. Look in the player’s sound menu first. There’s often a second track that works. If not, the line above fixes it.</p>
-<p><b>Nothing at all?</b> An older TV may not know HEVC. Or the stick is formatted for a Mac, and the TV doesn’t see it. Format it as exFAT.</p>
+<p><b>Nothing at all?</b> An older TV may not know HEVC. Or the stick is formatted for a Mac, and the TV doesn’t see it. Copy what’s on it somewhere else, then <a class="link" href="/guides/usb-format-for-tv/">format it the way your TV wants it</a>.</p>
 <p><b>Subtitles:</b> put the .srt next to the movie, with the very same name. Roku <a class="link" href="https://support.roku.com/article/208754908">says it picks it up</a>, also with .eng in between. <a class="link" href="/add-subtitles-to-mp4/">Or put them inside an MP4</a>.</p></section>
 
 <section id="plex"><h2>Or don’t think about it: Plex</h2>
-<p>With Plex, your computer plays and the TV only shows it. If the TV can’t take the file, Plex converts it while you watch. There’s an app for the PS5, the iPhone and nearly every TV. The computer has to be quick enough: <a class="link" href="/guides/plex-keeps-buffering/">here’s what to do when it stutters</a>.</p></section>
+<p>With Plex, your computer sends the movie and the app on the TV plays it. If the TV can’t take the file, Plex converts it while you watch. There’s an app for the PS5, the iPhone and nearly every TV. The computer has to be quick enough: <a class="link" href="/guides/plex-keeps-buffering/">here’s what to do when it stutters</a>.</p></section>
 
 <section id="cleancut"><h2>A whole library?</h2>
 <p>That’s what we made <a class="link" href="/cleancut/">CleanCut for Mac</a> for, among other things. Tick “Plays anywhere”, point it at your movie folder, and it turns each movie into an MP4 with an H.264 picture and AAC sound. New ones get done by themselves, and your originals stay. It makes subtitles, too, and mutes swearing if you want that.</p>

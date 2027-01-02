@@ -51,7 +51,8 @@
     <p class="lead">“Disk Not Ejected Properly”, and you didn’t touch it. Most often it isn’t the drive. It’s the cable, a hub without enough power, or the case around the drive. Here’s how to find out which.</p>
     <p class="fine">From our own trouble with one of these, in December 2026, on a MacBook with macOS 26.5.</p>
 <section id="first"><h2>Before anything else</h2>
-<p>If that drive has the only copy of something, copy it now, while the drive is there. Start with what you can’t get again. Everything below can wait an hour.</p></section>
+<p><b>Does it click, again and again? Unplug it now.</b> Every try can make it worse. If it has the only copy of something that matters, ask a data recovery service first.</p>
+<p>No clicking? If that drive has the only copy of something, copy it now, while the drive is there. Start with what you can’t get again. Everything below can wait an hour.</p></section>
 
 <section id="sleep"><h2>If it happens when the Mac sleeps</h2>
 <p>The message waits for you in the morning, every morning. You’re not the only one: <a class="link" href="https://mjtsai.com/blog/2026/07/08/disk-not-ejected-properly/">a Mac developer wrote in July 2026</a> that one of his SSDs did it almost every night with macOS 26. Nobody could name the cause. What helps:</p>
@@ -61,7 +62,7 @@
 </ul>
 <pre class="code"><code>sudo pmset -a disksleep 0</code></pre>
 <ul>
-<li><b>Lock instead of sleep.</b> Control, Command and Q locks the screen, and the drives stay on. Good for a Mac that’s plugged in anyway.</li>
+<li><b>Lock instead of sleep.</b> Control, Command and Q locks the screen, and the drives stay on. But the Mac may still fall asleep a while later. In System Settings there’s a switch against that, “Prevent automatic sleeping when the display is off”: under Energy, or on a MacBook under Battery › Options. Good for a Mac that’s plugged in anyway.</li>
 <li><b>Or eject first.</b> The small open-source app <a class="link" href="https://github.com/nielsmouthaan/ejectify-macos">Ejectify</a> takes the drives out when the Mac falls asleep and puts them back when it wakes up.</li>
 </ul></section>
 

@@ -79,7 +79,7 @@
 <p><b>What’s annoying:</b> it’s only a yes or a no, and a drive can say yes and still die next week. <a class="link" href="https://binaryfruit.com/drivedx">DriveDx</a> shows the whole report, and which numbers are getting worse. For USB drives its maker says you may need <a class="link" href="https://binaryfruit.com/drivedx/usb-drive-support">an extra driver</a>.</p></section>
 
 <section id="first-aid"><h2>2. Run First Aid, if something acts up</h2>
-<p>In Disk Utility, choose View › Show All Devices, pick your drive’s volume and press First Aid. Then do the same for the drive itself. It checks how the files are organized, and repairs that if it can. It isn’t a health check for the drive itself. <a class="link" href="https://support.apple.com/en-us/102611">Apple says</a> to have a backup before you start, and to look at the cable and the power, too. A bad cable looks a lot like a bad drive.</p></section>
+<p>In Disk Utility, choose View › Show All Devices, and look at the lines under your drive. Start with the lowest one, press First Aid, and work your way up to the drive itself. It checks how the files are organized, and repairs that if it can. It isn’t a health check for the drive itself. <a class="link" href="https://support.apple.com/en-us/102611">Apple says</a> to have a backup before you start, and to look at the cable and the power, too. A bad cable looks a lot like a bad drive.</p></section>
 
 <section id="read"><h2>3. Read every movie once</h2>
 <p>Is the drive acting up already, or is this your only copy? Do number 4 first. A whole night of reading is hard on a drive that’s going.</p>
@@ -96,7 +96,7 @@
 </ol>
 <pre class="code"><code>diff -rq -x .DS_Store "/Volumes/Movies/Films" "/Volumes/Backup/Films"</code></pre>
 <p><b>What’s annoying:</b> the copy is only as fresh as the last time you did it. <a class="link" href="https://bombich.com/">Carbon Copy Cloner</a> does it on a schedule, and can read the copies back to check them. Try it for 30 days.</p>
-<p>Time Machine is great for the Mac itself. For a big movie drive it’s a squeeze: Apple wants <a class="link" href="https://support.apple.com/en-us/104984">a disk that’s only for Time Machine</a>, and in its Options you’d have to check that your movie drive isn’t on the list of things it skips.</p>
+<p>Time Machine is great for the Mac itself. For a big movie drive it’s a squeeze: Apple wants <a class="link" href="https://support.apple.com/en-us/104984">a disk, or at least a volume, that’s only for Time Machine</a>, and in its Options you’d have to check that your movie drive isn’t on the list of things it skips.</p>
 <p>And two drives that mirror each other aren’t a backup. Delete a movie by mistake, and it’s gone from both.</p>
 <p>No second drive yet? Then at least <a class="link" href="/plex-library-list/">save a list of what’s on this one</a>, and keep it somewhere else. It takes a minute.</p></section>
 
@@ -112,10 +112,10 @@
 
 <section id="failing"><h2>If a drive is on its way out</h2>
 <ol>
-<li>Stop putting new things on it.</li>
+<li>If it clicks over and over, unplug it. When it holds the only copy of something that matters, ask a recovery service before you try anything else.</li>
+<li>Otherwise: stop putting new things on it.</li>
 <li>Copy what you can’t get again first. Home videos and photos before movies.</li>
 <li>If it keeps vanishing, <a class="link" href="/guides/external-hard-drive-keeps-disconnecting-mac/">go through cable, port, hub and case</a>, one at a time.</li>
-<li>If it clicks over and over, unplug it. When it holds the only copy of something that matters, ask a recovery service before you try anything else.</li>
 <li>Give the new drive the exact name of the old one, with the same folders on it. On a Mac, that’s how Plex finds everything where it was.</li>
 </ol>
 <p>Two copies in one room are fine for movies. Photos and home videos deserve a third one somewhere else.</p></section>

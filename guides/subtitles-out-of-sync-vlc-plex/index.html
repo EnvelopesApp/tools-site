@@ -70,7 +70,7 @@
 <p>While the movie plays, open the playback settings and look for the subtitle offset. <a class="link" href="https://support.plex.tv/articles/subtitle-offsets/">Plex has a page about it</a>. Not there? Then it’s one of these:</p>
 <ul>
 <li><b>The subtitles are inside the video.</b> It’s only for a separate file, like an .srt next to the movie.</li>
-<li><b>Plex is converting the video.</b> Then it’s missing, <a class="link" href="https://forums.plex.tv/t/adjust-srt-subtitle-offset-in-the-ui/856751">says a user in Plex’s forum</a>. Set the quality to “Original” and look again.</li>
+<li><b>Plex is converting the video.</b> Then it’s missing, <a class="link" href="https://forums.plex.tv/t/adjust-srt-subtitle-offset-in-the-ui/856751">says a user in Plex’s forum</a>. Set the quality to “Original” and look again. Still converting? Then only a fixed file helps.</li>
 <li><b>Your app doesn’t have it.</b> Not every TV app does.</li>
 </ul>
 <p>And it may not last: <a class="link" href="https://forums.plex.tv/t/subtitle-offset-does-not-persist/700835">somebody reported</a> that it’s gone when you stop and start again. So for a movie you’ll watch twice, fix the file.</p></section>
@@ -79,9 +79,9 @@
 <ol class="steps">
 <li><div><b>Open our free page</b><a class="link" href="/subtitle-sync/">Subtitles out of sync?</a> Drop in the movie and its subtitle file.</div></li>
 <li><div><b>Let it listen</b>It finds out where people talk, and moves the subtitles there. Nothing is uploaded.</div></li>
-<li><div><b>Save, and put the new file where the old one was</b>With the same name. Plex and VLC both take it from there.</div></li>
+<li><div><b>Save, and put the new file where the old one was</b>With the same name. In VLC, open the movie again. In Plex, three dots › “Refresh Metadata” if it still shows the old ones.</div></li>
 </ol>
-<p>This also fixes the case where no key helps: when it’s fine at first and gets worse every minute. Then the subtitles were made for another speed or another cut of the movie.</p></section>
+<p>This also fixes the case where no key helps: when it’s fine at first and gets worse every minute. Then the subtitles were made for another speed. If it was another cut of the movie, the page moves what’s there, but a line for an added scene isn’t in the file.</p></section>
 
 <section id="none"><h2>None that fit anywhere?</h2>
 <p>Then have them made from the sound of your own movie. Those fit from the start. <a class="link" href="/guides/make-movie-subtitles-mac/">Here are the free ways on a Mac</a>. <a class="link" href="/cleancut/">CleanCut for Mac</a> does it for a whole folder of movies, and mutes the swearing too, if you want that.</p></section>

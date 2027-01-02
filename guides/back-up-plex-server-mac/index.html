@@ -67,6 +67,7 @@
 <pre class="code"><code>B="/Volumes/Backup/Plex $(date +%F)"; mkdir "$B" &amp;&amp; ditto ~/"Library/Application Support/Plex Media Server" "$B/Plex Media Server" &amp;&amp; cp ~/Library/Preferences/com.plexapp.plexmediaserver.plist "$B/" &amp;&amp; echo Done</code></pre>It makes a folder with today’s date, and says Done when both are in it.</div></li>
 <li><div><b>Open Plex Media Server again</b></div></li>
 </ol>
+<p><b>Moving to a new Mac?</b> Then do one thing before you copy: in Plex, under Settings › your server › Library, untick “Empty trash automatically after every scan”. The switch moves along with the copy. So Plex throws nothing out on the new Mac while it’s still looking for your movies.</p>
 <p><b>Keep that copy to yourself.</b> The settings file holds the key to your Plex account. Don’t post it in a forum, and don’t put it in a shared folder.</p></section>
 
 <section id="self"><h2>Two things that do it for you</h2>
@@ -82,7 +83,7 @@
 <li><div><b>Put the folder back</b>Drag your copy of Plex Media Server into Library › Application Support, and replace the one that’s there.</div></li>
 <li><div><b>Put the settings back</b>In Terminal, with the path to your copy. This way macOS takes notice of it, and doesn’t write its old version over it:
 <pre class="code"><code>defaults import com.plexapp.plexmediaserver "/Volumes/Backup/Plex 2027-01-01/com.plexapp.plexmediaserver.plist"</code></pre></div></li>
-<li><div><b>Plug in the movie drive, then open Plex</b>If the drive has the same name as before, Plex finds everything. If not, <a class="link" href="/guides/move-plex-library-to-new-drive/">tell it the new place</a>, and keep Empty trash automatically switched off until it does.</div></li>
+<li><div><b>Plug in the movie drive, then open Plex</b>If the drive has the same name as before, Plex finds everything. If not, <a class="link" href="/guides/move-plex-library-to-new-drive/">tell it the new place</a>, and leave “Empty trash automatically” off until your movies play again. Then switch it back on.</div></li>
 </ol>
 <p>Retire the old one. Both Macs now claim to be the same server, and they shouldn’t run at the same time. Plex has <a class="link" href="https://support.plex.tv/articles/201370363-move-an-install-to-another-system/">its own page about moving</a>, with the steps for Windows and Linux.</p></section>
 
@@ -91,7 +92,7 @@
 <pre class="code"><code>~/Library/Application Support/Plex Media Server/Plug-in Support/Databases</code></pre>
 <ol class="steps">
 <li><div><b>Put the broken ones aside</b>Move com.plexapp.plugins.library.db to your desktop, and the two with the same name and -shm and -wal at the end. Do the same with the three that have “blobs” in the name.</div></li>
-<li><div><b>Take one with a date</b>Make a copy of com.plexapp.plugins.library.db and the date, and take the date off the copy’s name. The same for the blobs one, from the same day.</div></li>
+<li><div><b>Take one with a date</b>They’re in this folder, too, or in the one you chose as Backup directory. Copy com.plexapp.plugins.library.db with its date into this folder, and take the date off the copy’s name. The same for the blobs one, from the same day.</div></li>
 <li><div><b>Open Plex</b>Whatever you watched or added after that day is new to it. <a class="link" href="https://support.plex.tv/articles/202485658-restore-a-database-backed-up-via-scheduled-tasks/">Plex’s page about this</a> has the details.</div></li>
 </ol></section>
 
