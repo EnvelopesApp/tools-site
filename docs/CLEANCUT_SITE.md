@@ -7,9 +7,9 @@ How builtuseful.com is put together since it became CleanCut's own site
 
 | Page | What it is |
 | --- | --- |
-| `index.html` | Since 2027-01-01 the front page of Built Useful, with CleanCut, Notes and Envelopes. Its first script sends the old links to a part of CleanCut's page (`/#get`, `/#qa`, `/?sent`) on to `/cleancut/` |
-| `cleancut/index.html` | CleanCut's home page, word for word what `index.html` was: each feature with a small demo, Try a mix, Q&A, Get CleanCut. New links to CleanCut go to `/cleancut/`, and to buying it `/cleancut/#get` |
-| `notes/` | Notes by Built Useful: its page, and one folder for each guide. `built.css` has what these pages and the front page add to `cleancut.css`. The films and pictures (`assets/notes/`) come from `marketing/video/` in the Note and Calendar Build folder: the real app, with made-up people |
+| `index.html` | Since 2027-01-01 the front page of Built Useful, with CleanCut, Notes and Envelopes. Both apps stand side by side in the first screen, also on a phone, then each has a band with eight things it does; four free tools show, the others open with a tap (a new tool goes into the list inside `<details class="more">`). Its first script sends the old links to a part of CleanCut's page (`/#get`, `/#qa`, `/?sent`) on to `/cleancut/` |
+| `cleancut/index.html` | CleanCut's home page: each feature with a small demo, Try a mix, Q&A, Get CleanCut. **Since the evening of 2027-01-01 the owner wants the library first** (folders, plays anywhere, subtitles, drive checks, backup) and muting as one medium part, here and wherever CleanCut is described. The box `#names` ("Coming next") holds Name & organize in words only. On the day 2.2.0 is out: real pictures instead of the box, second tile, first line of the page, its line on the front page New links to CleanCut go to `/cleancut/`, and to buying it `/cleancut/#get` |
+| `notes/` | Notes by Built Useful: its page, and one folder for each guide. `built.css` has what these pages and the front page add to `cleancut.css`. The films and pictures (`assets/notes/`, `assets/home/`, `assets/share-built.jpg`) come from `marketing/video/` in the Note and Calendar Build folder: the real app, with made-up people |
 | `support.html` | Install, key, moving a license, refunds, a word that slipped through, folders and drives, update, uninstall, older versions |
 | `privacy.html` | What the app sends, what stays on the Mac, what the site counts |
 | `terms.html` | License, refunds, no warranty, the FFmpeg notice (`#ffmpeg`), who runs it |
