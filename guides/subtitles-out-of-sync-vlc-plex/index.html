@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VLC Subtitle Delay on a Mac: H and J. And Plex Subtitles Out of Sync</title>
+  <meta name="description" content="In VLC on a Mac, J makes the subtitles later and H makes them sooner, by 50 ms. On Windows it’s H and G. Where Plex hides the same thing, and how to fix the file for good.">
+  <link rel="canonical" href="https://builtuseful.com/guides/subtitles-out-of-sync-vlc-plex/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CleanCut for Mac">
+  <meta property="og:title" content="VLC Subtitle Delay on a Mac: H and J. And Plex Subtitles Out of Sync">
+  <meta property="og:description" content="In VLC on a Mac, J makes the subtitles later and H makes them sooner, by 50 ms. On Windows it’s H and G. Where Plex hides the same thing, and how to fix the file for good.">
+  <meta property="og:url" content="https://builtuseful.com/guides/subtitles-out-of-sync-vlc-plex/">
+  <meta property="og:image" content="https://builtuseful.com/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CleanCut for Mac. Your whole library, cleaned up and looked after.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B0C0F" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F6F6F3" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("look");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/cleancut.css">
+  <script src="/site-config.js" defer></script>
+  <script src="/cleancut.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "VLC Subtitle Delay on a Mac: H and J. And Plex Subtitles Out of Sync", "description": "In VLC on a Mac, J makes the subtitles later and H makes them sooner, by 50 ms. On Windows it’s H and G. Where Plex hides the same thing, and how to fix the file for good.", "url": "https://builtuseful.com/guides/subtitles-out-of-sync-vlc-plex/", "image": "https://builtuseful.com/assets/share.png", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "author": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}, "publisher": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CleanCut for Mac", "item": "https://builtuseful.com/cleancut/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://builtuseful.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "VLC Subtitle Delay on a Mac: H and J. And Plex Subtitles Out of Sync"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What’s the shortcut for subtitle delay in VLC on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "J for later, H for sooner. 50 milliseconds a press."}}, {"@type": "Question", "name": "Does VLC remember the delay?", "acceptedAnswer": {"@type": "Answer", "text": "Don’t count on it. Next time the movie starts with the file’s own times again. Fix the file if you want to keep it."}}, {"@type": "Question", "name": "The keys don’t do anything. Why?", "acceptedAnswer": {"@type": "Answer", "text": "No subtitles are on. VLC needs them showing: Subtitles › Subtitles Track. Or somebody changed the keys in VLC’s settings, under Hotkeys."}}, {"@type": "Question", "name": "Why do they get worse during the movie?", "acceptedAnswer": {"@type": "Answer", "text": "The movie runs at 24 pictures a second and the subtitles were made for 25, or the other way round. Over two hours that’s about five minutes."}}, {"@type": "Question", "name": "Netflix or Prime Video are out of sync. Can I fix that?", "acceptedAnswer": {"@type": "Answer", "text": "Not with this. Close the app and start the movie again."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/cleancut/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/cleancut/#features">Features</a>
+      <a href="/cleancut/#qa">Q&amp;A</a>
+      <a href="/support.html">Support</a>
+      <button class="look" type="button" data-icons="/assets/icons.svg" hidden><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg><span>Light look</span></button>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="/cleancut/#get">Get CleanCut</a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<div class="page guide">
+  <div class="wrap">
+    <p class="eyebrow"><a href="/guides/">Guides</a></p>
+    <h1>Subtitles out of sync in VLC or Plex? Two keys, or for good</h1>
+    <p class="lead">For tonight, two keys do it. If the subtitles drift further off during the movie, no key will help, and the file has to be fixed. Both are quick.</p>
+    <p class="fine">The keys come from VLC’s own source code for version 3, looked up on January 1, 2027. We’re not connected to VideoLAN or Plex.</p>
+<section id="vlc"><h2>VLC: the keys</h2>
+<div class="tablebox"><table><thead><tr><th>Subtitles should come</th><th>Mac</th><th>Windows, Linux</th></tr></thead><tbody>
+<tr><td><b>Later</b></td><td><b>J</b></td><td><b>H</b></td></tr>
+<tr><td><b>Sooner</b></td><td><b>H</b></td><td><b>G</b></td></tr>
+</tbody></table></div>
+<p>Each press moves them by 50 milliseconds. So one second takes 20 presses. The number shows up on the picture. <a class="link" href="https://github.com/videolan/vlc/blob/3.0.x/src/libvlc-module.c">It’s in VLC’s code</a>: J means “later” on a Mac, and on Windows the same key moves the sound. That’s why so many tips online don’t fit.</p></section>
+
+<section id="ear"><h2>Off by many seconds? Let VLC count</h2>
+<p>Hardly anybody knows this one. You need one line that’s easy to hear.</p>
+<ol class="steps">
+<li><div><b>Press Shift+H when you hear the line</b>VLC remembers the moment.</div></li>
+<li><div><b>Press Shift+J when you see it</b>The same line, as a subtitle. It can come before or after. Don’t pause in between: VLC counts the real seconds.</div></li>
+<li><div><b>Press Shift+K</b>VLC moves the subtitles by the difference. The picture may stop for that long, once. To set it back to zero, it’s Cmd+Shift+K on a Mac and Ctrl+Shift+K on Windows.</div></li>
+</ol>
+<p>Or type the number: on a Mac under Window › Track Synchronization.</p></section>
+
+<section id="plex"><h2>Plex</h2>
+<p>While the movie plays, open the playback settings and look for the subtitle offset. <a class="link" href="https://support.plex.tv/articles/subtitle-offsets/">Plex has a page about it</a>. Not there? Then it’s one of these:</p>
+<ul>
+<li><b>The subtitles are inside the video.</b> It’s only for a separate file, like an .srt next to the movie.</li>
+<li><b>Plex is converting the video.</b> Then it’s missing, <a class="link" href="https://forums.plex.tv/t/adjust-srt-subtitle-offset-in-the-ui/856751">says a user in Plex’s forum</a>. Set the quality to “Original” and look again.</li>
+<li><b>Your app doesn’t have it.</b> Not every TV app does.</li>
+</ul>
+<p>And it may not last: <a class="link" href="https://forums.plex.tv/t/subtitle-offset-does-not-persist/700835">somebody reported</a> that it’s gone when you stop and start again. So for a movie you’ll watch twice, fix the file.</p></section>
+
+<section id="good"><h2>Fix it for good</h2>
+<ol class="steps">
+<li><div><b>Open our free page</b><a class="link" href="/subtitle-sync/">Subtitles out of sync?</a> Drop in the movie and its subtitle file.</div></li>
+<li><div><b>Let it listen</b>It finds out where people talk, and moves the subtitles there. Nothing is uploaded.</div></li>
+<li><div><b>Save, and put the new file where the old one was</b>With the same name. Plex and VLC both take it from there.</div></li>
+</ol>
+<p>This also fixes the case where no key helps: when it’s fine at first and gets worse every minute. Then the subtitles were made for another speed or another cut of the movie.</p></section>
+
+<section id="none"><h2>None that fit anywhere?</h2>
+<p>Then have them made from the sound of your own movie. Those fit from the start. <a class="link" href="/guides/make-movie-subtitles-mac/">Here are the free ways on a Mac</a>. <a class="link" href="/cleancut/">CleanCut for Mac</a> does it for a whole folder of movies, and mutes the swearing too, if you want that.</p></section>
+
+<section id="qa"><h2>Questions</h2>
+<p><b>What’s the shortcut for subtitle delay in VLC on a Mac?</b><br>J for later, H for sooner. 50 milliseconds a press.</p>
+<p><b>Does VLC remember the delay?</b><br>Don’t count on it. Next time the movie starts with the file’s own times again. Fix the file if you want to keep it.</p>
+<p><b>The keys don’t do anything. Why?</b><br>No subtitles are on. VLC needs them showing: Subtitles › Subtitles Track. Or somebody changed the keys in VLC’s settings, under Hotkeys.</p>
+<p><b>Why do they get worse during the movie?</b><br>The movie runs at 24 pictures a second and the subtitles were made for 25, or the other way round. Over two hours that’s about five minutes.</p>
+<p><b>Netflix or Prime Video are out of sync. Can I fix that?</b><br>Not with this. Close the app and start the movie again.</p></section>
+<section><div class="card contact"><div><p class="addr">Subtitles that fit from the start</p><p>CleanCut for Mac makes them from the movie’s own sound, for your whole library. Try it on 3 videos, free. No card needed.</p></div><a class="btn btn-primary btn-lg" href="/cleancut/#get">Try 3 videos free</a></div></section>
+<section id="more"><h2>More guides</h2><ul class="jump"><li><a href="/guides/make-movie-subtitles-mac/">How to make subtitles for a movie on a Mac</a></li><li><a href="/guides/plex-subtitles-not-showing/">Plex subtitles: not there, always on, or out of sync</a></li><li><a href="/guides/vlc-ai-subtitles/">Can VLC make subtitles by itself yet?</a></li></ul></section>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="/cleancut/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut <small>by Built Useful</small></a>
+    <ul>
+      <li><a href="/guides/">Guides</a></li>
+      <li><a href="/support.html">Support</a></li>
+      <li><a href="/privacy.html">Privacy</a></li>
+      <li><a href="/terms.html">Terms</a></li>
+      <li><a href="/press.html">Press</a></li>
+      <li><a data-href="email" data-subject="CleanCut" href="mailto:support@builtuseful.com?subject=CleanCut">Email us</a></li>
+    </ul>
+    <p class="right">© 2027 Built Useful</p>
+  </div>
+</footer>
+</body>
+</html>
