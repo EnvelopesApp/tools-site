@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Plex Not Showing a Movie or Show? The Names Its Scanner Skips</title>
+  <meta name="description" content="Plex skips folders called Other, Shorts or Bonus, files that end in -short, episodes without s01e01, and more. We tried it with Plex’s own scanner. Here’s the whole list.">
+  <link rel="canonical" href="https://builtuseful.com/guides/plex-not-showing-movies/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CleanCut for Mac">
+  <meta property="og:title" content="Plex Not Showing a Movie or Show? The Names Its Scanner Skips">
+  <meta property="og:description" content="Plex skips folders called Other, Shorts or Bonus, files that end in -short, episodes without s01e01, and more. We tried it with Plex’s own scanner. Here’s the whole list.">
+  <meta property="og:url" content="https://builtuseful.com/guides/plex-not-showing-movies/">
+  <meta property="og:image" content="https://builtuseful.com/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CleanCut for Mac. Your whole library, cleaned up and looked after.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B0C0F" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F6F6F3" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("look");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/cleancut.css">
+  <script src="/site-config.js" defer></script>
+  <script src="/cleancut.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Plex Not Showing a Movie or Show? The Names Its Scanner Skips", "description": "Plex skips folders called Other, Shorts or Bonus, files that end in -short, episodes without s01e01, and more. We tried it with Plex’s own scanner. Here’s the whole list.", "url": "https://builtuseful.com/guides/plex-not-showing-movies/", "image": "https://builtuseful.com/assets/share.png", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "author": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}, "publisher": {"@type": "Organization", "name": "Built Useful", "url": "https://builtuseful.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CleanCut for Mac", "item": "https://builtuseful.com/cleancut/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://builtuseful.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Plex Not Showing a Movie or Show? The Names Its Scanner Skips"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there a list of the files Plex skipped?", "acceptedAnswer": {"@type": "Answer", "text": "Not in the app. The log “Plex Media Scanner” names each folder it went into. If a folder isn’t in there, Plex never opened it."}}, {"@type": "Question", "name": "Does every movie need its own folder?", "acceptedAnswer": {"@type": "Answer", "text": "No. Loose files are read as well. A folder each makes subtitles and extras easier."}}, {"@type": "Question", "name": "Why does Plex show the movie with the wrong poster?", "acceptedAnswer": {"@type": "Answer", "text": "The title was read wrong, mostly because the year is missing. Use Fix Match, or put the year in the file name."}}, {"@type": "Question", "name": "Do I lose what I’ve watched if I rename a folder?", "acceptedAnswer": {"@type": "Answer", "text": "Usually not. Plex recognizes the file again, as long as you scan before you empty its trash."}}, {"@type": "Question", "name": "Why is a movie there for me, but not for my kids?", "acceptedAnswer": {"@type": "Answer", "text": "That’s their account’s rating limit. Here’s how that works."}}]}, {"@type": "VideoObject", "name": "Two swear words muted by CleanCut for Mac", "description": "Fourteen seconds of Sprite Fright (Blender Studio, CC BY 4.0), with two swear words muted.", "thumbnailUrl": "https://builtuseful.com/assets/demo/poster.jpg", "uploadDate": "2026-12-25T00:00:00-05:00", "contentUrl": "https://builtuseful.com/assets/demo/muted-both.mp4", "duration": "PT14S"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/cleancut/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/cleancut/#features">Features</a>
+      <a href="/cleancut/#qa">Q&amp;A</a>
+      <a href="/support.html">Support</a>
+      <button class="look" type="button" data-icons="/assets/icons.svg" hidden><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg><span>Light look</span></button>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="/cleancut/#get">Get CleanCut</a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<div class="page guide">
+  <div class="wrap">
+    <p class="eyebrow"><a href="/guides/">Guides</a></p>
+    <h1>Plex doesn’t show a movie? It may be the folder’s name</h1>
+    <p class="lead">Plex never tells you which files it left out. So we gave its scanner a made-up library of 170 small files and wrote down what it passed over.</p>
+    <p class="fine">Tried on January 1, 2027, with the scanner inside Plex Media Server 1.43.6 for Mac, and the usual “Plex Movie” and “Plex TV Series” scanners. Other versions may differ.</p>
+<section id="first"><h2>First: is it missing, or hiding?</h2>
+<ol class="steps">
+<li><div><b>Have Plex look again</b>Point at the library on the left, press the three dots, and choose “Scan Library Files”. Did it turn up? Then your library only <a class="link" href="#scan">doesn’t scan by itself</a>.</div></li>
+<li><div><b>Search for a word of the title</b>Nothing? Then open the library and sort it by the date it was added. A movie that Plex took for another one sits at the top, with the wrong poster. Use the three dots and “Fix Match”.</div></li>
+<li><div><b>Look at the duplicates</b>In the library’s filter there’s “Duplicates”. Plex sometimes takes two movies for two versions of one. Somebody with 200 movies and only 190 in Plex <a class="link" href="https://forums.plex.tv/t/plex-server-will-not-find-all-files-in-a-folder/916644">found the missing ones right there</a>. The three dots and “Split Apart” separate them, and a year in the file name keeps them apart.</div></li>
+</ol>
+<p>Still nothing? Then Plex really did pass it over. Here’s why it does that.</p></section>
+
+<section id="folders"><h2>Folders it never opens</h2>
+<p>This is the one you’d never guess. Say you sort your movies like this:</p>
+<pre class="code"><code>Movies/Kids/Shorts/The Long Field (2009)/The Long Field (2009).mp4</code></pre>
+<p>The movie’s name is perfect, and Plex will never find it, because of the word <b>Shorts</b>. These folders are meant for trailers and bonus clips, so the scanner walks past them, and past everything inside:</p>
+<ul>
+<li><b>Short, Shorts</b></li>
+<li><b>Other, Others</b></li>
+<li><b>Extra, Extras, Bonus, Bonus Disc</b></li>
+<li><b>Scene, Scenes, Deleted Scenes, Behind The Scenes</b></li>
+<li><b>Trailer, Trailers, Interview, Interviews, Featurette, Featurettes</b></li>
+<li><b>Sample, Samples</b></li>
+<li>Names with <b>_UNPACK_</b> or <b>_FAILED_</b> in them, and names that start with a dot</li>
+</ul>
+<p>Two things make it confusing. <b>Right at the top of the library it’s fine:</b> <span class="path">Movies/Shorts</span> was read, <span class="path">Movies/Kids/Shorts</span> wasn’t. And <b>it has to be the whole name:</b> “Film Shorts”, “Other Movies”, “Old Extras” and “Bonus Features” were all read.</p>
+<p>So the cure is one more word in the folder’s name. Plex has pages on <a class="link" href="https://support.plex.tv/articles/local-files-for-trailers-and-extras/">what these folders are for</a> and on <a class="link" href="https://support.plex.tv/articles/201381883-special-keyword-file-folder-exclusion/">some of the words it skips</a>.</p></section>
+
+<section id="files"><h2>Files it leaves out</h2>
+<div class="tablebox"><table>
+<thead><tr><th>In a movie library</th><th>Plex</th></tr></thead>
+<tbody>
+<tr><td>Ends in <b>-short, -other, -scene, -deleted</b> or <b>-trailer</b>, like <span class="path">The Long-Short.mp4</span></td><td>skips it</td></tr>
+<tr><td><b>sample</b> with a dot or a dash beside it, like <span class="path">Free.Sample.2012.mp4</span></td><td>skips it under 300 MB</td></tr>
+<tr><td><b>.iso, .img, .rar, .vob</b>, or a download that isn’t finished (<b>.part</b>)</td><td>skips it</td></tr>
+<tr><td>A file with nothing in it, 0 bytes</td><td>skips it</td></tr>
+<tr><td>A file that Plex isn’t allowed to open</td><td>skips it, and doesn’t say so</td></tr>
+<tr><td><b>s01e02</b> in the name, in a movie library</td><td>skips it, as a TV episode</td></tr>
+<tr><td>.mp4, .mkv, .m4v, .avi, .mov, .webm, .mpg, .m2ts, .ts, .wmv, .flv</td><td>reads it</td></tr>
+</tbody></table></div>
+<p>An .iso, .vob or .rar has to be unpacked or turned into an MP4 or MKV first.</p></section>
+
+<section id="episodes"><h2>Episodes it leaves out</h2>
+<p>For a show, the file name needs a number Plex can read. The name of the episode isn’t enough, and neither is a nicely sorted season folder:</p>
+<div class="tablebox"><table>
+<thead><tr><th>In the folder Season 01</th><th>Plex</th></tr></thead>
+<tbody>
+<tr><td><span class="path">Show - s01e01.mp4</span></td><td>reads it</td></tr>
+<tr><td><span class="path">Show 1x01.mp4</span></td><td>reads it</td></tr>
+<tr><td><span class="path">01 - The Name.mp4</span></td><td>reads it</td></tr>
+<tr><td><span class="path">Show - Ep 01.mp4</span></td><td>reads it</td></tr>
+<tr><td><span class="path">Episode 1.mp4</span></td><td><b>skips it</b></td></tr>
+<tr><td><span class="path">Show Season 1 Episode 1.mp4</span></td><td><b>skips it</b></td></tr>
+<tr><td><span class="path">Show Part 1.mp4</span></td><td><b>skips it</b></td></tr>
+<tr><td><span class="path">The Name.mp4</span></td><td><b>skips it</b></td></tr>
+</tbody></table></div>
+<p>The two with “Episode 1” look fine to everybody but Plex. After the word it wants two digits, so “Episode 01” is read. If you’re renaming anyway, use s01e01. That’s the one Plex asks for.</p></section>
+
+<section id="check"><h2>Check all your names at once</h2>
+<p>You don’t have to go through the lists above by hand. Drop your movie folder on <a class="link" href="/plex-name-check/">our free name check</a>. It knows all of this, shows you which files Plex will skip or get wrong, and writes you the name that works. It reads the names only, in your browser, and nothing is uploaded.</p>
+<p>And <a class="link" href="/plex-library-list/">this page makes a list</a> of everything in the folder, with the missing episodes. Hold it next to what Plex shows.</p></section>
+
+<section id="allowed"><h2>A whole drive is missing, on a Mac</h2>
+<p>If Plex sees the drive but no folders in it, macOS is in the way, often after an update or on a new Mac. Open System Settings › Privacy &amp; Security › <b>Files &amp; Folders</b>, find Plex Media Server, and turn on <b>Removable Volumes</b>. If it isn’t in that list, <a class="link" href="https://forums.plex.tv/t/external-drive-unreadable-mac-ventura/837060">others got it back with Full Disk Access</a>, on the same page of the settings. Then quit Plex Media Server and open it again.</p>
+<p>And look at the drive’s name. Plex remembers it. If the drive is now called “Movies 1”, <a class="link" href="/guides/move-plex-library-to-new-drive/">here’s how to put that right</a> without losing what you’ve watched.</p></section>
+
+<section id="scan"><h2>New movies only show up after a scan</h2>
+<p>In Plex, open Settings, and under your server <b>Library</b>. There are three switches for it:</p>
+<ul>
+<li><b>Scan my library automatically</b>: Plex waits for the computer to report a change. This is the one you want for a drive that’s plugged in.</li>
+<li><b>Run a partial scan when changes are detected</b>: it then only looks into the folder that changed. Faster with a big library.</li>
+<li><b>Scan my library periodically</b>: Plex looks by the clock, from every 15 minutes to once a day. Use this for a network drive. Many of them <a class="link" href="https://forums.plex.tv/t/auto-update-library-doesnt-work-with-network-drives/204700">never report a change</a>, so the automatic scan waits forever.</li>
+</ul></section>
+
+<section id="ignore"><h2>You want Plex to skip something?</h2>
+<p>That works too. Put a text file called <b>.plexignore</b> at the top of the library, with one line for each thing. A line without a slash is for files, and one with a slash is for folders:</p>
+<pre class="code"><code>*.avi
+Home Movies/*</code></pre>
+<p>If you never made one and a folder is missing, look for it: on a Mac, ⌘ ⇧ and the dot show hidden files in the Finder. Plex’s page with the words it skips, linked further up, explains this file as well.</p></section>
+
+<section id="cleancut"><h2>And once it’s all there</h2>
+<p>We make <a class="link" href="/cleancut/">CleanCut for Mac</a>. It goes through the folders your Plex library reads and mutes the swearing in the movies you own, writes the subtitles that are missing, and keeps a second copy of the drive. The library stays as it is, folders and all.</p>
+<div class="card clip"><div class="two"><div><p class="label">Before</p><video controls playsinline preload="none" width="960" height="540" poster="/assets/demo/poster.jpg" src="/assets/demo/original.mp4" aria-label="Fourteen seconds of the animated movie Sprite Fright, with two swear words"></video></div><div><p class="label">After</p><video controls playsinline preload="none" width="960" height="540" poster="/assets/demo/poster.jpg" src="/assets/demo/muted-both.mp4" aria-label="The same fourteen seconds, with the two words muted"></video></div></div><p class="note"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info"/></svg><span>Really cleaned by CleanCut for Mac, with “hell” added to its word list. The first one has the two swear words in it. <span class="credit">Clip: <a class="link" href="https://studio.blender.org/projects/sprite-fright/">Sprite Fright</a> by Blender Studio, <a class="link" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, shortened, two words muted in the second one.</span></span></p></div></section>
+
+<section id="qa"><h2>Questions</h2>
+<p><b>Is there a list of the files Plex skipped?</b><br>Not in the app. The log “Plex Media Scanner” names each folder it went into. If a folder isn’t in there, Plex never opened it.</p>
+<p><b>Does every movie need its own folder?</b><br>No. Loose files are read as well. A folder each makes subtitles and extras easier.</p>
+<p><b>Why does Plex show the movie with the wrong poster?</b><br>The title was read wrong, mostly because the year is missing. Use Fix Match, or put the year in the file name.</p>
+<p><b>Do I lose what I’ve watched if I rename a folder?</b><br>Usually not. Plex recognizes the file again, as long as you scan before you empty its trash.</p>
+<p><b>Why is a movie there for me, but not for my kids?</b><br>That’s their account’s rating limit. <a class="link" href="/guides/plex-for-kids/">Here’s how that works</a>.</p></section>
+<section><div class="card contact"><div><p class="addr">Your library, without the swearing</p><p>CleanCut mutes the words in movies you own. Free for 3 videos, no card needed.</p></div><a class="btn btn-primary btn-lg" href="/cleancut/#get">Try 3 videos free</a></div></section>
+<section id="more"><h2>More guides</h2><ul class="jump"><li><a href="/guides/move-plex-library-to-new-drive/">Move your Plex movies to a bigger drive</a></li><li><a href="/guides/plex-subtitles-not-showing/">Plex subtitles: not there, always on, or out of sync</a></li><li><a href="/guides/back-up-plex-server-mac/">Back up your Plex server on a Mac</a></li><li><a href="/guides/plex-for-kids/">Plex parental controls: set up a kids profile, and know what gets through</a></li></ul></section>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="/cleancut/"><span class="mark"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg></span>CleanCut <small>by Built Useful</small></a>
+    <ul>
+      <li><a href="/guides/">Guides</a></li>
+      <li><a href="/support.html">Support</a></li>
+      <li><a href="/privacy.html">Privacy</a></li>
+      <li><a href="/terms.html">Terms</a></li>
+      <li><a href="/press.html">Press</a></li>
+      <li><a data-href="email" data-subject="CleanCut" href="mailto:support@builtuseful.com?subject=CleanCut">Email us</a></li>
+    </ul>
+    <p class="right">© 2027 Built Useful</p>
+  </div>
+</footer>
+</body>
+</html>

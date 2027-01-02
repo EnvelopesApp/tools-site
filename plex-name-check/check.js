@@ -10,6 +10,9 @@
   const numbers = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
   const specials = /^specials?$/i, setFolder = /^(?:disc|disk|dvd|cd|vol(?:ume)?)[ ._-]?\d{1,2}$/i;
   const extraFolder = /^(?:behind the scenes|deleted scenes|featurettes|interviews|scenes|shorts|trailers|other|extras)$/i;
+  // Folders Plex passes over, unless they're right at the top of the library. (Tried with its own scanner, January 2027.)
+  const passedOver = /^(?:extras?|!?samples?|bonus|bonus disc.*|interview.?|scene.?|trailer.?|deleted.?(?:scene.?)?|behind.?the.?scenes|featurette.?|short.?|other.?|bdmv|\..+|.*_(?:unpack|failed)_.*|@eadir|#recycle)$/i;
+  const top = /^(?:movies?|films?|tv|tv ?shows?|shows?|series|anime|documentar(?:y|ies)|media|plex|videos?|library)$/i;
   const extraEnd = /-(?:behindthescenes|deleted|featurette|interview|scene|short|trailer|other)$/i;
   const extraWords = /(?<![\p{L}\d])(?:making[ ._-]?of|behind[ ._-]?the[ ._-]?scenes|deleted[ ._-]?scenes?|featurettes?|interviews?|bloopers|gag[ ._-]?reel|bonus|trailers?|teaser)(?![\p{L}])/iu;
   const roots = /^(?:movies?|films?|tv|tv ?shows?|shows?|series|anime|cartoons?|documentar(?:y|ies)|media|plex|video|videos|downloads?|desktop|library|kids|action|comedy|drama|horror|collection|new folder|untitled folder|to watch|watched|unsorted|usb|backup)$/i;
@@ -133,7 +136,9 @@
     const out = { path, file, name, end, why, level: 0, kind: "movie", need: null, target: null };
     const say = (level, key, text) => { why.push({ level, key, text }); out.level = Math.max(out.level, level); };
     const place = [...at].reverse().find((f) => /^(?:movies?|films?|tv|tv ?shows?|shows|series|anime)$/i.test(f)) || "", films = /^(?:movie|film)/i.test(place), shows = place !== "" && !films;
-    if (at.some((f, i) => extraFolder.test(f) && i > 0 && !roots.test(at[i - 1])) || extraEnd.test(name)) {
+    const over = at.findIndex((f, i) => i > 0 && passedOver.test(f) && !top.test(at[i - 1]) && !/(?<!\d)(?:19|20)\d\d(?!\d)/.test(at[i - 1]) && (i < at.length - 1 || /\((?:19|20)\d\d\)/.test(name)));
+    if (over > 0) say(1, "passed-over", `Plex doesn’t look into a folder called “${at[over]}”, unless it’s right at the top of the library. ${/^shorts?$/i.test(at[over]) ? "“Short Films” is fine" : /^others?$/i.test(at[over]) ? "“Other Movies” is fine" : "Any other name is fine"}.`);
+    if (over < 0 && at.some((f, i) => extraFolder.test(f) && i > 0 && !roots.test(at[i - 1])) || extraEnd.test(name)) {
       out.kind = "extra";
       say(0, "extra", "Plex takes this as an extra and puts it on the movie’s page.");
       return out;

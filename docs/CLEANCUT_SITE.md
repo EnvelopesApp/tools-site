@@ -88,7 +88,10 @@ would then lead nowhere.
 ## The visit counter
 
 One small note per page opened: the page, the site it came from, phone or
-computer. The worker adds the country. No cookie, no ID, no clicks, nothing
+computer. It's sent at the first sign of a person (mouse, touch, wheel, key):
+most visits before January 2, 2027 were robots that looked like an ordinary
+Chrome from Google or Bing. Somebody who only reads, without touching anything,
+isn't counted. The worker adds the country. No cookie, no ID, no clicks, nothing
 when the browser asks not to be tracked, and only on builtuseful.com. Google's
 tag is gone from every page, the older ones too, so Privacy can say so. The
 worker (`analytics-worker/`) is unchanged; its dashboard's download, checkout

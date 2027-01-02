@@ -113,6 +113,9 @@
   // Not counted either: robots (Google looks at a page as a phone and as a
   // computer), a page that isn't there, and a browser that opened the site
   // once with "?dont-count" (our own).
+  // Counted at the first sign of a person: a moved mouse, a touch, the wheel, a
+  // key. Some robots say they are an ordinary Chrome that comes from Google or
+  // Bing (seen January 2027); they touch nothing.
   const ours = () => {
     try {
       if (new URLSearchParams(location.search).has("dont-count")) localStorage.setItem("dont-count", "1");
@@ -133,13 +136,19 @@
     const by = says.get("utm_source");
     if (!from && says.has("sent")) from = "sent";
     else if (!from && (by === "chatgpt.com" || by === "youtube.com")) from = by;
-    fetch(cfg.counter, {
-      method: "POST", mode: "cors", keepalive: true, credentials: "omit", referrerPolicy: "origin",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        event: "page_view", app: "cleancut", pagePath: location.pathname, referrerHost: from,
-        device: matchMedia("(hover: none) and (pointer: coarse)").matches ? "mobile" : "desktop"
-      })
-    }).catch(() => {});
+    const signs = ["pointermove", "pointerdown", "touchstart", "wheel", "keydown"];
+    const count = (e) => {
+      if (!e.isTrusted) return;
+      signs.forEach((s) => removeEventListener(s, count));
+      fetch(cfg.counter, {
+        method: "POST", mode: "cors", keepalive: true, credentials: "omit", referrerPolicy: "origin",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          event: "page_view", app: "cleancut", pagePath: location.pathname, referrerHost: from,
+          device: matchMedia("(hover: none) and (pointer: coarse)").matches ? "mobile" : "desktop"
+        })
+      }).catch(() => {});
+    };
+    signs.forEach((s) => addEventListener(s, count, { passive: true }));
   }
 })();
