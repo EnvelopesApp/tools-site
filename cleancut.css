@@ -454,6 +454,10 @@ summary h3 { margin: 0; font: inherit; }
   .clip .two, .tiles.guides { grid-template-columns: minmax(0, 1fr); }
   .guide .tile { display: block; }
   .tablebox table { font-size: 14px; }
+  /* As wide as its words, so that the last column isn't cut off on a phone. */
+  .tablebox td, .tablebox tbody th { min-width: 0; }
+  .tablebox th, .tablebox td { padding: 11px 9px; overflow-wrap: break-word; }
+  .tablebox th:first-child, .tablebox td:first-child { padding-left: 13px; }
 }
 
 /* ---------- Smaller screens ---------- */
